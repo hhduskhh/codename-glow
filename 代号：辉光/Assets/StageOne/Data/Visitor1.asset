@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b5d27c0998fb0d40adea8f7043b52b9, type: 3}
+  m_Name: Visitor1
+  m_EditorClassIdentifier: 
+  visitorName: "\u6797\u6668"
+  appearance: {fileID: 21300000, guid: 49733ce322e944744b0345040777d1f5, type: 3}
+  identityCard: {fileID: 11400000, guid: ff01954a33e968340bfc7a2e2b181dc2, type: 2}
+  testDescription: "\u5408\u6CD5\u8EAB\u4EFD\u8BC1\uFF1A\u5BF9\u7167\u8303\u672C\u68C0\u67E5"

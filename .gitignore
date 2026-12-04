@@ -1,0 +1,36 @@
+# Unity 自动生成的缓存和本机设置
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Bb]uild/
+[Bb]uilds/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.log
+.DS_Store
+Thumbs.db
+
+# 本机授权软件，与游戏源项目无关
+/SafeNet Sentinel/
+
+# 本机凭据和代理工具配置
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+.codex/
+.agents/
+.aws/
