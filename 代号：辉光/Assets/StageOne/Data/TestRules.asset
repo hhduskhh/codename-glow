@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23754659e6894cb4f8c896c4a8224410, type: 3}
   m_Name: TestRules
   m_EditorClassIdentifier: 
+  currentDate: 2030-06-01
+  expiryDateInclusive: 1
   standardName: "\u8EAB\u4EFD\u8BC1\u683C\u5F0F\u8303\u672C"
   numberPrefix: HG-
   numberDigitCount: 4

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b5d27c0998fb0d40adea8f7043b52b9, type: 3}
+  m_Name: Visitor01
+  m_EditorClassIdentifier: 
+  visitorId: visitor_001
+  personNumber: HG-0001
+  settlement: "\u6668\u5149\u805A\u5C45\u5730"
+  visitorName: "\u6797\u6668"
+  appearance: {fileID: 21300000, guid: b161d52ec1def29479ed8f2edea2ba04, type: 3}
+  identityCard: {fileID: 11400000, guid: df3eaad20cbfaa8448142d2874831615, type: 2}
+  testDescription: "\u56FA\u5B9A\u9996\u4F4D\u8BBF\u5BA2\uFF1B\u59D3\u540D\u7B49\u4E3A\u6D4B\u8BD5\u914D\u7F6E\uFF0C\u540E\u7EED\u5728
+    Inspector \u4FEE\u6539\u3002"

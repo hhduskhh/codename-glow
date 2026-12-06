@@ -4,6 +4,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Visitor", menuName = "辉光/测试访客")]
 public class VisitorData : ScriptableObject
 {
+    public string visitorId;
+    public string personNumber;
+    public string settlement;
     public string visitorName;
     public Sprite appearance;
     public DocumentData identityCard;
