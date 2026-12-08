@@ -9,7 +9,6 @@ public class InspectionController : MonoBehaviour
     [SerializeField] private DocumentRules rules;
     [SerializeField] private DocumentDesk documentDesk;
     [SerializeField] private Image visitorImage;
-    [SerializeField] private TMP_Text visitorNameText;
     [SerializeField] private Button approveButton;
     [SerializeField] private Button rejectButton;
     [SerializeField] private GameObject resultPanel;
@@ -42,7 +41,7 @@ public class InspectionController : MonoBehaviour
         SetButtons(false);
         if (resultPanel != null) resultPanel.SetActive(false);
         if (fixedVisitor == null || rules == null || documentDesk == null || visitorImage == null
-            || visitorNameText == null || approveButton == null || rejectButton == null
+            || approveButton == null || rejectButton == null
             || resultPanel == null || resultTitleText == null || resultReasonText == null)
         {
             Debug.LogError("固定访客核验缺少 Inspector 引用。", this);
@@ -52,7 +51,6 @@ public class InspectionController : MonoBehaviour
         visitorImage.sprite = fixedVisitor.appearance;
         visitorImage.enabled = fixedVisitor.appearance != null;
         visitorImage.preserveAspect = true;
-        visitorNameText.text = fixedVisitor.visitorName;
         documentDesk.ShowDocument(fixedVisitor.identityCard);
         try
         {
