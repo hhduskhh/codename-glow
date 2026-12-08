@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aff36911e0bd2034bab80373b55e9895, type: 3}
+  m_Name: CheckpointWorkday
+  m_EditorClassIdentifier:
+  workdayId: "\u7B2C 1 \u5173"
+  rules: {fileID: 11400000, guid: 7d827eab19e7c5b4b9c212c21b0ec8f8, type: 2}
+  visitors:
+  - {fileID: 11400000, guid: 021ac4b2f87bb0144916ca99c7d40777, type: 2}
+  - {fileID: 11400000, guid: 84b542c9b0a4a9a49a39cb58124830b5, type: 2}
+  - {fileID: 11400000, guid: 086f4bc813d1a0e49b906f79a9dbe0e4, type: 2}
+  durationSeconds: 60
+  startHour: 8
+  endHour: 18

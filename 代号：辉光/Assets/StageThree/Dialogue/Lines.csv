@@ -1,0 +1,5 @@
+dialogueId,speaker,text,condition
+checkpoint_basics,督察,今天只核验身份证。先熟悉桌面上的练习证件。,Continue
+checkpoint_basics,督察,按住证件并拖到桌面上的新位置，然后松开鼠标。,DragDocument
+checkpoint_basics,督察,点击证件可以放大，滚轮缩放，右键归还。核对照片、编号、有效期和印章。,Continue
+checkpoint_basics,督察,证件合规就放行，否则拒绝。现在开始执勤，收班后再看核验结果。,Continue

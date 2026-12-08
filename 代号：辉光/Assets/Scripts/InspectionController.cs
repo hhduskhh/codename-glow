@@ -1,70 +1,57 @@
 using System;
-using TMPro;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class InspectionController : MonoBehaviour
 {
-    [SerializeField] private VisitorData fixedVisitor;
-    [SerializeField] private DocumentRules rules;
+    private enum InspectionState { Idle, Inspecting, Leaving }
+
     [SerializeField] private DocumentDesk documentDesk;
-    [SerializeField] private Image visitorImage;
+    [SerializeField] private VisitorView visitorView;
     [SerializeField] private Button approveButton;
     [SerializeField] private Button rejectButton;
-    [SerializeField] private GameObject resultPanel;
-    [SerializeField] private TMP_Text resultTitleText;
-    [SerializeField] private TMP_Text resultReasonText;
+    [SerializeField, Min(0.1f)] private float transitionSeconds = 0.4f;
 
+    private InspectionState state;
+    private VisitorData currentVisitor;
     private InspectionResult standardResult;
-    private bool isDecisionSubmitted;
-    private bool canSubmit;
+
+    public bool HasVisitor => state != InspectionState.Idle;
+    public event Action<VisitorData, bool, InspectionResult> DecisionSubmitted;
+    public event Action VisitorLeft;
 
     private void Awake()
     {
-        if (approveButton != null) approveButton.onClick.AddListener(Approve);
-        if (rejectButton != null) rejectButton.onClick.AddListener(Reject);
+        approveButton.onClick.AddListener(Approve);
+        rejectButton.onClick.AddListener(Reject);
+        SetButtons(false);
     }
-
-    private void Start() { BeginInspection(); }
 
     private void OnDestroy()
     {
-        if (approveButton != null) approveButton.onClick.RemoveListener(Approve);
-        if (rejectButton != null) rejectButton.onClick.RemoveListener(Reject);
+        approveButton.onClick.RemoveListener(Approve);
+        rejectButton.onClick.RemoveListener(Reject);
     }
 
-    public void BeginInspection()
+    public void PrepareWindow()
     {
-        canSubmit = false;
-        isDecisionSubmitted = false;
-        standardResult = null;
         SetButtons(false);
-        if (resultPanel != null) resultPanel.SetActive(false);
-        if (fixedVisitor == null || rules == null || documentDesk == null || visitorImage == null
-            || approveButton == null || rejectButton == null
-            || resultPanel == null || resultTitleText == null || resultReasonText == null)
-        {
-            Debug.LogError("固定访客核验缺少 Inspector 引用。", this);
-            return;
-        }
+        visitorView.HideVisitor();
+        documentDesk.ShowDocument(null);
+    }
 
-        visitorImage.sprite = fixedVisitor.appearance;
-        visitorImage.enabled = fixedVisitor.appearance != null;
-        visitorImage.preserveAspect = true;
-        documentDesk.ShowDocument(fixedVisitor.identityCard);
-        try
-        {
-            // 只在开始检查时计算；拖拽、放大与玩家选择都不改变标准答案。
-            standardResult = InspectionEvaluator.Evaluate(fixedVisitor, rules);
-            canSubmit = true;
-            SetButtons(true);
-        }
-        catch (ArgumentException exception)
-        {
-            resultTitleText.text = "配置错误";
-            resultReasonText.text = exception.Message;
-            resultPanel.SetActive(true);
-        }
+    public bool BeginInspection(VisitorData visitor, DocumentRules rules)
+    {
+        if (state != InspectionState.Idle) return false;
+
+        standardResult = InspectionEvaluator.Evaluate(visitor, rules);
+        currentVisitor = visitor;
+        visitorView.ShowVisitor(visitor);
+        documentDesk.ShowDocument(visitor.identityCard);
+        state = InspectionState.Inspecting;
+        SetButtons(true);
+        return true;
     }
 
     public void Approve() { SubmitDecision(true); }
@@ -72,31 +59,30 @@ public class InspectionController : MonoBehaviour
 
     private void SubmitDecision(bool playerApproved)
     {
-        if (!canSubmit || isDecisionSubmitted || standardResult == null) return;
-        // 先锁定，再显示结果，防止连续点击产生第二次判定。
-        isDecisionSubmitted = true;
-        canSubmit = false;
+        if (state != InspectionState.Inspecting) return;
+
+        // 先锁定，再写记录。同一位访客离场前，任何额外点击都会被忽略。
+        state = InspectionState.Leaving;
         SetButtons(false);
-        ShowResult(playerApproved);
+        DecisionSubmitted?.Invoke(currentVisitor, playerApproved, standardResult);
+        visitorView.HideVisitor();
+        documentDesk.ShowDocument(null);
+        StartCoroutine(FinishLeaving());
     }
 
-    private void ShowResult(bool playerApproved)
+    private IEnumerator FinishLeaving()
     {
-        bool isCorrect = playerApproved == standardResult.shouldApprove;
-        resultTitleText.text = isCorrect ? "判定正确" : "判定错误";
-        string expected = "应当拒绝通行。";
-        if (standardResult.shouldApprove) expected = "应当放行。";
-        string explanation = "证件符合当前通行要求。";
-        if (standardResult.reasons.Count > 0)
-            explanation = string.Join("\n", standardResult.reasons.ToArray());
-        resultReasonText.text = expected + "\n" + explanation;
-        resultPanel.SetActive(true);
-        resultPanel.transform.SetAsLastSibling();
+        // 窗口短暂留空，让快速连点落在按钮锁定期间。
+        yield return new WaitForSecondsRealtime(transitionSeconds);
+        currentVisitor = null;
+        standardResult = null;
+        state = InspectionState.Idle;
+        VisitorLeft?.Invoke();
     }
 
     private void SetButtons(bool interactable)
     {
-        if (approveButton != null) approveButton.interactable = interactable;
-        if (rejectButton != null) rejectButton.interactable = interactable;
+        approveButton.interactable = interactable;
+        rejectButton.interactable = interactable;
     }
 }

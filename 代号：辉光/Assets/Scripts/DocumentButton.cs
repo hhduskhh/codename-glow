@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -23,6 +24,11 @@ public class DocumentButton : UnityEngine.UI.Button, IBeginDragHandler, IDragHan
     private bool isEnlarged;
     private bool isDragging;
     private bool hasDragged;
+    private bool hasMoved;
+    private Vector2 initialDeskPosition;
+    private Vector3 initialDeskScale;
+
+    public event Action DragCompleted;
 
     protected override void Awake()
     {
@@ -41,8 +47,24 @@ public class DocumentButton : UnityEngine.UI.Button, IBeginDragHandler, IDragHan
 
     public void Initialize(RectTransform desktop, RectTransform inspection)
     {
+        documentRect = (RectTransform)transform;
         desktopArea = desktop;
         inspectionArea = inspection;
+        initialDeskPosition = documentRect.anchoredPosition;
+        initialDeskScale = documentRect.localScale;
+    }
+
+    public void ResetForVisitor()
+    {
+        // 跨访客的复位始终回到 Inspector 配置的位置，右键归还则保留本人的摆放位置。
+        isDragging = false;
+        isEnlarged = false;
+        hasDragged = false;
+        hasMoved = false;
+        documentRect.SetParent(desktopArea, false);
+        documentRect.anchoredPosition = initialDeskPosition;
+        documentRect.localScale = initialDeskScale;
+        transform.SetAsLastSibling();
     }
 
     public override void OnPointerDown(PointerEventData eventData)
@@ -122,6 +144,7 @@ public class DocumentButton : UnityEngine.UI.Button, IBeginDragHandler, IDragHan
 
         isDragging = true;
         hasDragged = true;
+        hasMoved = false;
         // 保留抓取点到证件中心的偏移，开始拖动时证件不会跳到鼠标中心。
         dragOffset = (Vector2)documentRect.localPosition - pointerPosition;
         eventData.eligibleForClick = false;
@@ -140,6 +163,7 @@ public class DocumentButton : UnityEngine.UI.Button, IBeginDragHandler, IDragHan
         if (area != null && RectTransformUtility.ScreenPointToLocalPointInRectangle(
             area, eventData.position, eventData.pressEventCamera, out pointerPosition))
         {
+            Vector3 previousPosition = documentRect.localPosition;
             documentRect.localPosition = pointerPosition + dragOffset;
             if (isEnlarged)
             {
@@ -149,6 +173,7 @@ public class DocumentButton : UnityEngine.UI.Button, IBeginDragHandler, IDragHan
             {
                 ClampToArea(area);
             }
+            if ((documentRect.localPosition - previousPosition).sqrMagnitude > 0.01f) hasMoved = true;
         }
     }
 
@@ -156,7 +181,9 @@ public class DocumentButton : UnityEngine.UI.Button, IBeginDragHandler, IDragHan
     {
         if (eventData.button == PointerEventData.InputButton.Left)
         {
+            bool finishedMoving = isDragging && hasMoved;
             isDragging = false;
+            if (finishedMoving) DragCompleted?.Invoke();
         }
         // hasDragged 留到下一次左键按下再清除，防止松手被当成单击放大。
     }

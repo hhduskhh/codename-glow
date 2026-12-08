@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be7ad5465cc74242bff3154660d2943, type: 3}
+  m_Name: CheckpointDialogue
+  m_EditorClassIdentifier:
+  sequences:
+  - triggerId: checkpoint_tutorial
+    lines:
+    - speaker: "\u7763\u5BDF"
+      text: "\u4ECA\u5929\u53EA\u6838\u9A8C\u8EAB\u4EFD\u8BC1\u3002\u5148\u719F\u6089\u684C\u9762\u4E0A\u7684\u7EC3\u4E60\u8BC1\u4EF6\u3002"
+      condition: 0
+    - speaker: "\u7763\u5BDF"
+      text: "\u6309\u4F4F\u8BC1\u4EF6\u5E76\u62D6\u5230\u684C\u9762\u4E0A\u7684\u65B0\u4F4D\u7F6E\uFF0C\u7136\u540E\u677E\u5F00\u9F20\u6807\u3002"
+      condition: 1
+    - speaker: "\u7763\u5BDF"
+      text: "\u70B9\u51FB\u8BC1\u4EF6\u53EF\u4EE5\u653E\u5927\uFF0C\u6EDA\u8F6E\u7F29\u653E\uFF0C\u53F3\u952E\u5F52\u8FD8\u3002\u6838\u5BF9\u7167\u7247\u3001\u7F16\u53F7\u3001\u6709\u6548\u671F\u548C\u5370\u7AE0\u3002"
+      condition: 0
+    - speaker: "\u7763\u5BDF"
+      text: "\u8BC1\u4EF6\u5408\u89C4\u5C31\u653E\u884C\uFF0C\u5426\u5219\u62D2\u7EDD\u3002\u73B0\u5728\u5F00\u59CB\u6267\u52E4\uFF0C\u6536\u73ED\u540E\u518D\u770B\u6838\u9A8C\u7ED3\u679C\u3002"
+      condition: 0
