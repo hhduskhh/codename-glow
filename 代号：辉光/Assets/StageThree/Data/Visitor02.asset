@@ -16,6 +16,6 @@ MonoBehaviour:
   personNumber: HG-0002
   settlement: "\u6668\u5149\u805A\u5C45\u5730"
   visitorName: "\u675C\u5DDD"
-  appearance: {fileID: 1036038578, guid: e9f45e952be14f63bc7f38043c7d8961, type: 3}
+  appearance: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
   identityCard: {fileID: 11400000, guid: c271f64e1c0ec174881f96171f5d592c, type: 2}
   testDescription:
