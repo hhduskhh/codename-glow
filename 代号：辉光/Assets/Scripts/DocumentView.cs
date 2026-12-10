@@ -22,7 +22,7 @@ public class DocumentView : MonoBehaviour
         }
         if (data.documentType == DocumentType.EntryPermit)
         {
-            ShowPermit(data.personName, data.validUntil, data.permittedDistrict, data.stampId, data.stamp, data.isAltered);
+            ShowPermit(data);
             return;
         }
         SetText(typeText, "居民身份证");
@@ -57,21 +57,34 @@ public class DocumentView : MonoBehaviour
 
     public void ShowPermitSample(DocumentRules rules)
     {
-        ShowPermit("示例姓名", "年-月-日", rules.checkpointDistrict, rules.permitStampId, rules.permitStamp, false);
+        // 许可证范本和身份证范本共用同一张示例照。
+        Sprite samplePhoto = null;
+        if (rules.sampleDocument != null) samplePhoto = rules.sampleDocument.photo;
+
+        ClearDisplay();
         SetText(typeText, "入境许可证格式示意");
+        SetPermitFields("示例姓名", "年-月-日", rules.checkpointDistrict, rules.permitStampId);
         SetText(validUntilText, "本地免证：" + rules.localSettlement);
+        SetImage(photoImage, samplePhoto);
+        SetImage(stampImage, rules.permitStamp);
     }
 
-    private void ShowPermit(string holder, string expiry, string district, string sealId, Sprite seal, bool altered)
+    private void ShowPermit(DocumentData data)
     {
         ClearDisplay();
         SetText(typeText, "入境许可证");
+        SetPermitFields(data.personName, data.validUntil, data.permittedDistrict, data.stampId);
+        if (data.isAltered) SetText(validUntilText, "可见涂改痕迹");
+        SetImage(photoImage, data.photo);
+        SetImage(stampImage, data.stamp);
+    }
+
+    private void SetPermitFields(string holder, string expiry, string district, string sealId)
+    {
         SetText(nameText, "持有人：" + holder);
         SetText(numberText, "入境期限：" + expiry);
         SetText(settlementText, "准许城区：" + district);
-        if (altered) SetText(validUntilText, "可见涂改痕迹");
         SetText(stampIdText, "审批公章：" + sealId);
-        SetImage(stampImage, seal);
     }
 
     // 清除旧内容，避免缺证件时残留上一位访客的信息。

@@ -16,7 +16,7 @@ MonoBehaviour:
   personName: 许宁
   personNumber:
   settlement:
-  photo: {fileID: 0}
+  photo: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
   validUntil: 2031-06-01
   stampId: 测试审批章
   stamp: {fileID: 21300000, guid: a07cfd9fd9864404989aeef7f8daadda, type: 3}

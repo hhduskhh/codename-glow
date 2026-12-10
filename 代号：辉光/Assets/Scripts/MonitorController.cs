@@ -8,7 +8,6 @@ public class MonitorController : MonoBehaviour
     [SerializeField] private Image silhouette;
     [SerializeField] private TMP_Text screenLabel;
     [SerializeField] private Sprite defaultSilhouette;
-    [SerializeField] private TMP_Text decisionHint;
     private VisitorData visitor;
     private bool infraredEnabled;
     private bool infrared;
@@ -19,8 +18,6 @@ public class MonitorController : MonoBehaviour
     public void Configure(bool enabledForDay)
     {
         infraredEnabled = enabledForDay;
-        if (enabledForDay && decisionHint != null)
-            decisionHint.text = "证件违规拒绝，身体异常上报\n放行、拒绝或上报后结束核验";
         ShowVisitor(null);
     }
 
