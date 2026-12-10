@@ -8,19 +8,19 @@ public class DialogueUI : MonoBehaviour
     [SerializeField] private GameObject panel;
     [SerializeField] private TMP_Text speakerText;
     [SerializeField] private TMP_Text lineText;
-    [SerializeField] private Button nextButton;
-    [SerializeField] private GameObject dragPrompt;
+    [SerializeField] private Button continueArea;
+    [SerializeField] private TMP_Text hintText;
 
     public event Action NextRequested;
 
     private void Awake()
     {
-        nextButton.onClick.AddListener(NotifyNext);
+        continueArea.onClick.AddListener(NotifyNext);
     }
 
     private void OnDestroy()
     {
-        nextButton.onClick.RemoveListener(NotifyNext);
+        continueArea.onClick.RemoveListener(NotifyNext);
     }
 
     public void ShowLine(DialogueLine line)
@@ -28,8 +28,10 @@ public class DialogueUI : MonoBehaviour
         bool waitForDrag = line.condition == DialogueCondition.DragDocument;
         speakerText.text = line.speaker;
         lineText.text = line.text;
-        nextButton.gameObject.SetActive(!waitForDrag);
-        dragPrompt.SetActive(waitForDrag);
+        hintText.text = waitForDrag ? "拖动证件" : "点击对话框继续";
+        continueArea.interactable = !waitForDrag;
+        // 拖拽教学时让指针穿过面板，以便拖动面板附近的练习证件。
+        continueArea.targetGraphic.raycastTarget = !waitForDrag;
         panel.SetActive(true);
     }
 
