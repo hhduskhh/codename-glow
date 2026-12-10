@@ -20,6 +20,11 @@ public class DocumentView : MonoBehaviour
             ClearDisplay();
             return;
         }
+        if (data.documentType == DocumentType.EntryPermit)
+        {
+            ShowPermit(data.personName, data.validUntil, data.permittedDistrict, data.stampId, data.stamp, data.isAltered);
+            return;
+        }
         SetText(typeText, "居民身份证");
         SetText(nameText, "姓名：" + data.personName);
         SetText(numberText, "编号：" + data.personNumber);
@@ -48,6 +53,25 @@ public class DocumentView : MonoBehaviour
         SetText(validUntilText, "有效期至：2031-12-31");
         SetText(stampIdText, rules.validStampId);
         SetImage(stampImage, rules.validStamp);
+    }
+
+    public void ShowPermitSample(DocumentRules rules)
+    {
+        ShowPermit("示例姓名", "年-月-日", rules.checkpointDistrict, rules.permitStampId, rules.permitStamp, false);
+        SetText(typeText, "入境许可证格式示意");
+        SetText(validUntilText, "本地免证：" + rules.localSettlement);
+    }
+
+    private void ShowPermit(string holder, string expiry, string district, string sealId, Sprite seal, bool altered)
+    {
+        ClearDisplay();
+        SetText(typeText, "入境许可证");
+        SetText(nameText, "持有人：" + holder);
+        SetText(numberText, "入境期限：" + expiry);
+        SetText(settlementText, "准许城区：" + district);
+        if (altered) SetText(validUntilText, "可见涂改痕迹");
+        SetText(stampIdText, "审批公章：" + sealId);
+        SetImage(stampImage, seal);
     }
 
     // 清除旧内容，避免缺证件时残留上一位访客的信息。

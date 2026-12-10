@@ -10,5 +10,11 @@ public class VisitorData : ScriptableObject
     public string visitorName;
     public Sprite appearance;
     public DocumentData identityCard;
+    public DocumentData entryPermit;
+    // 窗口正面与核对照片分别配置，切换监控不修改身份数据。
+    public Sprite frontPortrait;
+    public Sprite backPlaceholder;
+    public Sprite infraredPlaceholder;
+    public bool isImpostor;
     [TextArea] public string testDescription;
 }

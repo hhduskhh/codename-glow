@@ -12,9 +12,26 @@ public class RulebookUI : MonoBehaviour
     [SerializeField] private CanvasGroup decisionButtons;
     private bool savedInteractable;
     private bool isOpen;
+    [SerializeField] private Button nextPageButton;
+    private bool showingPermit;
+
+    public void Configure(DocumentRules dayRules)
+    {
+        rules = dayRules;
+        if (nextPageButton != null) nextPageButton.gameObject.SetActive(rules.inspectEntryPermits);
+    }
+
+    public void TogglePage()
+    {
+        if (!isOpen || !rules.inspectEntryPermits) return;
+        showingPermit = !showingPermit;
+        if (showingPermit) sampleView.ShowPermitSample(rules);
+        else sampleView.ShowFormatSample(rules);
+    }
 
     private void Awake()
     {
+        if (nextPageButton != null) nextPageButton.onClick.AddListener(TogglePage);
         if (openButton != null) openButton.onClick.AddListener(Open);
         if (closeButton != null) closeButton.onClick.AddListener(Close);
         if (rulebookPanel != null) rulebookPanel.SetActive(false);
@@ -22,6 +39,7 @@ public class RulebookUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (nextPageButton != null) nextPageButton.onClick.RemoveListener(TogglePage);
         if (openButton != null) openButton.onClick.RemoveListener(Open);
         if (closeButton != null) closeButton.onClick.RemoveListener(Close);
     }
@@ -33,6 +51,7 @@ public class RulebookUI : MonoBehaviour
         {
             if (sampleView != null) sampleView.ShowFormatSample(rules);
         }
+        showingPermit = false;
         isOpen = true;
         if (decisionButtons != null)
         {

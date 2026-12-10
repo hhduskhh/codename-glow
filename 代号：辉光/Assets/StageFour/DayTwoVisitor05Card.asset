@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 034cefd09d572b747b41c704cb8bd5cd, type: 3}
+  m_Name: DayTwoVisitor05Card
+  m_EditorClassIdentifier:
+  documentType: 0
+  personName: 沈青
+  personNumber: HG-0014
+  settlement: 北岸聚居地
+  photo: {fileID: 21300000, guid: b161d52ec1def29479ed8f2edea2ba04, type: 3}
+  validUntil: 2031-06-01
+  stampId: HG-TEST-01
+  stamp: {fileID: 21300000, guid: a07cfd9fd9864404989aeef7f8daadda, type: 3}

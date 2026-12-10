@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b5d27c0998fb0d40adea8f7043b52b9, type: 3}
+  m_Name: DayTwoVisitor02
+  m_EditorClassIdentifier:
+  visitorId: DayTwoVisitor02
+  personNumber: HG-0011
+  settlement: 北岸聚居地
+  visitorName: 许宁
+  appearance: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
+  identityCard: {fileID: 11400000, guid: 3aa7eecea23cafc7c37ce0616b46c04d, type: 2}
+  testDescription: 外地两证有效
+  entryPermit: {fileID: 11400000, guid: 2a0e04854724e968caa539147c876100, type: 2}
+  frontPortrait: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
+  backPlaceholder: {fileID: 1036038578, guid: e9f45e952be14f63bc7f38043c7d8961, type: 3}
+  isImpostor: 0

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum DocumentType { IdentityCard }
+public enum DocumentType { IdentityCard, EntryPermit }
 
 // 数据卡片只保存内容，操作和显示交给其他组件。
 [CreateAssetMenu(fileName = "IdentityCard", menuName = "辉光/身份证数据")]
@@ -10,6 +10,8 @@ public class DocumentData : ScriptableObject
     public string personName;
     public string personNumber;
     public string settlement;
+    public string permittedDistrict;
+    public bool isAltered;
     public Sprite photo;
     [Tooltip("游戏日期，使用 yyyy-MM-dd，例如 2030-12-31。")]
     public string validUntil;

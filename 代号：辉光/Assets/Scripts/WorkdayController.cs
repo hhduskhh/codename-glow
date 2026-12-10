@@ -16,6 +16,11 @@ public class WorkdayController : MonoBehaviour
     [SerializeField] private DialogueTrigger tutorial;
     [SerializeField] private bool settleWhenQueueEmptyForTesting;
 
+    [SerializeField] private WorkdayData secondWorkday;
+    [Tooltip("从 CheckPoint 直接试玩第二关，跳过第一关教程。")]
+    [SerializeField] private bool testSecondWorkday;
+    [SerializeField] private RulebookUI rulebook;
+
     private WorkdayState state;
     private float endTime;
     private int displayedMinute = -1;
@@ -23,6 +28,9 @@ public class WorkdayController : MonoBehaviour
 
     private void Start()
     {
+        if (testSecondWorkday && secondWorkday != null) workday = secondWorkday;
+        inspection.Configure(workday.rules);
+        if (rulebook != null) rulebook.Configure(workday.rules);
         inspection.DecisionSubmitted += RecordDecision;
         inspection.VisitorLeft += CallNextVisitor;
         lastMinute = Mathf.Max(workday.startHour + 1, workday.endHour) * 60;
@@ -34,7 +42,7 @@ public class WorkdayController : MonoBehaviour
         if (dateText != null && workday.rules != null)
             dateText.text = (workday.rules.currentDate ?? string.Empty).Replace('-', '.');
 
-        if (tutorial != null)
+        if (tutorial != null && !workday.rules.enableReporting)
             tutorial.PlayTutorial(StartWorkday);
         else
             StartWorkday();
@@ -110,9 +118,9 @@ public class WorkdayController : MonoBehaviour
         if (!inspection.HasVisitor) SettleWorkday();
     }
 
-    private void RecordDecision(VisitorData visitor, bool playerApproved, InspectionResult standard)
+    private void RecordDecision(VisitorData visitor, InspectionDecision decision, InspectionResult standard)
     {
-        scoreTracker.RecordDecision(workday.workdayId, visitor, playerApproved, standard);
+        scoreTracker.RecordDecision(workday.workdayId, visitor, decision, standard);
     }
 
     private void SettleWorkday()

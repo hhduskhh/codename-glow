@@ -12,4 +12,10 @@ public class DocumentRules : ScriptableObject
     public string validStampId = "HG-TEST-01";
     public Sprite validStamp;
     public DocumentData sampleDocument;
+    public bool inspectEntryPermits;
+    public bool enableReporting;
+    public string localSettlement;
+    public string checkpointDistrict;
+    public string permitStampId;
+    public Sprite permitStamp;
 }

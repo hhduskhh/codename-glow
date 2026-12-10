@@ -3,6 +3,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
+public enum InspectionDecision { Reject, Approve, Report }
+
 public class InspectionController : MonoBehaviour
 {
     private enum InspectionState { Idle, Inspecting, Leaving }
@@ -13,16 +15,27 @@ public class InspectionController : MonoBehaviour
     [SerializeField] private Button rejectButton;
     [SerializeField, Min(0.1f)] private float transitionSeconds = 0.4f;
 
+    [SerializeField] private Button reportButton;
+    private bool reportingEnabled;
+
+    public void Configure(DocumentRules rules)
+    {
+        reportingEnabled = rules.enableReporting;
+        visitorView.ConfigureMonitor(reportingEnabled);
+        if (reportButton != null) reportButton.interactable = false;
+    }
+
     private InspectionState state;
     private VisitorData currentVisitor;
     private InspectionResult standardResult;
 
     public bool HasVisitor => state != InspectionState.Idle;
-    public event Action<VisitorData, bool, InspectionResult> DecisionSubmitted;
+    public event Action<VisitorData, InspectionDecision, InspectionResult> DecisionSubmitted;
     public event Action VisitorLeft;
 
     private void Awake()
     {
+        if (reportButton != null) reportButton.onClick.AddListener(Report);
         approveButton.onClick.AddListener(Approve);
         rejectButton.onClick.AddListener(Reject);
         SetButtons(false);
@@ -30,6 +43,7 @@ public class InspectionController : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (reportButton != null) reportButton.onClick.RemoveListener(Report);
         approveButton.onClick.RemoveListener(Approve);
         rejectButton.onClick.RemoveListener(Reject);
     }
@@ -48,23 +62,31 @@ public class InspectionController : MonoBehaviour
         standardResult = InspectionEvaluator.Evaluate(visitor, rules);
         currentVisitor = visitor;
         visitorView.ShowVisitor(visitor);
-        documentDesk.ShowDocument(visitor.identityCard);
+        if (rules.inspectEntryPermits)
+            documentDesk.ShowDocuments(new[] { visitor.identityCard, visitor.entryPermit });
+        else
+            documentDesk.ShowDocument(visitor.identityCard);
         state = InspectionState.Inspecting;
         SetButtons(true);
         return true;
     }
 
-    public void Approve() { SubmitDecision(true); }
-    public void Reject() { SubmitDecision(false); }
+    public void Approve() { SubmitDecision(InspectionDecision.Approve); }
+    public void Reject() { SubmitDecision(InspectionDecision.Reject); }
 
-    private void SubmitDecision(bool playerApproved)
+    public void Report()
+    {
+        if (reportingEnabled) SubmitDecision(InspectionDecision.Report);
+    }
+
+    private void SubmitDecision(InspectionDecision decision)
     {
         if (state != InspectionState.Inspecting) return;
 
         // 先锁定，再写记录。同一位访客离场前，任何额外点击都会被忽略。
         state = InspectionState.Leaving;
         SetButtons(false);
-        DecisionSubmitted?.Invoke(currentVisitor, playerApproved, standardResult);
+        DecisionSubmitted?.Invoke(currentVisitor, decision, standardResult);
         visitorView.HideVisitor();
         documentDesk.ShowDocument(null);
         StartCoroutine(FinishLeaving());
@@ -82,6 +104,7 @@ public class InspectionController : MonoBehaviour
 
     private void SetButtons(bool interactable)
     {
+        if (reportButton != null) reportButton.interactable = reportingEnabled && interactable;
         approveButton.interactable = interactable;
         rejectButton.interactable = interactable;
     }

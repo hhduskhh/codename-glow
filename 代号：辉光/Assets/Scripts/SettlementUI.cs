@@ -26,8 +26,8 @@ public class SettlementUI : MonoBehaviour
             totalScore += record.scoreChange;
             details.Append(i + 1).Append(". ").Append(record.visitorName)
                 .Append("  ").Append(record.isCorrect ? "正确" : "错误").AppendLine()
-                .Append("你选择").Append(DecisionText(record.playerApproved))
-                .Append("，应").Append(DecisionText(record.shouldApprove))
+                .Append("你选择").Append(DecisionText(record.decision))
+                .Append("，应").Append(DecisionText(record.expectedDecision))
                 .Append("。").Append(record.reasons).AppendLine("。");
         }
 
@@ -40,8 +40,9 @@ public class SettlementUI : MonoBehaviour
         panel.SetActive(true);
     }
 
-    private string DecisionText(bool approved)
+    private string DecisionText(InspectionDecision decision)
     {
-        return approved ? "放行" : "拒绝";
+        if (decision == InspectionDecision.Report) return "上报";
+        return decision == InspectionDecision.Approve ? "放行" : "拒绝";
     }
 }
