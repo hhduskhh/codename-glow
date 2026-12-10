@@ -12,6 +12,7 @@ public class WorkdayController : MonoBehaviour
     [SerializeField] private ScoreTracker scoreTracker;
     [SerializeField] private SettlementUI settlement;
     [SerializeField] private TMP_Text clockText;
+    [SerializeField] private TMP_Text dateText;
     [SerializeField] private DialogueTrigger tutorial;
     [SerializeField] private bool settleWhenQueueEmptyForTesting;
 
@@ -28,6 +29,10 @@ public class WorkdayController : MonoBehaviour
         settlement.Hide();
         inspection.PrepareWindow();
         UpdateClock(0f);
+
+        // 日期和证件核验读取同一份规则，整班只需显示一次。
+        if (dateText != null && workday.rules != null)
+            dateText.text = (workday.rules.currentDate ?? string.Empty).Replace('-', '.');
 
         if (tutorial != null)
             tutorial.PlayTutorial(StartWorkday);
