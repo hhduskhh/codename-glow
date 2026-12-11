@@ -16,7 +16,7 @@ MonoBehaviour:
   personName: 杜川
   personNumber: HG-0012
   settlement: 北岸聚居地
-  photo: {fileID: 21300000, guid: b161d52ec1def29479ed8f2edea2ba04, type: 3}
+  photo: {fileID: 21300000, guid: 8eb4d971de8242b6bf543e4860557363, type: 3}
   validUntil: 2031-06-01
   stampId: HG-TEST-01
   stamp: {fileID: 21300000, guid: a07cfd9fd9864404989aeef7f8daadda, type: 3}

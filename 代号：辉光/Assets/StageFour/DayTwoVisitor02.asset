@@ -16,10 +16,11 @@ MonoBehaviour:
   personNumber: HG-0011
   settlement: 北岸聚居地
   visitorName: 许宁
-  appearance: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
+  appearance: {fileID: 2117455919, guid: 290faec5d85747809a9f55c2daac1647, type: 3}
   identityCard: {fileID: 11400000, guid: 3aa7eecea23cafc7c37ce0616b46c04d, type: 2}
   testDescription: 外地两证有效
   entryPermit: {fileID: 11400000, guid: 2a0e04854724e968caa539147c876100, type: 2}
-  frontPortrait: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
-  backPlaceholder: {fileID: 1036038578, guid: e9f45e952be14f63bc7f38043c7d8961, type: 3}
+  frontPortrait: {fileID: 2117455919, guid: 290faec5d85747809a9f55c2daac1647, type: 3}
+  backPlaceholder: {fileID: 2117455919, guid: 290faec5d85747809a9f55c2daac1647, type: 3}
   isImpostor: 0
+  infraredPlaceholder: {fileID: 292991272, guid: 2df7d03c14454d15be4117f380a701e5, type: 3}

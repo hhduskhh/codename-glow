@@ -16,7 +16,7 @@ MonoBehaviour:
   personName: 林晨
   personNumber: HG-0010
   settlement: 晨光聚居地
-  photo: {fileID: 21300000, guid: b161d52ec1def29479ed8f2edea2ba04, type: 3}
+  photo: {fileID: 21300000, guid: a10d4081e5074c6f9749fd910446ca28, type: 3}
   validUntil: 2031-06-01
   stampId: HG-TEST-01
   stamp: {fileID: 21300000, guid: a07cfd9fd9864404989aeef7f8daadda, type: 3}

@@ -16,7 +16,7 @@ MonoBehaviour:
   personName: 许宁
   personNumber: HG-0011
   settlement: 北岸聚居地
-  photo: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
+  photo: {fileID: 2117455919, guid: 290faec5d85747809a9f55c2daac1647, type: 3}
   validUntil: 2031-06-01
   stampId: HG-TEST-01
   stamp: {fileID: 21300000, guid: a07cfd9fd9864404989aeef7f8daadda, type: 3}

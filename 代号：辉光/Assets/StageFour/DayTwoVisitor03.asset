@@ -16,10 +16,10 @@ MonoBehaviour:
   personNumber: HG-0012
   settlement: 北岸聚居地
   visitorName: 杜川
-  appearance: {fileID: 21300000, guid: b161d52ec1def29479ed8f2edea2ba04, type: 3}
+  appearance: {fileID: 21300000, guid: 8eb4d971de8242b6bf543e4860557363, type: 3}
   identityCard: {fileID: 11400000, guid: 194b4882a100b15258e17b90dee90dcc, type: 2}
   testDescription: 外地缺入境证
   entryPermit: {fileID: 0}
-  frontPortrait: {fileID: 21300000, guid: b161d52ec1def29479ed8f2edea2ba04, type: 3}
+  frontPortrait: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
   backPlaceholder: {fileID: 1036038578, guid: e9f45e952be14f63bc7f38043c7d8961, type: 3}
   isImpostor: 0

@@ -16,7 +16,7 @@ MonoBehaviour:
   personName: "\u8BB8\u5B81"
   personNumber: HG-0003
   settlement: "\u6668\u5149\u805A\u5C45\u5730"
-  photo: {fileID: 21300000, guid: 49733ce322e944744b0345040777d1f5, type: 3}
+  photo: {fileID: 21300000, guid: eafcd243dbf948dda3a06f682d62b79a, type: 3}
   validUntil: 2031-06-01
   stampId: HG-TEST-01
   stamp: {fileID: 21300000, guid: a07cfd9fd9864404989aeef7f8daadda, type: 3}
