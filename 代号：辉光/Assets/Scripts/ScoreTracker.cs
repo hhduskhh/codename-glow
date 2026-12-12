@@ -38,10 +38,22 @@ public class ScoreTracker : MonoBehaviour
         record.expectedDecision = standard.ExpectedDecision;
         record.documentsValid = standard.documentsValid;
         record.shouldReport = standard.shouldReport;
-        record.reasons = standard.reasons.Count > 0 ? string.Join("；", standard.reasons) : "证件符合通行要求";
-        if (record.shouldReport) record.reasons += "；红外观察到身体异常";
+        record.reasons = FormatReasons(standard);
         record.isCorrect = decision == record.expectedDecision;
         record.scoreChange = record.isCorrect ? 1 : 0;
         records.Add(record);
+    }
+
+    // 台账只在末尾加一次句号，避免把多条完整句直接用分号拼起来。
+    public static string FormatReasons(InspectionResult result)
+    {
+        List<string> parts = new List<string>();
+        foreach (string reason in result.reasons)
+        {
+            parts.Add(reason.TrimEnd('。'));
+        }
+        if (parts.Count == 0) parts.Add("证件符合通行要求");
+        if (result.shouldReport) parts.Add("红外下可见身体异常");
+        return string.Join("；", parts) + "。";
     }
 }

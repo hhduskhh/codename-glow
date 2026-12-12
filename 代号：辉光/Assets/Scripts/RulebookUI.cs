@@ -14,6 +14,9 @@ public class RulebookUI : MonoBehaviour
     private bool isOpen;
     [SerializeField] private Button nextPageButton;
     private bool showingPermit;
+    // 翻回身份证页再关闭时，仍然算本次已查看许可证。
+    private bool hasViewedPermit;
+    public event System.Action<bool> PageClosed;
 
     public void Configure(DocumentRules dayRules)
     {
@@ -25,6 +28,7 @@ public class RulebookUI : MonoBehaviour
     {
         if (!isOpen || !rules.inspectEntryPermits) return;
         showingPermit = !showingPermit;
+        if (showingPermit) hasViewedPermit = true;
         if (showingPermit) sampleView.ShowPermitSample(rules);
         else sampleView.ShowFormatSample(rules);
     }
@@ -52,6 +56,7 @@ public class RulebookUI : MonoBehaviour
             if (sampleView != null) sampleView.ShowFormatSample(rules);
         }
         showingPermit = false;
+        hasViewedPermit = false;
         isOpen = true;
         if (decisionButtons != null)
         {
@@ -73,6 +78,7 @@ public class RulebookUI : MonoBehaviour
         if (decisionButtons != null) decisionButtons.interactable = savedInteractable;
         if (EventSystem.current != null && openButton != null)
             EventSystem.current.SetSelectedGameObject(openButton.gameObject);
+        PageClosed?.Invoke(hasViewedPermit);
     }
 
     private void OnDisable() { Close(); }

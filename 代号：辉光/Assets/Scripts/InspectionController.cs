@@ -7,7 +7,7 @@ public enum InspectionDecision { Reject, Approve, Report }
 
 public class InspectionController : MonoBehaviour
 {
-    private enum InspectionState { Idle, Inspecting, Leaving }
+    private enum InspectionState { Idle, OpeningDialogue, Inspecting, ResultDialogue, Leaving }
 
     [SerializeField] private DocumentDesk documentDesk;
     [SerializeField] private VisitorView visitorView;
@@ -18,8 +18,14 @@ public class InspectionController : MonoBehaviour
     [SerializeField] private Button reportButton;
     private bool reportingEnabled;
 
-    public void Configure(DocumentRules rules)
+    private DialogueTrigger conversations;
+    private Action tutorialFinished;
+    private bool inspectPermits;
+
+    public void Configure(DocumentRules rules, DialogueTrigger trigger)
     {
+        conversations = trigger;
+        inspectPermits = rules.inspectEntryPermits;
         reportingEnabled = rules.enableReporting;
         visitorView.ConfigureMonitor(reportingEnabled);
         if (reportButton != null) reportButton.interactable = false;
@@ -55,20 +61,43 @@ public class InspectionController : MonoBehaviour
         documentDesk.ShowDocument(null);
     }
 
+    public void PlayTutorial(Action finished)
+    {
+        // 督察与普通访客共用按钮和离场流程，但不入队、不计分。
+        tutorialFinished = finished;
+        currentVisitor = conversations.Supervisor;
+        state = InspectionState.OpeningDialogue;
+        visitorView.ShowVisitor(currentVisitor);
+        string group = "D1S";
+        if (inspectPermits) group = "D2S";
+        else PresentDocuments();
+        conversations.PlayOpening(currentVisitor, group, true, PresentDocuments, EnableDecision, Leave);
+    }
+
     public bool BeginInspection(VisitorData visitor, DocumentRules rules)
     {
         if (state != InspectionState.Idle) return false;
-
         standardResult = InspectionEvaluator.Evaluate(visitor, rules);
         currentVisitor = visitor;
+        state = InspectionState.OpeningDialogue;
         visitorView.ShowVisitor(visitor);
-        if (rules.inspectEntryPermits)
-            documentDesk.ShowDocuments(new[] { visitor.identityCard, visitor.entryPermit });
+        bool hasDocuments = visitor.identityCard != null || (inspectPermits && visitor.entryPermit != null);
+        conversations.PlayOpening(visitor, "P1", hasDocuments, PresentDocuments, EnableDecision, Leave);
+        return true;
+    }
+
+    private void PresentDocuments()
+    {
+        if (inspectPermits)
+            documentDesk.ShowDocuments(new[] { currentVisitor.identityCard, currentVisitor.entryPermit });
         else
-            documentDesk.ShowDocument(visitor.identityCard);
+            documentDesk.ShowDocument(currentVisitor.identityCard);
+    }
+
+    private void EnableDecision()
+    {
         state = InspectionState.Inspecting;
         SetButtons(true);
-        return true;
     }
 
     public void Approve() { SubmitDecision(InspectionDecision.Approve); }
@@ -84,9 +113,21 @@ public class InspectionController : MonoBehaviour
         if (state != InspectionState.Inspecting) return;
 
         // 先锁定，再写记录。同一位访客离场前，任何额外点击都会被忽略。
-        state = InspectionState.Leaving;
+        state = InspectionState.ResultDialogue;
         SetButtons(false);
-        DecisionSubmitted?.Invoke(currentVisitor, decision, standardResult);
+        bool isPractice = tutorialFinished != null;
+        int reason = 0;
+        if (!isPractice)
+        {
+            reason = (int)standardResult.firstReason;
+            DecisionSubmitted?.Invoke(currentVisitor, decision, standardResult);
+        }
+        conversations.PlayResponse(decision, isPractice, reason);
+    }
+
+    private void Leave()
+    {
+        state = InspectionState.Leaving;
         visitorView.HideVisitor();
         documentDesk.ShowDocument(null);
         StartCoroutine(FinishLeaving());
@@ -99,6 +140,13 @@ public class InspectionController : MonoBehaviour
         currentVisitor = null;
         standardResult = null;
         state = InspectionState.Idle;
+        if (tutorialFinished != null)
+        {
+            Action finished = tutorialFinished;
+            tutorialFinished = null;
+            finished();
+            yield break;
+        }
         VisitorLeft?.Invoke();
     }
 

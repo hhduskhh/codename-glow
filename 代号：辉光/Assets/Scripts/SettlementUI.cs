@@ -28,7 +28,7 @@ public class SettlementUI : MonoBehaviour
                 .Append("  ").Append(record.isCorrect ? "正确" : "错误").AppendLine()
                 .Append("你选择").Append(DecisionText(record.decision))
                 .Append("，应").Append(DecisionText(record.expectedDecision))
-                .Append("。").Append(record.reasons).AppendLine("。");
+                .Append("。").AppendLine(record.reasons);
         }
 
         titleText.text = $"{workdayId}结算";

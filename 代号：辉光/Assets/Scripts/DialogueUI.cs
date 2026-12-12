@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class DialogueUI : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
+    [SerializeField] private GameObject documentHelp;
     [SerializeField] private TMP_Text speakerText;
     [SerializeField] private TMP_Text lineText;
     [SerializeField] private Button continueArea;
@@ -23,21 +24,41 @@ public class DialogueUI : MonoBehaviour
         continueArea.onClick.RemoveListener(NotifyNext);
     }
 
-    public void ShowLine(DialogueLine line)
+    public void ShowLine(DialogueLine line, string visitorName)
     {
-        bool waitForDrag = line.condition == DialogueCondition.DragDocument;
+        bool canContinue = line.condition == DialogueCondition.Continue;
         speakerText.text = line.speaker;
+        if (line.type == "normal") speakerText.text = visitorName;
+        if (line.type == "player") speakerText.text = "检查员";
+        if (line.speaker == "Superior") speakerText.text = "督察";
         lineText.text = line.text;
-        hintText.text = waitForDrag ? "拖动证件" : "点击对话框继续";
-        continueArea.interactable = !waitForDrag;
-        // 拖拽教学时让指针穿过面板，以便拖动面板附近的练习证件。
-        continueArea.targetGraphic.raycastTarget = !waitForDrag;
+        lineText.enableAutoSizing = true;
+        lineText.fontSizeMin = 18;
+        hintText.text = GetHint(line.condition);
+        continueArea.interactable = canContinue;
+        continueArea.targetGraphic.raycastTarget = canContinue;
+        // 桌面操作说明和台词占用同一块底栏，任何对话显示期间都不能叠字。
+        documentHelp.SetActive(false);
         panel.SetActive(true);
+    }
+
+    private string GetHint(DialogueCondition condition)
+    {
+        switch (condition)
+        {
+            case DialogueCondition.DragDocument: return "拖动证件并松开";
+            case DialogueCondition.ViewIdentity: return "查看并关闭范本";
+            case DialogueCondition.ViewPermit: return "翻到许可证再关闭";
+            case DialogueCondition.UseInfrared: return "开启红外";
+            case DialogueCondition.Decide: return "请核验并处置";
+            default: return "点击对话框继续";
+        }
     }
 
     public void Hide()
     {
         panel.SetActive(false);
+        documentHelp.SetActive(true);
     }
 
     private void NotifyNext()

@@ -7,7 +7,16 @@ public class DialogueController : MonoBehaviour
 
     private DialogueLine[] lines;
     private int lineIndex;
-    private Action onFinished;
+    private Action<DialogueLine> onFinished;
+    private string visitorName;
+    public DialogueLine CurrentLine
+    {
+        get
+        {
+            if (lines == null) return null;
+            return lines[lineIndex];
+        }
+    }
 
     private void Awake()
     {
@@ -19,47 +28,50 @@ public class DialogueController : MonoBehaviour
         dialogueUI.NextRequested -= ContinueDialogue;
     }
 
-    public void Play(DialogueLine[] newLines, Action finished)
+    public void Play(DialogueLine[] newLines, string name, Action<DialogueLine> finished)
     {
         lines = newLines;
+        visitorName = name;
         lineIndex = 0;
         onFinished = finished;
-        if (lines == null || lines.Length == 0)
-        {
-            FinishDialogue();
-            return;
-        }
-
-        dialogueUI.ShowLine(lines[lineIndex]);
+        ShowCurrentLine();
     }
 
-    public void NotifyDocumentDragged()
+    private void ShowCurrentLine()
     {
-        if (lines != null && lines[lineIndex].condition == DialogueCondition.DragDocument)
-            Advance();
+        DialogueLine line = CurrentLine;
+        dialogueUI.ShowLine(line, visitorName);
+        // 暂停句保留在屏幕上，交给核验按钮接管输入。
+        if (line.isPause) FinishGroup();
     }
 
     private void ContinueDialogue()
     {
-        if (lines != null && lines[lineIndex].condition == DialogueCondition.Continue)
-            Advance();
+        NotifyAction(DialogueCondition.Continue);
     }
 
-    private void Advance()
+    public void NotifyAction(DialogueCondition action)
     {
+        if (lines == null || CurrentLine.condition != action || CurrentLine.isPause) return;
+        if (lineIndex + 1 == lines.Length)
+        {
+            FinishGroup();
+            return;
+        }
         lineIndex++;
-        if (lineIndex < lines.Length)
-            dialogueUI.ShowLine(lines[lineIndex]);
-        else
-            FinishDialogue();
+        ShowCurrentLine();
     }
 
-    private void FinishDialogue()
+    private void FinishGroup()
     {
-        dialogueUI.Hide();
-        lines = null;
-        Action finished = onFinished;
+        DialogueLine last = CurrentLine;
+        Action<DialogueLine> finished = onFinished;
         onFinished = null;
-        finished?.Invoke();
+        if (!last.isPause)
+        {
+            dialogueUI.Hide();
+            lines = null;
+        }
+        finished?.Invoke(last);
     }
 }

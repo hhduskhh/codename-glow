@@ -11,6 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 23754659e6894cb4f8c896c4a8224410, type: 3}
   m_Name: TestRules
+  localSettlement: 晨光聚居地
   m_EditorClassIdentifier: 
   currentDate: 2030-06-01
   expiryDateInclusive: 1

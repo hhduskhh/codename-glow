@@ -14,6 +14,7 @@ public class MonitorController : MonoBehaviour
     private VisitorData visitor;
     private bool infraredEnabled;
     private bool infrared;
+    public event System.Action InfraredEnabled;
 
     private void Awake() { infraredButton.onClick.AddListener(ToggleInfrared); }
     private void OnDestroy() { infraredButton.onClick.RemoveListener(ToggleInfrared); }
@@ -37,6 +38,7 @@ public class MonitorController : MonoBehaviour
         if (!infraredEnabled || visitor == null) return;
         infrared = !infrared;
         Refresh();
+        if (infrared) InfraredEnabled?.Invoke();
     }
 
     private void Refresh()

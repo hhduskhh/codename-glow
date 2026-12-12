@@ -1,0 +1,5 @@
+group,sequence,condition
+D1S,7,DragDocument
+D1S,10,ViewIdentity
+D2S,12,ViewPermit
+D2S,23,UseInfrared

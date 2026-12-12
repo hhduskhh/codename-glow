@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Globalization;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
@@ -10,40 +11,59 @@ public static class DialogueImporter
     private const string DataFolder = "Assets/StageThree/Dialogue/";
     private const string DatabasePath = DataFolder + "CheckpointDialogue.asset";
 
-    [MenuItem("Tools/辉光/导入督察对话")]
+    [MenuItem("Tools/辉光/导入检查站对话")]
     public static void Import()
     {
-        List<string[]> bindings = ReadTable("Bindings.csv", "triggerId", "dialogueId");
-        List<string[]> lines = ReadTable("Lines.csv", "dialogueId", "speaker", "text", "condition");
-        Dictionary<string, List<DialogueLine>> linesByDialogue = new Dictionary<string, List<DialogueLine>>();
-        foreach (string[] row in lines)
+        List<string[]> rows = ReadTable("Dialog.csv", "character", "type", "group", "random",
+            "occasion", "reason", "sequence", "text", "nextGroup", "isPause", "isBranch");
+        Dictionary<string, List<DialogueLine>> groups = new Dictionary<string, List<DialogueLine>>();
+        foreach (string[] row in rows)
         {
-            if (row[0].Length == 0 || row[1].Length == 0 || row[2].Length == 0)
-                throw new FormatException("台词的对话 ID、发言人和正文必须填写。");
-            if (!Enum.TryParse(row[3], false, out DialogueCondition condition) || condition.ToString() != row[3])
-                throw new FormatException($"未知的对话条件：{row[3]}");
+            string group = row[2];
+            if (group == "" || row[0] == "" || row[7] == "")
+                throw new FormatException("组名、角色和台词不能为空。");
+            if (!groups.ContainsKey(group)) groups.Add(group, new List<DialogueLine>());
+            DialogueLine line = new DialogueLine();
+            line.speaker = row[0];
+            line.type = row[1];
+            if (row[3] != "") line.weight = float.Parse(row[3], CultureInfo.InvariantCulture);
+            if (row[4] != "") line.occasion = int.Parse(row[4]);
+            if (row[5] != "") line.reason = int.Parse(row[5]);
+            line.sequence = int.Parse(row[6]);
+            line.text = row[7];
+            line.nextGroup = row[8];
+            line.isPause = ReadFlag(row[9]);
+            line.isBranch = ReadFlag(row[10]);
+            if (line.isPause) line.condition = DialogueCondition.Decide;
+            groups[group].Add(line);
+        }
 
-            if (!linesByDialogue.TryGetValue(row[0], out List<DialogueLine> dialogueLines))
+        // 教学操作单独配置，保留原表的 11 列。按序号绑定，避免改台词后失效。
+        foreach (string[] step in ReadTable("TutorialSteps.csv", "group", "sequence", "condition"))
+        {
+            DialogueCondition action = (DialogueCondition)Enum.Parse(typeof(DialogueCondition), step[2]);
+            int index = int.Parse(step[1]);
+            bool found = false;
+            foreach (DialogueLine line in groups[step[0]])
             {
-                dialogueLines = new List<DialogueLine>();
-                linesByDialogue.Add(row[0], dialogueLines);
+                if (line.sequence != index) continue;
+                if (line.condition != DialogueCondition.Continue || found)
+                    throw new FormatException("重复或冲突的教学步骤 " + step[0] + index);
+                line.condition = action;
+                found = true;
             }
-
-            dialogueLines.Add(new DialogueLine { speaker = row[1], text = row[2], condition = condition });
+            if (!found) throw new FormatException("教学步骤找不到对应台词 " + step[0] + index);
         }
 
-        HashSet<string> triggerIds = new HashSet<string>();
         List<DialogueSequence> sequences = new List<DialogueSequence>();
-        foreach (string[] row in bindings)
+        foreach (string group in groups.Keys)
         {
-            if (row[0].Length == 0 || !triggerIds.Add(row[0]))
-                throw new FormatException($"空白或重复的对话触发 ID：{row[0]}");
-            if (!linesByDialogue.TryGetValue(row[1], out List<DialogueLine> dialogueLines))
-                throw new FormatException($"绑定的对话没有台词：{row[1]}");
-
-            sequences.Add(new DialogueSequence { triggerId = row[0], lines = dialogueLines.ToArray() });
+            List<DialogueLine> lines = groups[group];
+            lines.Sort(CompareSequence);
+            Validate(group, lines, groups);
+            sequences.Add(new DialogueSequence { triggerId = group, lines = lines.ToArray() });
         }
-
+        // 验证通过才写回原资产，场景里的引用保持不变。
         DialogueDatabase database = AssetDatabase.LoadAssetAtPath<DialogueDatabase>(DatabasePath);
         if (database == null)
         {
@@ -54,7 +74,45 @@ public static class DialogueImporter
         database.ReplaceSequences(sequences.ToArray());
         EditorUtility.SetDirty(database);
         AssetDatabase.SaveAssetIfDirty(database);
-        Debug.Log($"已导入 {sequences.Count} 组督察对话。");
+        Debug.Log($"已导入 {sequences.Count} 组检查站对话，{rows.Count} 条台词。");
+    }
+
+    private static bool ReadFlag(string value)
+    {
+        if (value == "YES") return true;
+        if (value == "" || value == "NO") return false;
+        throw new FormatException("对话标记应为 YES、NO 或空白 " + value);
+    }
+
+    private static int CompareSequence(DialogueLine a, DialogueLine b)
+    {
+        return a.sequence.CompareTo(b.sequence);
+    }
+
+    private static void Validate(string group, List<DialogueLine> lines,
+        Dictionary<string, List<DialogueLine>> groups)
+    {
+        HashSet<int> keys = new HashSet<int>();
+        float total = 0;
+        foreach (DialogueLine line in lines)
+        {
+            if (line.nextGroup != "" && line.nextGroup != "END" && !groups.ContainsKey(line.nextGroup))
+                throw new FormatException(group + " 跳转目标不存在 " + line.nextGroup);
+            if (line.sequence < 1 || line.sequence > lines.Count)
+                throw new FormatException(group + " 对话序号无效");
+            if (!(line.weight >= 0 && line.weight <= 1))
+                throw new FormatException(group + " 概率无效");
+            total += line.weight;
+            if (line.weight > 0) continue;
+            int key = line.sequence;
+            if (group == "N1" || group == "P2") key = line.occasion;
+            if (group == "P4") key = line.reason;
+            if (!keys.Add(key)) throw new FormatException(group + " 重复条件或序号 " + key);
+        }
+        if (total > 0 && (keys.Count > 0 || !Mathf.Approximately(total, 1f)))
+            throw new FormatException(group + " 随机候选的概率之和应为 1");
+        DialogueLine last = lines[lines.Count - 1];
+        if (!last.isPause && last.nextGroup == "") throw new FormatException(group + " 缺少跳转目标或 END");
     }
 
     private static List<string[]> ReadTable(string filename, params string[] header)

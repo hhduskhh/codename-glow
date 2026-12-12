@@ -2,10 +2,29 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
+// 数值与 Dialog.csv 中 P4 的 reason 对应。0 表示玩家误拒，不能编造证件问题。
+public enum InspectionReason
+{
+    None = 0, MissingCard = 1, Expired = 2, Photo = 3, MissingStamp = 4,
+    MissingNumber = 5, MissingName = 6, MissingSettlement = 7, MissingPermit = 8,
+    WrongStamp = 9, WrongNumber = 10, WrongName = 11, WrongSettlement = 12,
+    NonLocal = 13, DifferentHolder = 14, Altered = 15, District = 16, PermitDate = 17,
+    PermitStamp = 18, CardType = 19, CardDate = 20, PermitType = 21
+}
+
 // 只保存本次标准答案，不操作场景和按钮。
 public class InspectionResult
 {
+    public InspectionReason firstReason;
     public bool documentsValid;
+
+    // 拒绝时只说首个明确原因，收班台账仍保留全部问题。
+    public void AddReason(InspectionReason code, string description)
+    {
+        if (reasons.Count == 0) firstReason = code;
+        reasons.Add(description);
+    }
+
     public bool shouldReport;
     public InspectionDecision ExpectedDecision
     {
@@ -35,35 +54,45 @@ public static class InspectionEvaluator
         DocumentData card = visitor.identityCard;
         if (card == null)
         {
-            result.reasons.Add("未提交身份证。");
+            result.AddReason(InspectionReason.MissingCard, "未提交身份证。");
             return result;
         }
 
-        if (card.documentType != DocumentType.IdentityCard) result.reasons.Add("未提交正确类型的身份证。");
-        if (string.IsNullOrWhiteSpace(card.personName) || card.personName != visitor.visitorName)
-            result.reasons.Add("证件姓名与本人不符。");
-        if (string.IsNullOrWhiteSpace(card.personNumber) || card.personNumber != visitor.personNumber)
-            result.reasons.Add("证件人员编号与本人不符。");
-        if (!IsNumberValid(card.personNumber, rules)) result.reasons.Add("人员编号格式无效。");
-        if (string.IsNullOrWhiteSpace(card.settlement) || card.settlement != visitor.settlement)
-            result.reasons.Add("证件聚居地与本人不符。");
+        if (card.documentType != DocumentType.IdentityCard) result.AddReason(InspectionReason.CardType, "未提交正确类型的身份证。");
+        if (string.IsNullOrWhiteSpace(card.personName))
+            result.AddReason(InspectionReason.MissingName, "身份证缺少姓名。");
+        else if (card.personName != visitor.visitorName)
+            result.AddReason(InspectionReason.WrongName, "证件姓名与本人不符。");
+        if (string.IsNullOrWhiteSpace(card.personNumber))
+            result.AddReason(InspectionReason.MissingNumber, "身份证缺少人员编号。");
+        else if (card.personNumber != visitor.personNumber)
+            result.AddReason(InspectionReason.WrongNumber, "证件人员编号与本人不符。");
+        else if (!IsNumberValid(card.personNumber, rules)) result.AddReason(InspectionReason.WrongNumber, "人员编号格式无效。");
+        if (string.IsNullOrWhiteSpace(card.settlement))
+            result.AddReason(InspectionReason.MissingSettlement, "身份证缺少居住地。");
+        else if (card.settlement != visitor.settlement)
+            result.AddReason(InspectionReason.WrongSettlement, "证件聚居地与本人不符。");
 
         // 当前用同一张身份图片引用核对，后续有独立证件照时可改为照片身份 ID。
         if (card.photo == null || visitor.appearance == null || card.photo != visitor.appearance)
-            result.reasons.Add("证件照片与本人不符。");
+            result.AddReason(InspectionReason.Photo, "证件照片与本人不符。");
 
         DateTime expiry;
         if (!DateTime.TryParseExact(card.validUntil, "yyyy-MM-dd",
             CultureInfo.InvariantCulture, DateTimeStyles.None, out expiry))
-            result.reasons.Add("身份证有效期格式无效。");
+            result.AddReason(InspectionReason.CardDate, "身份证有效期格式无效。");
         else if (expiry < currentDate || (!rules.expiryDateInclusive && expiry == currentDate))
-            result.reasons.Add("身份证已过期。");
+            result.AddReason(InspectionReason.Expired, "身份证已过期。");
 
-        if (card.stampId != rules.validStampId || card.stamp == null || card.stamp != rules.validStamp)
-            result.reasons.Add("身份证核验印章无效。");
+        if (card.stamp == null || string.IsNullOrWhiteSpace(card.stampId))
+            result.AddReason(InspectionReason.MissingStamp, "身份证缺少核验印章。");
+        else if (card.stampId != rules.validStampId || card.stamp != rules.validStamp)
+            result.AddReason(InspectionReason.WrongStamp, "身份证核验印章无效。");
 
         if (rules.inspectEntryPermits)
             CheckPermit(visitor, card, rules, currentDate, result);
+        else if (!string.IsNullOrEmpty(rules.localSettlement) && visitor.settlement != rules.localSettlement)
+            result.AddReason(InspectionReason.NonLocal, "今天仅限本地居民通行。");
         result.documentsValid = result.reasons.Count == 0;
         return result;
     }
@@ -74,19 +103,19 @@ public static class InspectionEvaluator
         DocumentData permit = visitor.entryPermit;
         if (permit == null)
         {
-            if (visitor.settlement != rules.localSettlement) result.reasons.Add("外地访客缺入境许可证。");
+            if (visitor.settlement != rules.localSettlement) result.AddReason(InspectionReason.MissingPermit, "外地访客缺入境许可证。");
             return;
         }
-        if (permit.documentType != DocumentType.EntryPermit) result.reasons.Add("入境许可证类型不符。");
-        if (permit.personName != card.personName) result.reasons.Add("两证持有人不一致。");
-        if (permit.isAltered) result.reasons.Add("入境许可证有涂改。");
-        if (permit.permittedDistrict != rules.checkpointDistrict) result.reasons.Add("准许城区与本站不符。");
+        if (permit.documentType != DocumentType.EntryPermit) result.AddReason(InspectionReason.PermitType, "入境许可证类型不符。");
+        if (permit.personName != card.personName) result.AddReason(InspectionReason.DifferentHolder, "两证持有人不一致。");
+        if (permit.isAltered) result.AddReason(InspectionReason.Altered, "入境许可证有涂改。");
+        if (permit.permittedDistrict != rules.checkpointDistrict) result.AddReason(InspectionReason.District, "准许城区与本站不符。");
         DateTime end;
         if (!DateTime.TryParseExact(permit.validUntil, "yyyy-MM-dd", CultureInfo.InvariantCulture,
             DateTimeStyles.None, out end) || end < today || (!rules.expiryDateInclusive && end == today))
-            result.reasons.Add("入境期限无效。");
+            result.AddReason(InspectionReason.PermitDate, "入境期限无效。");
         if (permit.stamp == null || permit.stamp != rules.permitStamp || permit.stampId != rules.permitStampId)
-            result.reasons.Add("审批公章无效。");
+            result.AddReason(InspectionReason.PermitStamp, "审批公章无效。");
     }
 
     private static bool IsNumberValid(string number, DocumentRules rules)

@@ -7459,9 +7459,9 @@ MonoBehaviour:
   clockText: {fileID: 1204979007}
   dateText: {fileID: 1202559516}
   tutorial: {fileID: 1232774486}
-  settleWhenQueueEmptyForTesting: 1
+  settleWhenQueueEmptyForTesting: 0
   secondWorkday: {fileID: 11400000, guid: c6d751672b7d1160c312118c84f31a57, type: 2}
-  testSecondWorkday: 1
+  testSecondWorkday: 0
   rulebook: {fileID: 2032739540}
 --- !u!114 &1232774486
 MonoBehaviour:
@@ -7476,10 +7476,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   database: {fileID: 11400000, guid: e1d471708169c314da772d6b113fbb37, type: 2}
-  triggerId: checkpoint_tutorial
+  rulebook: {fileID: 2032739540}
+  monitor: {fileID: 2400000014}
   dialogue: {fileID: 1232774487}
   documentDesk: {fileID: 2100000002}
-  practiceDocument: {fileID: 11400000, guid: 33f3b43437fbac14fa65f31c20700ca0, type: 2}
+  supervisor: {fileID: 11400000, guid: 0aa985287b5949c4b99afbe361461121, type: 2}
 --- !u!114 &1232774487
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7506,6 +7507,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   panel: {fileID: 716599442}
+  documentHelp: {fileID: 1350276429}
   speakerText: {fileID: 1693470664}
   lineText: {fileID: 1438985053}
   continueArea: {fileID: 1064610924}

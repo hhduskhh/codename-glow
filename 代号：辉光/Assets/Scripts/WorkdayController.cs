@@ -17,7 +17,7 @@ public class WorkdayController : MonoBehaviour
     [SerializeField] private bool settleWhenQueueEmptyForTesting;
 
     [SerializeField] private WorkdayData secondWorkday;
-    [Tooltip("从 CheckPoint 直接试玩第二关，跳过第一关教程。")]
+    [Tooltip("直接试玩第二关，包括第二天的督察教学。")]
     [SerializeField] private bool testSecondWorkday;
     [SerializeField] private RulebookUI rulebook;
 
@@ -29,7 +29,7 @@ public class WorkdayController : MonoBehaviour
     private void Start()
     {
         if (testSecondWorkday && secondWorkday != null) workday = secondWorkday;
-        inspection.Configure(workday.rules);
+        inspection.Configure(workday.rules, tutorial);
         if (rulebook != null) rulebook.Configure(workday.rules);
         inspection.DecisionSubmitted += RecordDecision;
         inspection.VisitorLeft += CallNextVisitor;
@@ -42,10 +42,7 @@ public class WorkdayController : MonoBehaviour
         if (dateText != null && workday.rules != null)
             dateText.text = (workday.rules.currentDate ?? string.Empty).Replace('-', '.');
 
-        if (tutorial != null && !workday.rules.enableReporting)
-            tutorial.PlayTutorial(StartWorkday);
-        else
-            StartWorkday();
+        inspection.PlayTutorial(StartWorkday);
     }
 
     private void OnDestroy()
