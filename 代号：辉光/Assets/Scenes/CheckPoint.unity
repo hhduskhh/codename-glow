@@ -708,7 +708,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -12, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 164, y: 74}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &88461549
@@ -1781,10 +1781,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1643915402}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -21.9, y: -0.25}
+  m_SizeDelta: {x: 210, y: 131.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &237268508
 MonoBehaviour:
@@ -1801,14 +1801,14 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_RaycastPadding: {x: 0, y: 0, z: -1.5, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2134485534, guid: 1b4f3ff6dc1a4c999103c694d379c528, type: 3}
+  m_Sprite: {fileID: -1142818032, guid: e7e0836494564cbfb7346f3f844cd74a, type: 3}
   m_Type: 0
-  m_PreserveAspect: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -8343,6 +8343,7 @@ GameObject:
   - component: {fileID: 1370563126}
   - component: {fileID: 1370563125}
   - component: {fileID: 1370563124}
+  - component: {fileID: 254110111}
   m_Layer: 0
   m_Name: RejectButton
   m_TagString: Untagged
@@ -8368,9 +8369,21 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 105, y: 0}
-  m_SizeDelta: {x: 210, y: 131.4}
+  m_AnchoredPosition: {x: 90.55, y: -0.2}
+  m_SizeDelta: {x: 169.6, y: 78.8}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &254110111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370563122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0615f3c83d4941af8765638293fd64c4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!114 &1370563124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9557,10 +9570,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1370563123}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 14.45, y: 0.2}
+  m_SizeDelta: {x: 210, y: 131.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1509349433
 MonoBehaviour:
@@ -10244,6 +10257,7 @@ GameObject:
   - component: {fileID: 1643915405}
   - component: {fileID: 1643915404}
   - component: {fileID: 1643915403}
+  - component: {fileID: 254110110}
   m_Layer: 0
   m_Name: ApproveButton
   m_TagString: Untagged
@@ -10269,9 +10283,21 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -105, y: 0}
-  m_SizeDelta: {x: 210, y: 131.4}
+  m_AnchoredPosition: {x: -83.1, y: 0.25}
+  m_SizeDelta: {x: 169.2, y: 76.7}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &254110110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643915401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0615f3c83d4941af8765638293fd64c4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!114 &1643915403
 MonoBehaviour:
   m_ObjectHideFlags: 0

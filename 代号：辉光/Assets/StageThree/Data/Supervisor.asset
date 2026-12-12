@@ -16,7 +16,7 @@ MonoBehaviour:
   visitorName: 督察
   personNumber: HG-0000
   settlement: 晨光聚居地
-  appearance: {fileID: 21300000, guid: 49733ce322e944744b0345040777d1f5, type: 3}
+  appearance: {fileID: 21300000, guid: a10d4081e5074c6f9749fd910446ca28, type: 3}
   identityCard: {fileID: 11400000, guid: b824af6880be4f36b90716666e907f7d, type: 2}
-  frontPortrait: {fileID: 21300000, guid: 49733ce322e944744b0345040777d1f5, type: 3}
+  frontPortrait: {fileID: 21300000, guid: b161d52ec1def29479ed8f2edea2ba04, type: 3}
   backPlaceholder: {fileID: -1642469695, guid: 7c5f85440b4163546b35dff7c5152fb4, type: 3}

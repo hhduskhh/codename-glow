@@ -16,10 +16,10 @@ MonoBehaviour:
   personNumber: HG-0010
   settlement: 晨光聚居地
   visitorName: 林晨
-  appearance: {fileID: 21300000, guid: a10d4081e5074c6f9749fd910446ca28, type: 3}
+  appearance: {fileID: 21300000, guid: 8eb4d971de8242b6bf543e4860557363, type: 3}
   identityCard: {fileID: 11400000, guid: 4dfd3e439d79efc871184736b178b7bd, type: 2}
   testDescription: 本地有效身份证
   entryPermit: {fileID: 0}
-  frontPortrait: {fileID: 21300000, guid: b161d52ec1def29479ed8f2edea2ba04, type: 3}
-  backPlaceholder: {fileID: -1642469695, guid: 7c5f85440b4163546b35dff7c5152fb4, type: 3}
+  frontPortrait: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
+  backPlaceholder: {fileID: -1966655754, guid: 7c5f85440b4163546b35dff7c5152fb4, type: 3}
   isImpostor: 0

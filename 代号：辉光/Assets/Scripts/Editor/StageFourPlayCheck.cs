@@ -156,6 +156,7 @@ public static class StageFourPlayCheck
             }
             if (!working)
             {
+                CheckSupervisor();
                 Require(scores.Records.Count == 0 && TextOf("ClockTime") == "08:00", "教学期间计分或走时");
                 if (line.occasion == 11 && line.sequence == 1) Debug.Log("GLOW TUTORIAL " + line.text);
             }
@@ -192,6 +193,57 @@ public static class StageFourPlayCheck
             }
         }
         throw new Exception("找不到测试随机种子");
+    }
+
+    // 教学的每句台词都要显示同一位督察，两天的普通访客不能复用他的脸。
+    private static void CheckSupervisor()
+    {
+        VisitorData supervisor = UnityEngine.Object.FindObjectOfType<DialogueTrigger>().Supervisor;
+        Image front = GameObject.Find("VisitorPhoto").GetComponent<Image>();
+        Require(front.enabled && front.sprite == supervisor.frontPortrait &&
+            AssetDatabase.GetAssetPath(front.sprite) == "Assets/Art/Characters/Visitor01.png", "督察立绘错误");
+        Require(supervisor.backPlaceholder.name == "Visitor01Back", "督察背影错误");
+        if (!secondDay)
+        {
+            Image photo = GameObject.Find("IdentityCard/PhotoImage").GetComponent<Image>();
+            Require(photo.enabled && photo.sprite == supervisor.appearance &&
+                AssetDatabase.GetAssetPath(photo.sprite) == "Assets/Art/Characters/Visitor01IdentityPhoto.png",
+                "督察证件照错误");
+        }
+        foreach (VisitorData visitor in activeDay.visitors)
+        {
+            Require(visitor.frontPortrait != supervisor.frontPortrait && visitor.appearance != supervisor.appearance
+                && visitor.backPlaceholder != supervisor.backPlaceholder, "普通访客误用了督察素材");
+        }
+    }
+
+    private static Button HitButton(Transform panel, Vector2 point)
+    {
+        PointerEventData pointer = new PointerEventData(EventSystem.current);
+        pointer.position = RectTransformUtility.WorldToScreenPoint(null, panel.TransformPoint(point));
+        var hits = new System.Collections.Generic.List<RaycastResult>();
+        EventSystem.current.RaycastAll(pointer, hits);
+        if (hits.Count == 0) return null;
+        return hits[0].gameObject.GetComponentInParent<Button>();
+    }
+
+    // 用原画上的中心和半径取样，避免按钮矩形本身放错了还测不出来。
+    private static void CheckOval(string buttonName, string spriteName, Vector2 center, Vector2 radius)
+    {
+        Button button = ButtonNamed(buttonName);
+        Transform panel = button.transform.parent;
+        Require(button.image.sprite.name == spriteName, buttonName + " 面板切片错误");
+        Require(HitButton(panel, center) == button, buttonName + " 中心不可点");
+        for (int degrees = 0; degrees < 360; degrees += 5)
+        {
+            float angle = degrees * Mathf.Deg2Rad;
+            Vector2 edge = new Vector2(Mathf.Cos(angle) * radius.x, Mathf.Sin(angle) * radius.y);
+            Require(HitButton(panel, center + edge * 0.995f) == button, buttonName + " 漏点 " + degrees);
+            Require(HitButton(panel, center + edge * 1.005f) == null, buttonName + " 越界 " + degrees);
+        }
+        for (int y = -60; y <= 60; y += 5)
+            Require(HitButton(panel, new Vector2(3.6f, y)) == null, "两键间隙可以触发处置");
+        Debug.Log("GLOW PROPERTY PASS " + buttonName + " " + spriteName + " angles=72 gap=25");
     }
 
     private static int Cards()
@@ -267,6 +319,14 @@ public static class StageFourPlayCheck
                 if (!working)
                 {
                     Require(sawDrag && Cards() == 1, "未完成练习");
+                    if (run == 0)
+                    {
+                        Canvas.ForceUpdateCanvases();
+                        CheckOval("ApproveButton", "ApprovePanel", new Vector2(-83.1f, 0.25f), new Vector2(84.6f, 38.35f));
+                        CheckOval("RejectButton", "RejectPanel", new Vector2(90.55f, -0.2f), new Vector2(84.8f, 39.4f));
+                        Require(ButtonNamed("ReportButton").image.sprite.name == "ReportPanel", "上报图片被改动");
+                        StageFiveEvidence.Capture("01b-supervisor");
+                    }
                     practiceCount++;
                     if (run == 0) Click("ApproveButton");
                     else Click("RejectButton");
@@ -284,6 +344,17 @@ public static class StageFourPlayCheck
         if (secondDay && activeDay.visitors[count].entryPermit != null) expectedCards++;
         if (run == 2 && count == 1) expectedCards = 0;
         Require(Cards() == expectedCards, "递证数量不符");
+        if (count == 0 && run < 2)
+        {
+            VisitorData first = activeDay.visitors[0];
+            Image photo = GameObject.Find("IdentityCard/PhotoImage").GetComponent<Image>();
+            Require(photo.enabled && photo.sprite != null && photo.sprite == first.appearance &&
+                photo.sprite != first.frontPortrait, "第一位访客应使用本人的单独证件照");
+            Require(GameObject.Find("VisitorPhoto").GetComponent<Image>().sprite == first.frontPortrait,
+                "教学结束后窗口没有切换到第一位访客");
+            Debug.Log("GLOW PROPERTY PASS first visitor day=" + (run + 1) + " photo=" + photo.sprite.name);
+        }
+        if (run == 0 && count == 0) StageFiveEvidence.Capture("01c-first-visitor");
         if (run == 0 && count == 1) StageFiveEvidence.Capture("02-documents");
         TMP_Text label = GameObject.Find("ScreenLabel").GetComponent<TMP_Text>();
         Image window = GameObject.Find("MonitorWindow").GetComponent<Image>();
