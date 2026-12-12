@@ -21,6 +21,6 @@ MonoBehaviour:
   testDescription: 证件合规、红外双热源
   entryPermit: {fileID: 11400000, guid: 02b8156a1cab101dbe9f9fd1915d4c51, type: 2}
   frontPortrait: {fileID: 2129292711, guid: 55be5939e44f413da9cdbb7e14b5f37f, type: 3}
-  backPlaceholder: {fileID: 2129292711, guid: 55be5939e44f413da9cdbb7e14b5f37f, type: 3}
+  backPlaceholder: {fileID: -640995842, guid: 7c5f85440b4163546b35dff7c5152fb4, type: 3}
   isImpostor: 1
   infraredPlaceholder: {fileID: 58949993, guid: 19d4e728c4b045b893a89c655ceac563, type: 3}

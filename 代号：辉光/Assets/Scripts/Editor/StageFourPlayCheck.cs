@@ -17,6 +17,7 @@ public static class StageFourPlayCheck
     private static double deadline;
     private static bool secondDay;
     private static bool sawDrag;
+    private static WorkdayData activeDay;
     private static readonly string[] Actions = { "ReportButton", "ApproveButton", "RejectButton", "RejectButton", "ApproveButton", "ReportButton" };
 
     static StageFourPlayCheck()
@@ -41,6 +42,7 @@ public static class StageFourPlayCheck
         string dayField = secondDay ? "secondWorkday" : "workday";
         SerializedProperty dayProperty = settings.FindProperty(dayField);
         WorkdayData day = UnityEngine.Object.Instantiate((WorkdayData)dayProperty.objectReferenceValue);
+        activeDay = day;
         day.durationSeconds = 9f;
         dayProperty.objectReferenceValue = day;
         settings.FindProperty("settleWhenQueueEmptyForTesting").boolValue = false;
@@ -98,14 +100,24 @@ public static class StageFourPlayCheck
             if (phase == 2 || phase == 4)
             {
                 if (!ButtonNamed("ApproveButton").interactable) return;
+                TMP_Text label = GameObject.Find("ScreenLabel").GetComponent<TMP_Text>();
+                Image window = GameObject.Find("MonitorWindow").GetComponent<Image>();
+                Image back = GameObject.Find("MonitorBack").GetComponent<Image>();
+                Image heat = GameObject.Find("MonitorSilhouette").GetComponent<Image>();
+                Button infrared = ButtonNamed("InfraredButton");
+                Require(window.enabled && window.sprite != null && back.enabled && back.sprite != null, "缺少窗口或背影");
+                Require(back.sprite == activeDay.visitors[count].backPlaceholder, "背影与来访者配置不符");
+                Require(!heat.enabled && label.text == string.Empty, "新访客未复位");
+                Require(infrared.interactable == secondDay, "红外按钮开放时间错误");
                 if (secondDay)
                 {
-                    TMP_Text label = GameObject.Find("ScreenLabel").GetComponent<TMP_Text>();
-                    Require(label.text == "背面示意", "新访客未复位");
-                    ButtonNamed("InfraredButton").onClick.Invoke();
-                    Require(label.text.Contains("两处") == (count >= 4), "红外线索不匹配");
+                    infrared.onClick.Invoke();
+                    Require(!window.enabled && !back.enabled && heat.enabled && heat.sprite != null, "红外画面切换失败");
+                    Require(label.text.Contains("红外") && label.text.Contains("两处") == (count >= 4), "红外线索不匹配");
                     if (count == 1)
                     {
+                        infrared.onClick.Invoke();
+                        Require(window.enabled && back.enabled && !heat.enabled && label.text == string.Empty, "未切回普通画面");
                         ButtonNamed("RulebookButton").onClick.Invoke();
                         ButtonNamed("SwitchDocumentPage").onClick.Invoke();
                         Require(GameObject.Find("SampleIdentity").transform.Find("TypeText").GetComponent<TMP_Text>().text == "入境许可证格式示意", "范本翻页失败");
@@ -119,6 +131,8 @@ public static class StageFourPlayCheck
                 Require(button.interactable, "处置按钮未开启");
                 button.onClick.Invoke();
                 button.onClick.Invoke();
+                Require(window.enabled && !back.enabled && !heat.enabled && label.text == string.Empty, "离场后未恢复空窗口");
+                Require(!infrared.interactable, "空窗口仍能开启红外");
                 count++;
                 Require(scores.Records.Count == count, "重复或丢失记录");
                 InspectionRecord last = scores.Records[count - 1];

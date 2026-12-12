@@ -20,3 +20,4 @@ MonoBehaviour:
   identityCard: {fileID: 11400000, guid: bb2f913924a5dd54288a165a3f528da0, type: 2}
   testDescription:
   frontPortrait: {fileID: 2117455919, guid: 290faec5d85747809a9f55c2daac1647, type: 3}
+  backPlaceholder: {fileID: 752836450, guid: 7c5f85440b4163546b35dff7c5152fb4, type: 3}

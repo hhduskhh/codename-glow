@@ -5,6 +5,9 @@ using UnityEngine.UI;
 public class MonitorController : MonoBehaviour
 {
     [SerializeField] private Button infraredButton;
+    // 背景与人物分层，访客离开时只留下空窗口。
+    [SerializeField] private Image windowImage;
+    [SerializeField] private Image backPortrait;
     [SerializeField] private Image silhouette;
     [SerializeField] private TMP_Text screenLabel;
     [SerializeField] private Sprite defaultSilhouette;
@@ -38,19 +41,30 @@ public class MonitorController : MonoBehaviour
 
     private void Refresh()
     {
-        infraredButton.interactable = infraredEnabled && visitor != null;
-        silhouette.enabled = visitor != null;
-        silhouette.sprite = null;
-        if (visitor == null)
+        bool hasVisitor = visitor != null;
+        infraredButton.interactable = infraredEnabled && hasVisitor;
+
+        // 普通画面居中显示背影，红外画面沿用左侧人像、右侧线索的布局。
+        windowImage.enabled = !infrared;
+        backPortrait.enabled = hasVisitor && !infrared;
+        silhouette.enabled = infrared;
+        screenLabel.text = string.Empty;
+
+        if (!hasVisitor)
         {
-            screenLabel.text = "监控待机";
+            backPortrait.sprite = null;
+            silhouette.sprite = null;
             return;
         }
-        Sprite view = infrared ? visitor.infraredPlaceholder : visitor.backPlaceholder;
-        silhouette.sprite = view != null ? view : defaultSilhouette;
-        silhouette.color = infrared ? new Color(1f, 0.56f, 0.2f) : Color.gray;
-        screenLabel.text = infrared ? "红外示意" : "背面示意";
-        // 占位层呈现一个可观察的身体特征，身份和处置结论留到收班。
-        if (infrared && visitor.isImpostor) screenLabel.text += "\n胸腔有两处心脏热源";
+
+        backPortrait.sprite = visitor.backPlaceholder;
+        if (backPortrait.sprite == null) backPortrait.sprite = defaultSilhouette;
+        if (!infrared) return;
+
+        // 没有专用红外姿势时，用这位访客的背影，避免切换后变成其他人。
+        silhouette.sprite = visitor.infraredPlaceholder;
+        if (silhouette.sprite == null) silhouette.sprite = backPortrait.sprite;
+        screenLabel.text = "红外示意";
+        if (visitor.isImpostor) screenLabel.text += "\n胸腔有两处心脏热源";
     }
 }
