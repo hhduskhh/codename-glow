@@ -4,10 +4,33 @@ using UnityEngine;
 
 public static class VisitorDocuments
 {
-    // 每份证件都是本次工作日的副本。先按规则填对，再只改变抽中的一项。
-    public static void Issue(VisitorData visitor, VisitorCaseLibrary library, DocumentRules rules,
-        InspectionReason issue, System.Random random)
+    // 保留合规、缺证案例。追加的问题只改身份证上能通过日期、范本或本人核实的内容。
+    public static bool CanCombine(InspectionReason issue, InspectionReason extra)
     {
+        if (issue == InspectionReason.None || issue == InspectionReason.MissingCard ||
+            issue == InspectionReason.MissingPermit || issue == extra) return false;
+
+        switch (extra)
+        {
+            case InspectionReason.Expired:
+            case InspectionReason.WrongNumber:
+            case InspectionReason.Photo:
+                return true;
+            case InspectionReason.MissingStamp:
+            case InspectionReason.WrongStamp:
+                // 同一枚章不能既缺失又是假章。
+                return issue != InspectionReason.MissingStamp && issue != InspectionReason.WrongStamp;
+            default:
+                return false;
+        }
+    }
+
+    // 证件只生成一次，在同一份资料上依次修改两个不同的字段。
+    public static void Issue(VisitorData visitor, VisitorCaseLibrary library, DocumentRules rules,
+        InspectionReason issue, System.Random random, InspectionReason extra = InspectionReason.None)
+    {
+        if (extra != InspectionReason.None && !CanCombine(issue, extra))
+            throw new ArgumentException("无法同时展示这两种证件错误 " + issue + " " + extra);
         DateTime today = DateTime.ParseExact(rules.currentDate, "yyyy-MM-dd", CultureInfo.InvariantCulture);
         visitor.identityCard = null;
         visitor.entryPermit = null;
@@ -29,6 +52,14 @@ public static class VisitorDocuments
         }
 
         string expired = today.AddDays(-random.Next(1, 61)).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        ApplyIssue(visitor, library, issue, expired);
+        if (extra != InspectionReason.None) ApplyIssue(visitor, library, extra, expired);
+    }
+
+    private static void ApplyIssue(VisitorData visitor, VisitorCaseLibrary library,
+        InspectionReason issue, string expired)
+    {
+        DocumentData card = visitor.identityCard;
         switch (issue)
         {
             case InspectionReason.None:

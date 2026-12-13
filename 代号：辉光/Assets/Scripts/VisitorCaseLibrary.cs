@@ -15,6 +15,8 @@ public class VisitorCase
 public class VisitorCaseLibrary : ScriptableObject
 {
     public VisitorCase[] slots;
+    [Tooltip("每班随机选一位有证件问题的普通访客，从这里再选一项不冲突的身份证错误。留空则不追加。")]
+    public InspectionReason[] additionalCardIssues;
     public string[] temporaryNames;
     public VisitorData[] appearances;
     public string outsideSettlement;

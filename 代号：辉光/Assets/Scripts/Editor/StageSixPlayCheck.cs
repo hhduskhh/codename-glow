@@ -28,6 +28,9 @@ public static class StageSixPlayCheck
     private static string previousFirst;
     private static string pendingReply;
     private static int replyIndex;
+    private static int pairVisit;
+    private static int explanationCount;
+    private static InspectionResult pairResult;
     private static DialogueDatabase table;
     private static readonly string[] groups = { "Ta", "Tb", "Tc" };
     private static bool Second => round == 2 || round == 3;
@@ -49,6 +52,9 @@ public static class StageSixPlayCheck
     private static void SceneReady(Scene scene, LoadSceneMode mode)
     {
         loading = false;
+        pairVisit = 0;
+        pairResult = null;
+        explanationCount = 0;
         lastClock = null;
         checkedPhase = -1;
         sampleClock = null;
@@ -127,7 +133,7 @@ public static class StageSixPlayCheck
             }
             if (GameObject.Find("SettlementPanel"))
             {
-                Settlement();
+                Settlement(scores);
                 return;
             }
             if (GameObject.Find("WaitButton"))
@@ -141,6 +147,13 @@ public static class StageSixPlayCheck
             if (!Second && WaitingForClock(line)) return;
             var body = GameObject.Find("Line").GetComponent<TMP_Text>();
             Require(body.text == line.text && !body.isTextOverflowing, "台词溢出 " + line.text);
+            if (pairVisit > 0 && count == pairVisit && line.reason >= 0)
+            {
+                explanationCount++;
+                Require(line.reason == (int)pairResult.firstReason && explanationCount == 1, "拒绝解释重复或说错原因");
+                Debug.Log($"GLOW SEVEN REPLY run={round + 1} {line.text}");
+                StageFiveEvidence.Capture("run-" + (round + 1) + "-reply", "Logs/StageSeven", "ApproveButton");
+            }
             if (line.occasion == DialogueOccasion.Tutorial)
             {
                 string speaker = "督察";
@@ -313,6 +326,22 @@ public static class StageSixPlayCheck
             pendingReply = v.storyGroup + (round == 0 ? "JT" : "JF");
             replyIndex = 0;
         }
+        if (v.entryPermit)
+        {
+            StageSevenChecks.SeparateDocuments();
+            StageSevenChecks.CheckDisplay(v);
+        }
+        if (expected.reasons.Count == 2)
+        {
+            Require(!story && pairVisit == 0, "剧情访客或同班多人出现双错");
+            pairVisit = count + 1;
+            pairResult = expected;
+            StageSevenChecks.CheckPair(v, day.rules, expected);
+            if (!v.entryPermit) StageSevenChecks.CheckDisplay(v);
+            // 最后一轮故意放错这一人，并在下班时检查错误人数只增加一次。
+            if (round == 3) choice = InspectionDecision.Approve;
+            StageFiveEvidence.Capture("run-" + (round + 1) + "-cards", "Logs/StageSeven", "ApproveButton");
+        }
         Debug.Log($"GLOW SIX VISIT run={round + 1} index={count + 1} {v.visitorName} {v.personNumber} {v.storyGroup} {v.testDescription} {choice}");
         Click(choice + "Button");
         var controller = UnityEngine.Object.FindObjectOfType<InspectionController>();
@@ -323,12 +352,26 @@ public static class StageSixPlayCheck
         Require(scores.Records.Count == count && scores.Records[count - 1].visitorId == v.visitorId, "重复点击或记录串人");
     }
 
-    private static void Settlement()
+    private static void Settlement(ScoreTracker scores)
     {
         CheckSettlementCover();
         Require(count == 6 && Label("ClockTime") == "18:00", "收班错误");
         var details = GameObject.Find("ResultReasonText").GetComponent<TMP_Text>();
-        Require(!details.isTextOverflowing && details.text.StartsWith(round == 1 ? "正确 3" : "正确 6"), "结算错误 " + details.text);
+        int correct = 6;
+        if (round == 1) correct = 3;
+        if (round == 3) correct = 5;
+        string summary = $"正确 {correct}　错误 {6 - correct}　总分 {correct}";
+        Require(!details.isTextOverflowing && details.text.StartsWith(summary), "结算错误 " + details.text);
+        Require(pairVisit > 0 && explanationCount == (round == 3 ? 0 : 1), "双错访客或解释次数错误");
+        InspectionRecord record = scores.Records[pairVisit - 1];
+        string reasons = pairResult.reasons[0].TrimEnd('。') + "；" + pairResult.reasons[1];
+        // 结算开头用换行符，后面的 AppendLine 在 Windows 写入回车和换行。按同一种换行核对。
+        string[] rows = details.text.Replace("\r\n", "\n").Split('\n');
+        Require(record.reasons == reasons, "台账与证件问题不符 " + record.reasons + " 预期 " + reasons);
+        Require(rows[pairVisit * 2 + 1].EndsWith(reasons), "结算漏掉问题或串人 " + details.text);
+        Require(record.isCorrect == (round != 3) && record.scoreChange == (round == 3 ? 0 : 1), "多处错误改变单人分数");
+        Debug.Log($"GLOW SEVEN END run={round + 1} {record.visitorName} {record.decision} {reasons} {summary}");
+        StageFiveEvidence.Capture("run-" + (round + 1) + "-end", "Logs/StageSeven", "ApproveButton");
         Require((GameObject.Find("GoHomeButton") != null) == !Second, "末日按钮错误");
         if (round == 1) Capture("06-settlement");
         if (round == 2) Capture("10-final");

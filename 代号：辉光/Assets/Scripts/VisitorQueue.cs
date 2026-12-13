@@ -52,7 +52,9 @@ public sealed class VisitorQueue : IDisposable
             names[0] = names[1];
             names[1] = first;
         }
-        int pose = random.Next(library.appearances.Length);
+        // 先抽整班的基础案例，再从合适的人中随机选一位。这样不会总是第一个有问题的人中选。
+        InspectionReason[] issues = new InspectionReason[slots.Length];
+        List<int> candidates = new List<int>();
         for (int i = 0; i < slots.Length; i++)
         {
             VisitorCase slot = slots[i];
@@ -60,15 +62,47 @@ public sealed class VisitorQueue : IDisposable
                 (slot.fromOutside && !rules.inspectEntryPermits))
                 throw new ArgumentException("案例与本关规则不符 " + slot.label);
 
+            issues[i] = slot.possibilities[random.Next(slot.possibilities.Length)];
+            if (!slot.isImpostor && CanAddIssue(issues[i])) candidates.Add(i);
+        }
+        int selected = -1;
+        if (candidates.Count > 0) selected = candidates[random.Next(candidates.Count)];
+
+        int pose = random.Next(library.appearances.Length);
+        for (int i = 0; i < slots.Length; i++)
+        {
+            VisitorCase slot = slots[i];
             VisitorData visitor = NewVisitor(library.appearances[pose], names[i]);
             pose = (pose + 1) % library.appearances.Length;
             visitor.isImpostor = slot.isImpostor;
             if (slot.fromOutside) visitor.settlement = library.outsideSettlement;
-            InspectionReason issue = slot.possibilities[random.Next(slot.possibilities.Length)];
-            visitor.testDescription = slot.label + " " + issue;
-            VisitorDocuments.Issue(visitor, library, rules, issue, random);
+            InspectionReason extra = InspectionReason.None;
+            if (i == selected) extra = PickExtraIssue(issues[i]);
+            visitor.testDescription = slot.label + " " + issues[i];
+            if (extra != InspectionReason.None) visitor.testDescription += "+" + extra;
+            VisitorDocuments.Issue(visitor, library, rules, issues[i], random, extra);
         }
         return created.ToArray();
+    }
+
+    private bool CanAddIssue(InspectionReason issue)
+    {
+        if (library.additionalCardIssues == null) return false;
+        foreach (InspectionReason extra in library.additionalCardIssues)
+        {
+            if (VisitorDocuments.CanCombine(issue, extra)) return true;
+        }
+        return false;
+    }
+
+    private InspectionReason PickExtraIssue(InspectionReason issue)
+    {
+        List<InspectionReason> choices = new List<InspectionReason>();
+        foreach (InspectionReason extra in library.additionalCardIssues)
+        {
+            if (VisitorDocuments.CanCombine(issue, extra)) choices.Add(extra);
+        }
+        return choices[random.Next(choices.Count)];
     }
 
     private VisitorData NewVisitor(VisitorData appearance, string displayName)

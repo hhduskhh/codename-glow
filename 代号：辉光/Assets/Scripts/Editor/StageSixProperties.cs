@@ -17,6 +17,9 @@ public static class StageSixProperties
         string previous = "";
         HashSet<string> orders = new HashSet<string>();
         HashSet<InspectionReason> issues = new HashSet<InspectionReason>();
+        HashSet<string> pairs = new HashSet<string>();
+        HashSet<string> people = new HashSet<string>();
+        bool sawTwoDocuments = false;
         string original = EditorJsonUtility.ToJson(day.caseLibrary);
         string[] groups = { "Ta", "Tb", "Tc" };
         for (int seed = 0; seed < 128; seed++)
@@ -29,6 +32,7 @@ public static class StageSixProperties
                 HashSet<string> numbers = new HashSet<string>();
                 HashSet<string> names = new HashSet<string>();
                 string order = "";
+                int multiple = 0;
                 int reports = 0;
                 int approvals = 0;
                 foreach (VisitorData v in visitors)
@@ -54,20 +58,39 @@ public static class StageSixProperties
                         previous = v.visitorName;
                     }
                     order += v.visitorName + " ";
-                    Require(result.reasons.Count <= 1 && v.testDescription.EndsWith(" " + result.firstReason),
-                        "出错项与实际判定不一致 " + v.testDescription + " " + result.firstReason);
+                    if (result.reasons.Count == 2)
+                    {
+                        multiple++;
+                        Require(!v.isImpostor && v.identityCard, "不应给无证访客或伪人追加问题");
+                        people.Add(v.visitorName);
+                        pairs.Add(ScoreTracker.FormatReasons(result));
+                        if (v.entryPermit) sawTwoDocuments = true;
+                        StageSevenChecks.CheckPair(v, day.rules, result);
+                    }
+                    else
+                    {
+                        Require(result.reasons.Count <= 1 && v.testDescription.EndsWith(" " + result.firstReason),
+                            "出错项与实际判定不一致 " + v.testDescription + " " + result.firstReason);
+                    }
                     if (v.entryPermit)
                         Require(v.entryPermit != v.identityCard && v.entryPermit.personNumber == v.personNumber,
                             "两证非同一人");
                     if (v.identityCard && result.firstReason == InspectionReason.Photo)
                         Require(v.identityCard.photo != null && v.identityCard.photo != v.appearance, "错照不可辨认");
                     if (v.isImpostor) Require(result.documentsValid && result.shouldReport, "合规伪人应上报");
-                    issues.Add(result.firstReason);
+                    // 合并后最先报出的原因可能不是原先抽取的基础案例。
+                    string plan = v.testDescription.Substring(v.testDescription.LastIndexOf(' ') + 1);
+                    foreach (string code in plan.Split('+'))
+                        issues.Add((InspectionReason)Enum.Parse(typeof(InspectionReason), code));
                 }
+                Require(multiple == 1, "当前案例库每班应有一位普通访客带两处错误，种子 " + seed);
                 Require(approvals == (first ? 4 : 2) && reports == (first ? 0 : 1), "每日案例分布错误");
                 orders.Add(order);
             }
         }
+        Require(first || sawTwoDocuments, "第二天没有覆盖身份证和许可证同时出错");
+        Require(pairs.Count > 1 && people.Count > 1, "多处错误的组合或人选固定");
+        Debug.Log($"GLOW SEVEN PROPERTY PASS {day.workdayId} 128 班，{pairs.Count} 种组合，{people.Count} 人，双证={sawTwoDocuments}");
         foreach (VisitorCase slot in day.caseLibrary.slots)
             foreach (InspectionReason reason in slot.possibilities)
                 Require(issues.Contains(reason), "未抽到案例 " + reason);

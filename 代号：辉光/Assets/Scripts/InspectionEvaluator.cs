@@ -65,9 +65,11 @@ public static class InspectionEvaluator
             result.AddReason(InspectionReason.WrongName, "证件姓名与本人不符。");
         if (string.IsNullOrWhiteSpace(card.personNumber))
             result.AddReason(InspectionReason.MissingNumber, "身份证缺少人员编号。");
+        // 缺位时，玩家能从范本看出格式错误。先报可见原因，同一个编号只记录一次。
+        else if (!IsNumberValid(card.personNumber, rules))
+            result.AddReason(InspectionReason.WrongNumber, "人员编号格式无效。");
         else if (card.personNumber != visitor.personNumber)
             result.AddReason(InspectionReason.WrongNumber, "证件人员编号与本人不符。");
-        else if (!IsNumberValid(card.personNumber, rules)) result.AddReason(InspectionReason.WrongNumber, "人员编号格式无效。");
         if (string.IsNullOrWhiteSpace(card.settlement))
             result.AddReason(InspectionReason.MissingSettlement, "身份证缺少居住地。");
         else if (card.settlement != visitor.settlement)

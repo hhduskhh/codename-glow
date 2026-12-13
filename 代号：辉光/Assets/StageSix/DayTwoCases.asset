@@ -37,6 +37,7 @@ MonoBehaviour:
     fromOutside: 1
     isImpostor: 1
     possibilities: 00000000
+  additionalCardIssues: 020000000a0000000400000009000000
   temporaryNames:
   - "\u6797\u6668"
   - "\u675C\u5DDD"
