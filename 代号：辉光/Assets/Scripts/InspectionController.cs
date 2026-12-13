@@ -83,7 +83,7 @@ public class InspectionController : MonoBehaviour
         visitorView.ShowVisitor(visitor);
         bool hasDocuments = visitor.identityCard != null || (inspectPermits && visitor.entryPermit != null);
         string opening = visitor.storyGroup;
-        if (string.IsNullOrEmpty(opening)) opening = "P1";
+        if (string.IsNullOrEmpty(opening)) opening = "P";
         conversations.PlayOpening(visitor, opening, hasDocuments, PresentDocuments, EnableDecision, Leave);
         return true;
     }
@@ -118,10 +118,10 @@ public class InspectionController : MonoBehaviour
         state = InspectionState.ResultDialogue;
         SetButtons(false);
         bool isPractice = tutorialFinished != null;
-        int reason = 0;
+        InspectionReason reason = InspectionReason.None;
         if (!isPractice)
         {
-            reason = (int)standardResult.firstReason;
+            reason = standardResult.firstReason;
             DecisionSubmitted?.Invoke(currentVisitor, decision, standardResult);
         }
         conversations.PlayResponse(decision, isPractice, reason);

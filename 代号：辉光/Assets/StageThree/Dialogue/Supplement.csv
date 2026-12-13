@@ -1,0 +1,15 @@
+character,type,group,random,occasion,reason,sequence,text,nextGroup,isPause,isBranch
+Player,player,PJF,,5,9,2,你的证件印章不符合要求。,,,YES
+Player,player,PJF,,5,10,2,你的证件编号有误。,,,YES
+Player,player,PJF,,5,11,2,你的证件姓名与本人不符。,,,YES
+Player,player,PJF,,5,12,2,你的居住地信息与本人不符。,,,YES
+Player,player,PJF,,5,13,2,今天只允许晨光聚居地的居民进入。,,,YES
+Player,player,PJF,,5,14,2,你的两份证件持有人不一致。,,,YES
+Player,player,PJF,,5,15,2,你的入境许可证有涂改痕迹。,,,YES
+Player,player,PJF,,5,16,2,你的入境许可证不适用于晨光城区。,,,YES
+Player,player,PJF,,5,17,2,你的入境期限无效。,,,YES
+Player,player,PJF,,5,18,2,你的入境许可证审批公章无效。,,,YES
+Player,player,PJF,,5,19,2,你没有提交有效的居民身份证。,,,YES
+Player,player,PJF,,5,20,2,你的身份证有效期格式有误。,,,YES
+Player,player,PJF,,5,21,2,你提交的入境许可证类型不符。,,,YES
+Player,player,Report,,12,,1,已上报，请在原地等候处理。,END,,

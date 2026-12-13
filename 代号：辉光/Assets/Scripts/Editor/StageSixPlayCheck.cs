@@ -141,14 +141,17 @@ public static class StageSixPlayCheck
             if (!Second && WaitingForClock(line)) return;
             var body = GameObject.Find("Line").GetComponent<TMP_Text>();
             Require(body.text == line.text && !body.isTextOverflowing, "台词溢出 " + line.text);
-            if (line.occasion == 11)
+            if (line.occasion == DialogueOccasion.Tutorial)
             {
+                string speaker = "督察";
+                if (line.type == "player") speaker = "检查员";
+                Require(Label("Speaker") == speaker, "教学说话人错误 " + line.text);
                 Tutorial(line);
                 return;
             }
 
             var v = UnityEngine.Object.FindObjectOfType<VisitorSpawner>().Current;
-            if (line.occasion == 10)
+            if (line.occasion == DialogueOccasion.Story)
                 CheckStory(v, line);
             if (line.isPause)
             {
@@ -169,8 +172,8 @@ public static class StageSixPlayCheck
     private static bool WaitingForClock(DialogueLine line)
     {
         int phase = 0;
-        if (line.occasion == 10 && pendingReply == null) phase = count + 1;
-        if (line.occasion == 2 && count == 3) phase = 4;
+        if (line.occasion == DialogueOccasion.Story && pendingReply == null) phase = count + 1;
+        if (line.occasion == DialogueOccasion.Opening && count == 3) phase = 4;
         if (phase <= checkedPhase) return false;
 
         if (sampleClock == null)
@@ -241,7 +244,9 @@ public static class StageSixPlayCheck
     private static void CheckStory(VisitorData visitor, DialogueLine line)
     {
         Require(!Second && lastClock != "18:00", "姐妹剧情提前收班或串日");
-        Require(!Label("Speaker").Contains("Triplets_"), "说话人显示内部代号");
+        string speaker = visitor.visitorName;
+        if (line.type == "player") speaker = "检查员";
+        Require(Label("Speaker") == speaker, "姐妹对话说话人错误 " + line.text);
         if (pendingReply != null)
         {
             DialogueLine[] replies = table.FindLines(pendingReply);

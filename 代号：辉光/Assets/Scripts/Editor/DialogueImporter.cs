@@ -14,8 +14,10 @@ public static class DialogueImporter
     [MenuItem("Tools/辉光/导入检查站对话")]
     public static void Import()
     {
-        List<string[]> rows = ReadTable("Dialog.csv", "character", "type", "group", "random",
-            "occasion", "reason", "sequence", "text", "nextGroup", "isPause", "isBranch");
+        string[] header = { "character", "type", "group", "random",
+            "occasion", "reason", "sequence", "text", "nextGroup", "isPause", "isBranch" };
+        List<string[]> rows = ReadTable("Dialog.csv", header);
+        rows.AddRange(ReadTable("Supplement.csv", header));
         Dictionary<string, List<DialogueLine>> groups = new Dictionary<string, List<DialogueLine>>();
         foreach (string[] row in rows)
         {
@@ -35,7 +37,16 @@ public static class DialogueImporter
             line.isPause = ReadFlag(row[9]);
             line.isBranch = ReadFlag(row[10]);
             if (line.isPause) line.condition = DialogueCondition.Decide;
-            groups[group].Add(line);
+            // 相同序号保留表中先后次序，尤其是两种缺证原因和两种随机回应。
+            List<DialogueLine> groupLines = groups[group];
+            int index = groupLines.Count;
+            while (index > 0 && groupLines[index - 1].sequence > line.sequence) index--;
+            groupLines.Insert(index, line);
+        }
+
+        foreach (string required in new[] { "P", "N", "PJT", "PJF", "Report", "D1S", "D1SJT", "D1SJF", "D2S" })
+        {
+            if (!groups.ContainsKey(required)) throw new FormatException("缺少对话组 " + required);
         }
 
         // 教学操作单独配置，保留原表的 11 列。按序号绑定，避免改台词后失效。
@@ -59,7 +70,6 @@ public static class DialogueImporter
         foreach (string group in groups.Keys)
         {
             List<DialogueLine> lines = groups[group];
-            lines.Sort(CompareSequence);
             Validate(group, lines, groups);
             sequences.Add(new DialogueSequence { triggerId = group, lines = lines.ToArray() });
         }
@@ -84,35 +94,85 @@ public static class DialogueImporter
         throw new FormatException("对话标记应为 YES、NO 或空白 " + value);
     }
 
-    private static int CompareSequence(DialogueLine a, DialogueLine b)
-    {
-        return a.sequence.CompareTo(b.sequence);
-    }
-
     private static void Validate(string group, List<DialogueLine> lines,
         Dictionary<string, List<DialogueLine>> groups)
     {
         HashSet<int> keys = new HashSet<int>();
-        float total = 0;
         foreach (DialogueLine line in lines)
         {
             if (line.nextGroup != "" && line.nextGroup != "END" && !groups.ContainsKey(line.nextGroup))
                 throw new FormatException(group + " 跳转目标不存在 " + line.nextGroup);
             if (line.sequence < 1 || line.sequence > lines.Count)
                 throw new FormatException(group + " 对话序号无效");
-            if (!(line.weight >= 0 && line.weight <= 1))
-                throw new FormatException(group + " 概率无效");
-            total += line.weight;
-            if (line.weight > 0) continue;
+            if (group == "PJF") continue;
+            if (line.isBranch != (line.nextGroup == "N") || (line.isBranch && line.isPause))
+                throw new FormatException(group + " 递证分支应标记 isBranch，不能同时等待玩家处置");
+            if (line.weight != 0 || line.reason >= 0) throw new FormatException(group + " 多余的概率或原因");
             int key = line.sequence;
-            if (group == "N1" || group == "P2") key = line.occasion;
-            if (group == "P4") key = line.reason;
+            if (group == "N")
+            {
+                key = line.occasion;
+                if (!line.isPause || line.sequence != 1) throw new FormatException("递证后应暂停核验");
+            }
             if (!keys.Add(key)) throw new FormatException(group + " 重复条件或序号 " + key);
         }
-        if (total > 0 && (keys.Count > 0 || !Mathf.Approximately(total, 1f)))
-            throw new FormatException(group + " 随机候选的概率之和应为 1");
+        if (group == "N" && (!keys.Contains(DialogueOccasion.WithDocuments) ||
+            !keys.Contains(DialogueOccasion.WithoutDocuments)))
+            throw new FormatException("缺少有证或无证回应");
+        if (group == "PJF") ValidateRejection(lines);
         DialogueLine last = lines[lines.Count - 1];
         if (!last.isPause && last.nextGroup == "") throw new FormatException(group + " 缺少跳转目标或 END");
+    }
+
+    private static void ValidateRejection(List<DialogueLine> lines)
+    {
+        int[] reasons = new int[Enum.GetValues(typeof(InspectionReason)).Length];
+        float total = 0;
+        int replies = 0;
+        HashSet<int> regular = new HashSet<int>();
+        HashSet<int> mistaken = new HashSet<int>();
+        foreach (DialogueLine line in lines)
+        {
+            if (line.isPause) throw new FormatException("拒绝后不能再次等待处置");
+            if (line.isBranch != (line.reason >= 0))
+                throw new FormatException("拒绝原因句应标记 isBranch，由电脑选择后续回应");
+            if (line.occasion == DialogueOccasion.Reaction)
+            {
+                if (line.sequence != 3 || line.reason >= 0 || !(line.weight > 0 && line.weight <= 1))
+                    throw new FormatException("拒绝回应的序号或概率无效");
+                total += line.weight;
+                replies++;
+                continue;
+            }
+            if (line.weight != 0) throw new FormatException("只有访客的随机回应可以设置概率");
+            if (line.occasion == DialogueOccasion.WrongRejection)
+            {
+                if (!mistaken.Add(line.sequence) || line.reason >= 0 ||
+                    (line.sequence == 3) != (line.nextGroup == "END"))
+                    throw new FormatException("误拒回应重复或结束位置不正确");
+                continue;
+            }
+            if (line.occasion != DialogueOccasion.Reject) throw new FormatException("拒绝对话时机错误");
+            if (line.sequence == 2)
+            {
+                if (line.reason <= 0 || line.reason >= reasons.Length || line.nextGroup != "")
+                    throw new FormatException("无效的拒绝原因 " + line.reason);
+                reasons[line.reason]++;
+            }
+            else if (!regular.Add(line.sequence) || line.reason >= 0 ||
+                (line.sequence == 4) != (line.nextGroup == "END"))
+                throw new FormatException("拒绝对话重复或结束位置不正确");
+        }
+        if (!regular.SetEquals(new[] { 1, 4 }) || !mistaken.SetEquals(new[] { 2, 3 }))
+            throw new FormatException("缺少拒绝或误拒台词");
+        if (replies != 2 || !Mathf.Approximately(total, 1f))
+            throw new FormatException("需要两条随机回应，概率之和应为 1");
+        for (int i = 1; i < reasons.Length; i++)
+        {
+            int expected = 1;
+            if (i == (int)InspectionReason.MissingCard) expected = 2;
+            if (reasons[i] != expected) throw new FormatException("拒绝原因缺失或重复 " + i);
+        }
     }
 
     private static List<string[]> ReadTable(string filename, params string[] header)

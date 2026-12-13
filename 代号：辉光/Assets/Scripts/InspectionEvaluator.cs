@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-// 数值与 Dialog.csv 中 P4 的 reason 对应。0 表示玩家误拒，不能编造证件问题。
+// 数值与 Dialog.csv 和 Supplement.csv 中 PJF 的 reason 对应。0 表示玩家误拒，不能编造证件问题。
 public enum InspectionReason
 {
     None = 0, MissingCard = 1, Expired = 2, Photo = 3, MissingStamp = 4,

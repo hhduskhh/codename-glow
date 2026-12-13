@@ -27,11 +27,9 @@ public class DialogueUI : MonoBehaviour
     public void ShowLine(DialogueLine line, string visitorName)
     {
         bool canContinue = line.condition == DialogueCondition.Continue;
-        speakerText.text = line.speaker;
-        if (line.type == "normal") speakerText.text = visitorName;
-        if (line.occasion == 10) speakerText.text = visitorName;
         if (line.type == "player") speakerText.text = "检查员";
-        if (line.speaker == "Superior") speakerText.text = "督察";
+        else if (line.occasion == DialogueOccasion.Tutorial) speakerText.text = "督察";
+        else speakerText.text = visitorName;
         lineText.text = line.text;
         lineText.enableAutoSizing = true;
         lineText.fontSizeMin = 18;

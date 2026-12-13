@@ -13,44 +13,44 @@ MonoBehaviour:
   m_Name: CheckpointDialogue
   m_EditorClassIdentifier:
   sequences:
-  - triggerId: P1
+  - triggerId: P
     lines:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 2
+      occasion: 1
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup: N1
+      nextGroup: N
       isPause: 0
-      isBranch: 0
+      isBranch: 1
       condition: 0
-  - triggerId: N1
+  - triggerId: N
     lines:
+    - speaker: nNPC
+      type: normal
+      sequence: 1
+      occasion: 2
+      reason: -1
+      weight: 0
+      text: "\u60A8\u597D\uFF0C\u8FD9\u662F\u6211\u7684\u8BC1\u4EF6"
+      nextGroup:
+      isPause: 1
+      isBranch: 0
+      condition: 5
     - speaker: nNPC
       type: normal
       sequence: 1
       occasion: 3
       reason: -1
       weight: 0
-      text: "\u60A8\u597D\uFF0C\u8FD9\u662F\u6211\u7684\u8BC1\u4EF6"
-      nextGroup: P2
-      isPause: 1
-      isBranch: 0
-      condition: 5
-    - speaker: nNPC
-      type: normal
-      sequence: 1
-      occasion: 9
-      reason: -1
-      weight: 0
       text: "\u4EC0\u4E48\u8BC1\u4EF6\uFF1F\u6211\u4E0D\u77E5\u9053"
-      nextGroup: P3
+      nextGroup:
       isPause: 1
       isBranch: 0
       condition: 5
-  - triggerId: P2
+  - triggerId: PJT
     lines:
     - speaker: Player
       type: player
@@ -59,26 +59,13 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u6CA1\u6709\u95EE\u9898\uFF0C\u4F60\u53EF\u4EE5\u8FC7\u4E86"
-      nextGroup: N2
+      nextGroup:
       isPause: 0
       isBranch: 0
       condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 5
-      reason: -1
-      weight: 0
-      text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7"
-      nextGroup: P4
-      isPause: 0
-      isBranch: 1
-      condition: 0
-  - triggerId: N2
-    lines:
     - speaker: nNPC
       type: normal
-      sequence: 1
+      sequence: 2
       occasion: 6
       reason: -1
       weight: 0
@@ -87,7 +74,7 @@ MonoBehaviour:
       isPause: 0
       isBranch: 0
       condition: 0
-  - triggerId: P3
+  - triggerId: PJF
     lines:
     - speaker: Player
       type: player
@@ -95,16 +82,267 @@ MonoBehaviour:
       occasion: 5
       reason: -1
       weight: 0
-      text: "\u6CA1\u6709\u8BC1\u4EF6\uFF0C\u4E0D\u80FD\u901A\u884C"
-      nextGroup: N4
+      text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7"
+      nextGroup:
       isPause: 0
       isBranch: 0
       condition: 0
-  - triggerId: N4
-    lines:
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 1
+      weight: 0
+      text: "\u6CA1\u6709\u8BC1\u4EF6\uFF0C\u4E0D\u80FD\u901A\u884C"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 1
+      weight: 0
+      text: "\u4F60\u7684\u8BC1\u4EF6\u6750\u6599\u4E0D\u5168"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 2
+      weight: 0
+      text: "\u4F60\u7684\u8BC1\u4EF6\u8FC7\u671F\u4E86"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 3
+      weight: 0
+      text: "\u4F60\u7684\u8BC1\u4EF6\u7167\u4E0D\u7B26\u5408"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 4
+      weight: 0
+      text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u94A2\u6233"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 5
+      weight: 0
+      text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u7F16\u53F7"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 6
+      weight: 0
+      text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u540D\u5B57"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 7
+      weight: 0
+      text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u5C45\u4F4F\u5730"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 8
+      weight: 0
+      text: "\u4F60\u7F3A\u5C11\u901A\u884C\u8BB8\u53EF\u8BC1"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
     - speaker: nNPC
       type: normal
-      sequence: 1
+      sequence: 2
+      occasion: 8
+      reason: -1
+      weight: 0
+      text: "\u6211\u7684\u8BC1\u4EF6\u5B8C\u5168\u7B26\u5408\u8981\u6C42\u7684\uFF0C\u4F60\u4E0D\u80FD\u8FD9\u6837\uFF01"
+      nextGroup:
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 9
+      weight: 0
+      text: "\u4F60\u7684\u8BC1\u4EF6\u5370\u7AE0\u4E0D\u7B26\u5408\u8981\u6C42\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 10
+      weight: 0
+      text: "\u4F60\u7684\u8BC1\u4EF6\u7F16\u53F7\u6709\u8BEF\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 11
+      weight: 0
+      text: "\u4F60\u7684\u8BC1\u4EF6\u59D3\u540D\u4E0E\u672C\u4EBA\u4E0D\u7B26\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 12
+      weight: 0
+      text: "\u4F60\u7684\u5C45\u4F4F\u5730\u4FE1\u606F\u4E0E\u672C\u4EBA\u4E0D\u7B26\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 13
+      weight: 0
+      text: "\u4ECA\u5929\u53EA\u5141\u8BB8\u6668\u5149\u805A\u5C45\u5730\u7684\u5C45\u6C11\u8FDB\u5165\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 14
+      weight: 0
+      text: "\u4F60\u7684\u4E24\u4EFD\u8BC1\u4EF6\u6301\u6709\u4EBA\u4E0D\u4E00\u81F4\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 15
+      weight: 0
+      text: "\u4F60\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u6709\u6D82\u6539\u75D5\u8FF9\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 16
+      weight: 0
+      text: "\u4F60\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u4E0D\u9002\u7528\u4E8E\u6668\u5149\u57CE\u533A\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 17
+      weight: 0
+      text: "\u4F60\u7684\u5165\u5883\u671F\u9650\u65E0\u6548\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 18
+      weight: 0
+      text: "\u4F60\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u5BA1\u6279\u516C\u7AE0\u65E0\u6548\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 19
+      weight: 0
+      text: "\u4F60\u6CA1\u6709\u63D0\u4EA4\u6709\u6548\u7684\u5C45\u6C11\u8EAB\u4EFD\u8BC1\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 20
+      weight: 0
+      text: "\u4F60\u7684\u8EAB\u4EFD\u8BC1\u6709\u6548\u671F\u683C\u5F0F\u6709\u8BEF\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 2
+      occasion: 5
+      reason: 21
+      weight: 0
+      text: "\u4F60\u63D0\u4EA4\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u7C7B\u578B\u4E0D\u7B26\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 1
+      condition: 0
+    - speaker: nNPC
+      type: normal
+      sequence: 3
       occasion: 7
       reason: -1
       weight: 0.5
@@ -115,20 +353,29 @@ MonoBehaviour:
       condition: 0
     - speaker: nNPC
       type: normal
-      sequence: 1
+      sequence: 3
       occasion: 7
       reason: -1
       weight: 0.5
       text: "\u6C42\u4F60\u4E86\uFF0C\u8BA9\u6211\u8FC7\u53BB\u5427"
-      nextGroup: P5
+      nextGroup:
       isPause: 0
       isBranch: 0
       condition: 0
-  - triggerId: P5
-    lines:
     - speaker: Player
       type: player
-      sequence: 1
+      sequence: 3
+      occasion: 8
+      reason: -1
+      weight: 0
+      text: "\u79BB\u5F00\u5427\uFF01"
+      nextGroup: END
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 4
       occasion: 5
       reason: -1
       weight: 0
@@ -137,256 +384,12 @@ MonoBehaviour:
       isPause: 0
       isBranch: 0
       condition: 0
-  - triggerId: P4
-    lines:
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 1
-      weight: 0
-      text: "\u4F60\u7684\u8BC1\u4EF6\u6750\u6599\u4E0D\u5168"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 19
-      weight: 0
-      text: "\u4F60\u6CA1\u6709\u63D0\u4EA4\u6709\u6548\u7684\u5C45\u6C11\u8EAB\u4EFD\u8BC1\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 18
-      weight: 0
-      text: "\u4F60\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u5BA1\u6279\u516C\u7AE0\u65E0\u6548\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 17
-      weight: 0
-      text: "\u4F60\u7684\u5165\u5883\u671F\u9650\u65E0\u6548\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 16
-      weight: 0
-      text: "\u4F60\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u4E0D\u9002\u7528\u4E8E\u6668\u5149\u57CE\u533A\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 15
-      weight: 0
-      text: "\u4F60\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u6709\u6D82\u6539\u75D5\u8FF9\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 14
-      weight: 0
-      text: "\u4F60\u7684\u4E24\u4EFD\u8BC1\u4EF6\u6301\u6709\u4EBA\u4E0D\u4E00\u81F4\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 13
-      weight: 0
-      text: "\u4ECA\u5929\u53EA\u5141\u8BB8\u6668\u5149\u805A\u5C45\u5730\u7684\u5C45\u6C11\u8FDB\u5165\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 12
-      weight: 0
-      text: "\u4F60\u7684\u5C45\u4F4F\u5730\u4FE1\u606F\u4E0E\u672C\u4EBA\u4E0D\u7B26\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 11
-      weight: 0
-      text: "\u4F60\u7684\u8BC1\u4EF6\u59D3\u540D\u4E0E\u672C\u4EBA\u4E0D\u7B26\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 10
-      weight: 0
-      text: "\u4F60\u7684\u8BC1\u4EF6\u7F16\u53F7\u6709\u8BEF\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 9
-      weight: 0
-      text: "\u4F60\u7684\u8BC1\u4EF6\u5370\u7AE0\u4E0D\u7B26\u5408\u8981\u6C42\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 0
-      weight: 0
-      text: "\u672C\u6B21\u6838\u9A8C\u5230\u6B64\u4E3A\u6B62\uFF0C\u8BF7\u60A8\u8FD4\u56DE\u3002"
-      nextGroup: N3
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 8
-      weight: 0
-      text: "\u4F60\u7F3A\u5C11\u5165\u5883\u8BB8\u53EF\u8BC1"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 7
-      weight: 0
-      text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u5C45\u4F4F\u5730"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 6
-      weight: 0
-      text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u540D\u5B57"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 5
-      weight: 0
-      text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u7F16\u53F7"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 4
-      weight: 0
-      text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u94A2\u6233"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 3
-      weight: 0
-      text: "\u4F60\u7684\u8BC1\u4EF6\u7167\u4E0D\u7B26\u5408"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 2
-      weight: 0
-      text: "\u4F60\u7684\u8BC1\u4EF6\u8FC7\u671F\u4E86"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 20
-      weight: 0
-      text: "\u4F60\u7684\u8EAB\u4EFD\u8BC1\u6709\u6548\u671F\u683C\u5F0F\u6709\u8BEF\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
-    - speaker: Player
-      type: player
-      sequence: 1
-      occasion: 0
-      reason: 21
-      weight: 0
-      text: "\u4F60\u63D0\u4EA4\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u7C7B\u578B\u4E0D\u7B26\u3002"
-      nextGroup: N4
-      isPause: 0
-      isBranch: 0
-      condition: 0
   - triggerId: D1S
     lines:
     - speaker: Superior
       type: special
       sequence: 1
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u563F\uFF0C\u65B0\u6765\u7684\uFF01"
@@ -397,7 +400,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 2
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u6211\u662F\u4F60\u7684\u4E0A\u53F8"
@@ -408,7 +411,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 3
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u957F\u5B98\u597D\uFF01"
@@ -419,7 +422,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 4
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u4F60\u4ECA\u5929\u7B2C\u4E00\u6B21\u5F53\u8FB9\u9632\u5B98"
@@ -430,7 +433,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 5
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u6211\u7B80\u5355\u8DDF\u4F60\u8BF4\u8BF4\u6D41\u7A0B"
@@ -441,7 +444,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 6
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u4EFB\u52A1\u662F\u68C0\u67E5\u6765\u5F80\u4EBA\u5458\u7684\u8BC1\u4EF6\u4FE1\u606F\u662F\u5426\u51C6\u786E\u65E0\u8BEF"
@@ -452,10 +455,10 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 7
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u8FD9\u662F\u7EC3\u4E60\u8BC1\u4EF6\u3002\u5148\u628A\u5B83\u62D6\u5230\u684C\u9762\u4E0A\u7684\u65B0\u4F4D\u7F6E\uFF0C\u518D\u677E\u5F00\u9F20\u6807\u3002"
+      text: "\u5F85\u68C0\u4EBA\u4F1A\u628A\u4ED6\u7684\u8BC1\u4EF6\u653E\u5728\u4F60\u7684\u684C\u5B50\u4E0A"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -463,7 +466,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 8
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u653E\u684C\u5B50\u4E0A\u4E86\uFF0C\u90A3\u6211\u8BE5\u600E\u4E48\u68C0\u67E5\u662F\u5426\u6B63\u786E\u5462\uFF1F"
@@ -474,7 +477,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 9
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u5728\u4F60\u7684\u5899\u4E0A\u6302\u7740\u4E00\u672C\u8BC1\u4EF6\u8303\u672C"
@@ -485,10 +488,10 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 10
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u6253\u5F00\u8BC1\u4EF6\u8303\u672C\uFF0C\u770B\u5B8C\u8EAB\u4EFD\u8BC1\u6837\u5F0F\u540E\u5173\u95ED\u3002\u4EE5\u540E\u968F\u65F6\u90FD\u80FD\u67E5\u3002"
+      text: "\u4F60\u53EF\u4EE5\u968F\u65F6\u6253\u5F00\u6765\u770B\uFF0C\u4EE5\u6838\u5BF9\u8BC1\u4EF6\u4FE1\u606F"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -496,10 +499,10 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 11
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u70B9\u51FB\u8BC1\u4EF6\u653E\u5927\uFF0C\u6EDA\u8F6E\u7F29\u653E\uFF0C\u53F3\u952E\u5F52\u8FD8\u3002\u522B\u5FD8\u4E86\u6838\u5BF9\u7167\u7247\u3001\u7F16\u53F7\u548C\u5370\u7AE0\u3002"
+      text: "\u4E3B\u8981\u770B\u4E09\u6837\uFF1A\u8BC1\u4EF6\u683C\u5F0F\u662F\u5426\u5408\u89C4"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -507,10 +510,10 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 12
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u5148\u68C0\u67E5\u683C\u5F0F\u3002\u8BC1\u4EF6\u4E0A\u8BE5\u6709\u7684\u4FE1\u606F\u4E00\u6837\u90FD\u4E0D\u80FD\u5C11\u3002"
+      text: "\u5C31\u662F\u8BC1\u4EF6\u4E0A\u8BE5\u6709\u7684\u4FE1\u606F\uFF0C\u4E00\u6837\u90FD\u4E0D\u80FD\u5C11\uFF0C\u7F3A\u5931\u5373\u4E0D\u5408\u89C4"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -518,7 +521,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 13
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u660E\u767D\uFF0C\u5C11\u4FE1\u606F\u5C31\u662F\u4E0D\u884C\uFF01"
@@ -529,7 +532,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 14
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u7B2C\u4E8C\u6837\uFF0C\u8BC1\u4EF6\u4E0A\u7684\u805A\u5C45\u5730\u662F\u4E0D\u662F\u6211\u4EEC\u3010\u6668\u5149\u805A\u5C45\u5730\u3011\u7684
@@ -541,7 +544,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 15
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u61C2\u4E86\uFF0C\u53EA\u5141\u8BB8\u672C\u5730\u4EBA\u8FDB\u5165\u3002"
@@ -552,7 +555,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 16
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u7B2C\u4E09\u6837\uFF0C\u770B\u6709\u6CA1\u6709\u8FC7\u671F\u3002"
@@ -563,7 +566,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 17
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u8FC7\u671F\u600E\u4E48\u5224\u65AD\uFF1F\u8BC1\u4EF6\u8303\u672C\u7684\u4E0A\u65B9\u6302\u7740\u65F6\u949F"
@@ -574,7 +577,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 18
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u4E0A\u9762\u663E\u793A\u7740\u5F53\u524D\u65E5\u671F\u548C\u65F6\u95F4"
@@ -585,7 +588,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 19
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u6709\u6548\u671F\u65E9\u4E8E\u6302\u949F\u4E0A\u7684\u65E5\u671F\uFF0C\u90A3\u5C31\u662F\u8FC7\u671F\u4E86"
@@ -596,7 +599,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 20
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u539F\u6765\u662F\u8FD9\u6837\uFF0C\u8FC7\u671F\u5C31\u4E0D\u80FD\u653E\u884C\u3002"
@@ -607,7 +610,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 21
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u5982\u679C\u8BC1\u4EF6\u6838\u67E5\u65E0\u8BEF"
@@ -618,7 +621,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 22
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u4F60\u53EF\u4EE5\u6309\u4E0B\u4F60\u5DE6\u624B\u8FB9\u7684\u653E\u884C\u6309\u94AE"
@@ -629,7 +632,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 23
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u5F85\u68C0\u4EBA\u5C31\u53EF\u4EE5\u8FDB\u57CE\u4E86"
@@ -640,7 +643,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 24
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u5982\u679C\u6709\u95EE\u9898\uFF0C\u6211\u8BE5\u600E\u4E48\u529E\uFF1F"
@@ -651,7 +654,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 25
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u5982\u679C\u6709\u95EE\u9898\uFF0C\u5C31\u6309\u4E0B\u653E\u884C\u6309\u94AE\u65C1\u7684\u62D2\u7EDD\u6309\u94AE"
@@ -662,7 +665,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 26
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u6309\u4E0B\u53BB\u4F1A\u81EA\u52A8\u544A\u8BC9\u5F85\u68C0\u4EBA\u4E3A\u4EC0\u4E48\u4E0D\u901A\u8FC7\uFF0C\u4E0D\u7528\u4F60\u81EA\u5DF1\u8BF4"
@@ -673,7 +676,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 27
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u7136\u540E\u4ED6\u5C31\u4F1A\u81EA\u5DF1\u79BB\u5F00"
@@ -684,7 +687,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 28
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u90A3\u4ED6\u8981\u662F\u4E0D\u8D70\u5462\uFF1F"
@@ -695,10 +698,10 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 29
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u4ECA\u5929\u53EA\u7EC3\u4E60\u653E\u884C\u548C\u62D2\u7EDD\u3002\u660E\u5929\u6211\u4F1A\u6559\u4F60\u4F55\u65F6\u4F7F\u7528\u53F3\u8FB9\u7684\u4E0A\u62A5\u6309\u94AE\u3002"
+      text: "\u5982\u679C\u5F85\u68C0\u4EBA\u4E0D\u79BB\u5F00\uFF0C\u5C31\u6309\u4E0B\u53F3\u624B\u8FB9\u7684\u4E0A\u62A5\u6309\u94AE"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -706,10 +709,10 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 30
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u9047\u5230\u5F02\u5E38\u65F6\uFF0C\u4F1A\u6709\u4E13\u4EBA\u6765\u5904\u7406\u3002"
+      text: "\u6B64\u65F6\u4F1A\u6709\u4E13\u4EBA\u6765\u5904\u7406\u8FD9\u79CD\u4E8B\u60C5"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -717,7 +720,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 31
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u90FD\u8BB0\u4F4F\u4E86\u5417\uFF1F"
@@ -728,7 +731,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 32
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u8BB0\u4F4F\u4E86\uFF0C\u957F\u5B98\uFF01"
@@ -739,7 +742,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 33
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u90A3\u4E48\u597D\uFF0C\u8BF7\u4EE5\u6211\u4E3A\u7B2C\u4E00\u4E2A\u5F85\u68C0\u4EBA\uFF0C\u6267\u884C\u4F60\u7684\u4EFB\u52A1"
@@ -750,10 +753,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 34
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u6536\u5230\uFF01\u6211\u73B0\u5728\u5C31\u6838\u9A8C\u60A8\u7684\u8BC1\u4EF6\u3002"
+      text: "\u6536\u5230\uFF01"
       nextGroup:
       isPause: 1
       isBranch: 0
@@ -763,7 +766,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u957F\u5B98\uFF0C\u60A8\u7684\u8BC1\u4EF6\u5408\u683C\uFF0C\u53EF\u4EE5\u8FDB\u57CE\u4E86"
@@ -774,7 +777,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 2
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u5BF9\uFF0C\u5C31\u662F\u8FD9\u4E48\u505A\uFF0C\u63A5\u4E0B\u6765\u4FDD\u6301\u8FD9\u4E2A\u72B6\u6001"
@@ -787,7 +790,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u957F\u5B98\uFF0C\u60A8\u7684\u8BC1\u4EF6\u4E0D\u5408\u683C\uFF0C\u8FD9\u8BC1\u4EF6\u7167\u548C\u4F60\u957F\u5F97\u6709\u70B9\u4E0D\u4E00\u6837\u5440"
@@ -798,7 +801,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 2
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u4F60\u8FD9\u5BB6\u4F19\uFF0C\u7741\u773C\u778E\u662F\u5427\uFF1F\u8BC1\u4EF6\u7167\u662F\u6211\u5E74\u8F7B\u65F6\u5019\u62CD\u7684"
@@ -809,7 +812,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 3
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u5F97\u4E8F\u6211\u662F\u6709\u514D\u901A\u884C\u6743\u7684\uFF0C\u4E0D\u7136\u5C31\u8BA9\u4F60\u8FD9\u5BB6\u4F19\u7ED9\u5751\u4E86"
@@ -820,7 +823,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 4
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u4E0B\u6B21\u597D\u597D\u5E72\uFF0C\u522B\u8BA9\u6211\u5931\u671B"
@@ -833,7 +836,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 1
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u563F\uFF0C\u53C8\u89C1\u9762\u4E86\uFF01"
@@ -844,7 +847,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 2
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u957F\u5B98\u597D\uFF01"
@@ -855,7 +858,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 3
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u4F60\u6253\u542C\u6D88\u606F\u4E86\u5417\uFF1F"
@@ -866,7 +869,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 4
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u6700\u8FD1\u5468\u8FB9\u5730\u533A\u53D1\u751F\u4E86\u6076\u6027\u4E8B\u4EF6\u2014\u2014\u5F88\u591A\u805A\u5C45\u5730\u53D1\u751F\u9677\u843D\uFF0C\u5404\u5730\u90FD\u5728\u6D8C\u73B0\u96BE\u6C11"
@@ -877,7 +880,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 5
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u4ECA\u5929\u4E0A\u7EA7\u901A\u77E5\u4FBF\u662F\u4E0E\u4E4B\u76F8\u5173\u7684"
@@ -888,7 +891,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 6
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u4F60\u63A5\u4E0B\u6765\u7684\u4EFB\u52A1\u4E0D\u4EC5\u4EC5\u662F\u653E\u884C\u6211\u4EEC\u672C\u5730\u4EBA\uFF0C\u8FD8\u8981\u63A5\u6536\u8FD9\u6279\u96BE\u6C11\u7FA4\u4F53"
@@ -899,7 +902,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 7
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u90A3\u6211\u9700\u8981\u628A\u8FD9\u4E9B\u96BE\u6C11\u5168\u653E\u8FDB\u6765\u5417\uFF1F"
@@ -910,7 +913,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 8
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u4E0D\uFF0C\u5E76\u4E0D\u662F\u6240\u6709\u7684\u96BE\u6C11\u90FD\u53EF\u4EE5\u88AB\u653E\u8FDB\u6765\u7684"
@@ -921,7 +924,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 9
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u6211\u4EEC\u672C\u5730\u653F\u5E9C\u548C\u5404\u5730\u805A\u5C45\u5730\u653F\u5E9C\u5EFA\u7ACB\u4E86\u4E00\u5957\u901A\u884C\u7F51\u7EDC"
@@ -932,10 +935,10 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 10
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u6BCF\u4E00\u4E2A\u96BE\u6C11\u90FD\u88AB\u5176\u6240\u5C5E\u653F\u5E9C\u53D1\u653E\u4E86\u5165\u5883\u8BB8\u53EF\u8BC1"
+      text: "\u6BCF\u4E00\u4E2A\u96BE\u6C11\u90FD\u88AB\u5176\u6240\u5C5E\u653F\u5E9C\u53D1\u653E\u4E86\u901A\u884C\u8BB8\u53EF\u8BC1"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -943,10 +946,10 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 11
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u53EA\u6709\u6301\u6709\u5408\u6CD5\u5165\u5883\u8BB8\u53EF\u8BC1\u7684\u96BE\u6C11\uFF0C\u624D\u5141\u8BB8\u63A5\u6536"
+      text: "\u53EA\u6709\u6301\u6709\u5408\u6CD5\u901A\u884C\u8BB8\u53EF\u8BC1\u7684\u96BE\u6C11\uFF0C\u624D\u5141\u8BB8\u63A5\u6536"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -954,10 +957,10 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 12
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u6253\u5F00\u8BC1\u4EF6\u8303\u672C\uFF0C\u7FFB\u5230\u5165\u5883\u8BB8\u53EF\u8BC1\u90A3\u4E00\u9875\uFF0C\u770B\u770B\u5BA1\u6279\u516C\u7AE0\u548C\u51C6\u8BB8\u57CE\u533A\u3002"
+      text: "\u901A\u884C\u8BB8\u53EF\u8BC1\u7684\u5408\u6CD5\u683C\u5F0F\u5DF2\u7ECF\u540C\u6B65\u8BB0\u5F55\u5230\u8BC1\u4EF6\u8303\u672C\u91CC\u9762\u4E86\uFF0C\u8BF7\u6CE8\u610F\u67E5\u770B"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -965,7 +968,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 13
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u6536\u5230\uFF0C\u957F\u5B98\uFF01"
@@ -976,10 +979,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 14
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u90A3\u6211\u4EEC\u672C\u5730\u4EBA\u9700\u8981\u8FD9\u4E2A\u5165\u5883\u8BB8\u53EF\u8BC1\u5417\uFF1F"
+      text: "\u90A3\u6211\u4EEC\u672C\u5730\u4EBA\u9700\u8981\u8FD9\u4E2A\u901A\u884C\u8BB8\u53EF\u8BC1\u5417\uFF1F"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -987,7 +990,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 15
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u6211\u4EEC\u672C\u5730\u4EBA\u4E0D\u9700\u8981\uFF0C\u53EA\u8981\u6709\u5408\u6CD5\u5C45\u6C11\u8EAB\u4EFD\u8BC1\u5C31\u884C\u4E86"
@@ -998,10 +1001,10 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 16
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u6211\u5DEE\u70B9\u5FD8\u8BF4\u4E86\uFF0C\u96BE\u6C11\u540C\u6837\u9700\u8981\u51FA\u793A\u6709\u6548\u7684\u5C45\u6C11\u8EAB\u4EFD\u8BC1\uFF0C\u5165\u5883\u8BB8\u53EF\u8BC1\u53EA\u662F\u51C6\u5165\u51ED\u8BC1"
+      text: "\u6211\u5DEE\u70B9\u5FD8\u8BF4\u4E86\uFF0C\u96BE\u6C11\u540C\u6837\u9700\u8981\u51FA\u793A\u6709\u6548\u7684\u5C45\u6C11\u8EAB\u4EFD\u8BC1\uFF0C\u901A\u884C\u8BB8\u53EF\u8BC1\u53EA\u662F\u51C6\u5165\u51ED\u8BC1"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1009,7 +1012,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 17
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u8FD9\u4E00\u70B9\u4F60\u5207\u8BB0\uFF0C\u53EA\u6709\u5C45\u6C11\u8EAB\u4EFD\u8BC1\u624D\u80FD\u8BC1\u660E\u5176\u8EAB\u4EFD\u7684\u5408\u6CD5\u6027\uFF0C\u5176\u4ED6\u7684\u4EFB\u4F55\u8BF4\u8F9E\u90FD\u662F\u65E0\u6548\u7684"
@@ -1020,7 +1023,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 18
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u800C\u5C45\u6C11\u8EAB\u4EFD\u8BC1\u7684\u68C0\u67E5\u6D41\u7A0B\u8FD8\u662F\u548C\u4E4B\u524D\u4E00\u6837\u6CA1\u6709\u53D8\u5316"
@@ -1031,7 +1034,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 19
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u53EA\u6709\u5C45\u6C11\u8EAB\u4EFD\u8BC1\u80FD\u8BC1\u660E\u8EAB\u4EFD\u7684\u5408\u6CD5\u6027\uFF0C\u8FD9\u4E00\u70B9\u6211\u8BB0\u4F4F\u4E86"
@@ -1042,7 +1045,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 20
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u884C\uFF0C\u6211\u8FD8\u8981\u518D\u8BF4\u4E00\u70B9\uFF0C\u4E0D\u8FC7\u53EF\u80FD\u4E0D\u5728\u4F60\u7684\u5DE5\u4F5C\u8303\u56F4\u5185"
@@ -1053,7 +1056,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 21
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u5B98\u65B9\u901A\u62A5\u8BF4\uFF0C\u8FD9\u573A\u6076\u6027\u4E8B\u4EF6\u662F\u7531\u4E00\u4E9B\u957F\u76F8\u3001\u4E3E\u6B62\u602A\u5F02\u7684\u4EBA\u5F15\u53D1\u7684"
@@ -1064,7 +1067,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 22
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u6211\u4E00\u6B21\u5916\u51FA\u4EFB\u52A1\u65F6\uFF0C\u53D1\u73B0\u8FD9\u7C7B\u4EBA\u5728\u7EA2\u5916\u63A2\u6D4B\u4EEA\u4E0B\u4F1A\u51FA\u73B0\u5F02\u5E38\u53CD\u5E94"
@@ -1075,10 +1078,10 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 23
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
-      text: "\u70B9\u4E00\u4E0B\u53F3\u4FA7\u76D1\u63A7\u7684\u7EA2\u5916\u6309\u94AE\uFF0C\u5148\u770B\u770B\u6B63\u5E38\u4EBA\u662F\u4EC0\u4E48\u6837\u5B50\u3002"
+      text: "\u6B63\u597D\u6211\u4EEC\u7684\u76D1\u63A7\u5E26\u6709\u7EA2\u5916\u63A2\u6D4B\u529F\u80FD\uFF0C\u4F60\u53EF\u4EE5\u5728\u4F60\u684C\u5B50\u53F3\u8FB9\u7684\u76D1\u63A7\u663E\u793A\u5668\u4E0A\u8BD5\u7528\u4E00\u4E0B"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1086,7 +1089,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 24
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u6211\u611F\u89C9\uFF0C\u6211\u4EEC\u7684\u805A\u5C45\u5730\u4E5F\u4F1A\u5F88\u5FEB\u88AB\u8FD9\u4E9B\u4EBA\u7ED9\u76EF\u4E0A"
@@ -1097,7 +1100,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 25
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u4F60\u8BB0\u5F97\u5728\u4ECA\u5929\u7684\u5DE5\u4F5C\u4E2D\u591A\u7559\u610F\u4E00\u4E9B\uFF0C\u5FC5\u8981\u65F6\u7D27\u6025\u4E0A\u62A5"
@@ -1108,7 +1111,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 26
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u6211\u4F1A\u7559\u610F\u7684\uFF0C\u957F\u5B98"
@@ -1119,7 +1122,7 @@ MonoBehaviour:
     - speaker: Superior
       type: special
       sequence: 27
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u90A3\u884C\uFF0C\u6211\u8981\u8BF4\u7684\u5C31\u8FD9\u4E9B\u4E86\uFF0C\u4F60\u5F00\u59CB\u4ECA\u5929\u7684\u5DE5\u4F5C\u5427"
@@ -1130,7 +1133,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 28
-      occasion: 11
+      occasion: 10
       reason: -1
       weight: 0
       text: "\u597D\u7684\uFF01"
@@ -1143,7 +1146,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
@@ -1154,10 +1157,10 @@ MonoBehaviour:
     - speaker: Triplets_Sun
       type: special
       sequence: 2
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u558F\uFF0C\u653E\u684C\u4E0A\u4E86\u3002\u60A8\u6162\u6162\u770B\uFF0C\u6211\u4E0D\u8D76\u65F6\u95F4\u3002"
+      text: "\u558F\uFF0C\u653E\u684C\u4E0A\u4E86\u3002\u60A8\u6162\u6162\u770B\uFF0C\u6211\u4E0D\u8D76\u65F6\u95F4"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1165,7 +1168,7 @@ MonoBehaviour:
     - speaker: Triplets_Sun
       type: special
       sequence: 3
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u987A\u4FBF\u95EE\u4E00\u53E5\uFF0C\u60A8\u662F\u4ECA\u5929\u65B0\u4E0A\u4EFB\u7684\u5427\uFF1F"
@@ -1176,10 +1179,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 4
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u662F\u7684\uFF0C\u7B2C\u4E00\u5929\u5F53\u73ED\u3002"
+      text: "\u662F\u7684\uFF0C\u7B2C\u4E00\u5929\u5F53\u73ED"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1187,10 +1190,10 @@ MonoBehaviour:
     - speaker: Triplets_Sun
       type: special
       sequence: 5
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u96BE\u602A\u3002\u524D\u51E0\u5929\u90A3\u4F4D\u957F\u5B98\uFF0C\u773C\u795E\u6BD4\u60A8\u72E0\u591A\u4E86\u3002\uFF08\u7B11\uFF09\u2014\u2014\u5F00\u73A9\u7B11\u7684\uFF0C\u60A8\u522B\u5F53\u771F\u3002"
+      text: "\u96BE\u602A\u3002\u524D\u51E0\u5929\u90A3\u4F4D\u957F\u5B98\uFF0C\u773C\u795E\u6BD4\u60A8\u72E0\u591A\u4E86\u3002\uFF08\u7B11\uFF09\u2014\u2014\u5F00\u73A9\u7B11\u7684\uFF0C\u60A8\u522B\u5F53\u771F"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1198,7 +1201,7 @@ MonoBehaviour:
     - speaker: Triplets_Sun
       type: special
       sequence: 6
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u8BF4\u6B63\u4E8B\u3002\u57CE\u91CC\u6700\u8FD1\u5728\u4F20\u201C\u957F\u5F97\u4E00\u6A21\u4E00\u6837\u7684\u4EBA\u201D\uFF0C\u60A8\u542C\u8BF4\u4E86\u5417\uFF1F"
@@ -1209,10 +1212,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 7
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u6709\u3002\u6211\u7684\u4E0A\u53F8\u4ECA\u5929\u4E00\u5F00\u59CB\u5C31\u544A\u8BC9\u6211\u4E86\u3002"
+      text: "\u6709\u3002\u6211\u7684\u4E0A\u53F8\u4ECA\u5929\u4E00\u5F00\u59CB\u5C31\u544A\u8BC9\u6211\u4E86"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1220,10 +1223,10 @@ MonoBehaviour:
     - speaker: Triplets_Sun
       type: special
       sequence: 8
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u90A3\u60A8\u4E0A\u53F8\u8FD8\u7B97\u9760\u5F97\u4F4F\u3002\u8FD9\u4E8B\u522B\u5F53\u4F20\u95FB\u542C\u2014\u2014\u6211\u4EB2\u773C\u89C1\u8FC7\u4E00\u6B21\uFF0C\u5728\u591C\u91CC\u3002"
+      text: "\u90A3\u60A8\u4E0A\u53F8\u8FD8\u7B97\u9760\u5F97\u4F4F\u3002\u8FD9\u4E8B\u522B\u5F53\u4F20\u95FB\u542C\u2014\u2014\u6211\u4EB2\u773C\u89C1\u8FC7\u4E00\u6B21\uFF0C\u5728\u591C\u91CC"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1231,10 +1234,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 9
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u6240\u4EE5\u6211\u624D\u8981\u683C\u5916\u4ED4\u7EC6\u5730\u6838\u5BF9\u8BC1\u4EF6\u3002"
+      text: "\u6240\u4EE5\u6211\u624D\u8981\u683C\u5916\u4ED4\u7EC6\u5730\u6838\u5BF9\u8BC1\u4EF6"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1242,10 +1245,10 @@ MonoBehaviour:
     - speaker: Triplets_Sun
       type: special
       sequence: 10
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u6838\u5BF9\u662F\u8981\u6838\u5BF9\u7684\u3002\u4E0D\u8FC7\u957F\u5B98\uFF0C\u5149\u51ED\u8BC1\u4EF6\uFF0C\u5206\u4E0D\u51FA\u4EBA\u3002"
+      text: "\u6838\u5BF9\u662F\u8981\u6838\u5BF9\u7684\u3002\u4E0D\u8FC7\u957F\u5B98\uFF0C\u5149\u51ED\u8BC1\u4EF6\uFF0C\u5206\u4E0D\u51FA\u4EBA"
       nextGroup:
       isPause: 1
       isBranch: 0
@@ -1255,7 +1258,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u5408\u683C\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
@@ -1266,10 +1269,10 @@ MonoBehaviour:
     - speaker: Triplets_Sun
       type: special
       sequence: 2
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u90A3\u6211\u8FDB\u53BB\u4E86\u3002\u2026\u2026\u771F\u8981\u67E5\u4EBA\uFF0C\u522B\u53EA\u76EF\u7740\u7167\u7247\u770B\u3002"
+      text: "\u90A3\u6211\u8FDB\u53BB\u4E86\u3002\u2026\u2026\u771F\u8981\u67E5\u4EBA\uFF0C\u522B\u53EA\u76EF\u7740\u7167\u7247\u770B"
       nextGroup: END
       isPause: 0
       isBranch: 0
@@ -1279,7 +1282,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7"
@@ -1290,10 +1293,10 @@ MonoBehaviour:
     - speaker: Triplets_Sun
       type: special
       sequence: 2
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u7406\u7531\u5462\uFF1F\u201C\u4E0D\u901A\u8FC7\u201D\u4E09\u4E2A\u5B57\uFF0C\u4E0D\u7B97\u7406\u7531\u3002\u6211\u8FD9\u8BC1\u662F\u6309\u89C4\u77E9\u529E\u7684\uFF0C\u54EA\u513F\u4E0D\u5408\u89C4\uFF0C\u60A8\u5F97\u8BF4\u6E05\u695A\u3002"
+      text: "\u7406\u7531\u5462\uFF1F\u201C\u4E0D\u901A\u8FC7\u201D\u4E09\u4E2A\u5B57\uFF0C\u4E0D\u7B97\u7406\u7531\u3002\u6211\u8FD9\u8BC1\u662F\u6309\u89C4\u77E9\u529E\u7684\uFF0C\u54EA\u513F\u4E0D\u5408\u89C4\uFF0C\u60A8\u5F97\u8BF4\u6E05\u695A"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1301,10 +1304,10 @@ MonoBehaviour:
     - speaker: Triplets_Sun
       type: special
       sequence: 3
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u2026\u2026\u884C\u3002\u60A8\u4E0D\u8BF4\uFF0C\u6211\u5C31\u7B49\u60A8\u8BF4\u3002\u6539\u5929\u518D\u6765\u3002"
+      text: "\u2026\u2026\u884C\u3002\u60A8\u4E0D\u8BF4\uFF0C\u6211\u5C31\u7B49\u60A8\u8BF4\u3002\u6539\u5929\u518D\u6765"
       nextGroup: END
       isPause: 0
       isBranch: 0
@@ -1314,7 +1317,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1...\u4EF6?"
@@ -1325,10 +1328,10 @@ MonoBehaviour:
     - speaker: Triplets_Moon
       type: special
       sequence: 2
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u5728\u684C\u4E0A\u3002\u60A8\u8FD9\u53E5\u8BDD\uFF0C\u8BF4\u5F97\u8FD8\u4E0D\u987A\u53E3\u5427\u3002"
+      text: "\u5728\u684C\u4E0A\u3002\u60A8\u8FD9\u53E5\u8BDD\uFF0C\u8BF4\u5F97\u8FD8\u4E0D\u987A\u53E3\u5427"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1336,10 +1339,10 @@ MonoBehaviour:
     - speaker: Triplets_Moon
       type: special
       sequence: 3
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u7B2C\u4E00\u5929\u4E0A\u5C97\u5427\uFF1F\u4E0D\u7740\u6025\uFF0C\u6211\u53C8\u4E0D\u4F1A\u8DD1\u3002"
+      text: "\u7B2C\u4E00\u5929\u4E0A\u5C97\u5427\uFF1F\u4E0D\u7740\u6025\uFF0C\u6211\u53C8\u4E0D\u4F1A\u8DD1"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1347,7 +1350,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 4
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u662F\u7684\u3002\u2026\u2026\u6211\u600E\u4E48\u611F\u89C9\uFF0C\u8FD9\u8BDD\u597D\u50CF\u8BF4\u8FC7\u4E00\u904D\uFF1F"
@@ -1358,7 +1361,7 @@ MonoBehaviour:
     - speaker: Triplets_Moon
       type: special
       sequence: 5
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u8BF4\u8FC7\u4EC0\u4E48\uFF1F\uFF08\u6162\uFF09\u60A8\u662F\u8BF4\u8FD9\u53E5\u8BDD\uFF0C\u8FD8\u662F\u8BF4\u6211\u8FD9\u4E2A\u4EBA\uFF1F"
@@ -1369,7 +1372,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 6
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u6211\u662F\u4E0D\u662F\u89C1\u8FC7\u4F60\uFF1F"
@@ -1380,10 +1383,10 @@ MonoBehaviour:
     - speaker: Triplets_Moon
       type: special
       sequence: 7
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u4E5F\u8BB8\u3002\u4E5F\u8BB8\u60A8\u89C1\u8FC7\u7684\u662F\u522B\u4EBA\u3002\u8FD9\u5730\u65B9\uFF0C\u957F\u5F97\u50CF\u7684\u4EBA\u4E0D\u5C11\u3002"
+      text: "\u4E5F\u8BB8\u3002\u4E5F\u8BB8\u60A8\u89C1\u8FC7\u7684\u662F\u522B\u4EBA\u3002\u8FD9\u5730\u65B9\uFF0C\u957F\u5F97\u50CF\u7684\u4EBA\u4E0D\u5C11"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1391,10 +1394,10 @@ MonoBehaviour:
     - speaker: Triplets_Moon
       type: special
       sequence: 8
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u60A8\u5148\u522B\u6025\u7740\u4E0B\u7ED3\u8BBA\u3002\u60A8\u4E00\u4E0B\u7ED3\u8BBA\uFF0C\u6211\u624D\u597D\u51B3\u5B9A\u8981\u4E0D\u8981\u7EA0\u6B63\u60A8\u3002"
+      text: "\u60A8\u5148\u522B\u6025\u7740\u4E0B\u7ED3\u8BBA\u3002\u60A8\u4E00\u4E0B\u7ED3\u8BBA\uFF0C\u6211\u624D\u597D\u51B3\u5B9A\u8981\u4E0D\u8981\u7EA0\u6B63\u60A8"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1402,10 +1405,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 9
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u597D\u5427\uFF0C\u5C31\u5F53\u662F\u6211\u8BB0\u9519\u4E86\u3002"
+      text: "\u597D\u5427\uFF0C\u5C31\u5F53\u662F\u6211\u8BB0\u9519\u4E86"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1413,7 +1416,7 @@ MonoBehaviour:
     - speaker: Triplets_Moon
       type: special
       sequence: 10
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u8BB0\u9519\u6CA1\u5173\u7CFB\uFF0C\u8BA4\u9519\u624D\u9EBB\u70E6\u3002\u5BF9\u4E86\uFF0C\u57CE\u91CC\u90A3\u4E9B\u4E3E\u6B62\u602A\u5F02\u7684\u4EBA\uFF0C\u60A8\u89C1\u8FC7\u51E0\u4E2A\u4E86\uFF1F"
@@ -1424,10 +1427,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 11
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u786E\u5B9E\uFF0C\u6211\u611F\u89C9\u662F\u6709\u5947\u602A\u7684\u4EBA\u51FA\u73B0\u8FC7\u3002"
+      text: "\u786E\u5B9E\uFF0C\u6211\u611F\u89C9\u662F\u6709\u5947\u602A\u7684\u4EBA\u51FA\u73B0\u8FC7"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1435,7 +1438,7 @@ MonoBehaviour:
     - speaker: Triplets_Moon
       type: special
       sequence: 12
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u90A3\u5C31\u591F\u4E86\u3002\u5B83\u4EEC\u6700\u64C5\u957F\u7684\uFF0C\u5C31\u662F\u8BA9\u4EBA\u201C\u89C9\u5F97\u89C1\u8FC7\u201D\u2014\u2014\u60A8\u521A\u624D\u4E0D\u5C31\u90A3\u4E48\u60F3\u7684\uFF1F"
@@ -1446,10 +1449,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 13
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u611F\u89C9\u662F\u548C\u4F60\u957F\u5F97\u5DEE\u4E0D\u591A\u3002"
+      text: "\u611F\u89C9\u662F\u548C\u4F60\u957F\u5F97\u5DEE\u4E0D\u591A"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1457,7 +1460,7 @@ MonoBehaviour:
     - speaker: Triplets_Moon
       type: special
       sequence: 14
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u2026\u2026\u8FD9\u53E5\u6211\u5F97\u8BB0\u4F4F\u3002\uFF08\u7B11\uFF09\u4E00\u4E2A\u5B88\u89C4\u77E9\u7684\u5C45\u6C11\uFF0C\u88AB\u60A8\u8BF4\u6210\u90A3\u526F\u6837\u5B50\uFF0C\u6211\u8BE5\u627E\u8C01\u7533\u8FA9\uFF1F"
@@ -1468,10 +1471,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 15
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u884C\uFF0C\u4F60\u5728\u8FB9\u4E0A\u7B49\u7740\u3002"
+      text: "\u884C\uFF0C\u4F60\u5728\u8FB9\u4E0A\u7B49\u7740"
       nextGroup:
       isPause: 1
       isBranch: 0
@@ -1481,7 +1484,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u5408\u683C\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
@@ -1492,10 +1495,10 @@ MonoBehaviour:
     - speaker: Triplets_Moon
       type: special
       sequence: 2
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u591A\u8C22\u3002\u5BF9\u4E86\u2014\u2014\u4E0B\u6B21\u518D\u9047\u5230\u201C\u6211\u201D\uFF0C\u5148\u95EE\u540D\u5B57\uFF0C\u522B\u5148\u95EE\u957F\u76F8\u3002"
+      text: "\u591A\u8C22\u3002\u5BF9\u4E86\u2014\u2014\u4E0B\u6B21\u518D\u9047\u5230\u201C\u6211\u201D\uFF0C\u5148\u95EE\u540D\u5B57\uFF0C\u522B\u5148\u95EE\u957F\u76F8"
       nextGroup: END
       isPause: 0
       isBranch: 0
@@ -1505,7 +1508,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7\uFF0C\u8FD8\u6709\u4F60\u786E\u5B9A\u4F60\u53EB\u8FD9\u4E2A\u540D\u5B57\u5417\uFF1F"
@@ -1516,10 +1519,10 @@ MonoBehaviour:
     - speaker: Triplets_Moon
       type: special
       sequence: 2
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u540D\u5B57\u662F\u771F\u7684\uFF0C\u8BC1\u4EF6\u4E5F\u662F\u771F\u7684\u3002\u60A8\u8981\u6000\u7591\uFF0C\u53EF\u4EE5\u53EB\u4EBA\u6765\u6838\u2014\u2014\u4E0D\u8FC7\u6838\u5B8C\uFF0C\u60A8\u5927\u6982\u4F1A\u66F4\u4E0D\u5B89\u3002"
+      text: "\u540D\u5B57\u662F\u771F\u7684\uFF0C\u8BC1\u4EF6\u4E5F\u662F\u771F\u7684\u3002\u60A8\u8981\u6000\u7591\uFF0C\u53EF\u4EE5\u53EB\u4EBA\u6765\u6838\u2014\u2014\u4E0D\u8FC7\u6838\u5B8C\uFF0C\u60A8\u5927\u6982\u4F1A\u66F4\u4E0D\u5B89"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1527,10 +1530,10 @@ MonoBehaviour:
     - speaker: Triplets_Moon
       type: special
       sequence: 3
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u4E0D\u6253\u6270\u60A8\u5DE5\u4F5C\u4E86\u3002\u7B49\u60A8\u60F3\u6E05\u695A\uFF0C\u6211\u4EEC\u518D\u89C1\u3002"
+      text: "\u4E0D\u6253\u6270\u60A8\u5DE5\u4F5C\u4E86\u3002\u7B49\u60A8\u60F3\u6E05\u695A\uFF0C\u6211\u4EEC\u518D\u89C1"
       nextGroup: END
       isPause: 0
       isBranch: 0
@@ -1540,7 +1543,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A..."
@@ -1551,10 +1554,10 @@ MonoBehaviour:
     - speaker: Triplets_Star
       type: special
       sequence: 2
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u684C\u4E0A\u3002\uFF08\u987F\uFF09\u60A8\u8FD9\u53E5\u201C\u8BF7\u51FA\u793A\u201D\uFF0C\u8BF4\u5F97\u8DDF\u80CC\u8BFE\u6587\u4F3C\u7684\u3002"
+      text: "\u684C\u4E0A\u3002\uFF08\u987F\uFF09\u60A8\u8FD9\u53E5\u201C\u8BF7\u51FA\u793A\u201D\uFF0C\u8BF4\u5F97\u8DDF\u80CC\u8BFE\u6587\u4F3C\u7684"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1562,7 +1565,7 @@ MonoBehaviour:
     - speaker: Triplets_Star
       type: special
       sequence: 3
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u6211\u731C\u731C\u2014\u2014\u4ECA\u5929\u7B2C\u51E0\u4E2A\u201C\u6211\u201D\u4E86\uFF1F\u7B2C\u4E8C\u4E2A\uFF0C\u8FD8\u662F\u7B2C\u4E09\u4E2A\uFF1F"
@@ -1573,7 +1576,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 4
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u662F\u7684\uFF01\u6211\u5C31\u662F\u6700\u8FD1\u624D\u4E0A\u4EFB\u7684\uFF01\u53EF\u4F60\u8FD9\u5DF2\u7ECF\u662F\u7B2C\u4E09\u904D\u95EE\u6211\u4E86\uFF01"
@@ -1584,7 +1587,7 @@ MonoBehaviour:
     - speaker: Triplets_Star
       type: special
       sequence: 5
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u522B\u6025\uFF0C\u957F\u5B98\u3002\u6211\u8FD9\u4E0D\u662F\u5728\u914D\u5408\u60A8\u5DE5\u4F5C\uFF1F\u60A8\u8FDE\u6211\u90FD\u8BA4\u4E0D\u51FA\u6765\uFF0C\u771F\u6DF7\u8FDB\u6765\u7684\u90A3\u79CD\uFF0C\u60A8\u6253\u7B97\u600E\u4E48\u529E\uFF1F"
@@ -1595,7 +1598,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 6
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u600E\u4E48\u53EF\u80FD\u662F\u6211\u5728\u6B3A\u8D1F\u4F60\uFF0C\u6211\u8BB0\u5F97\u6211\u89C1\u8FC7\u4F60\u5F88\u591A\u6B21\u4E86\uFF0C\u6211\u8FD8\u6CA1\u8BF4\u4F60\u5728\u88C5\u5947\u602A\u7684\u4EBA\u6765\u6B3A\u8D1F\u6211\u5462\uFF01"
@@ -1606,10 +1609,10 @@ MonoBehaviour:
     - speaker: Triplets_Star
       type: special
       sequence: 7
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u89C1\u8FC7\u5F88\u591A\u6B21\u3002\u8FD9\u8BDD\u6211\u4FE1\u3002\u8BF4\u660E\u60A8\u773C\u775B\u6CA1\u574F\uFF0C\u53EA\u662F\u7F3A\u4E2A\u53C2\u7167\u3002"
+      text: "\u89C1\u8FC7\u5F88\u591A\u6B21\u3002\u8FD9\u8BDD\u6211\u4FE1\u3002\u8BF4\u660E\u60A8\u773C\u775B\u6CA1\u574F\uFF0C\u53EA\u662F\u7F3A\u4E2A\u53C2\u7167"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1617,7 +1620,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 8
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u554A\uFF1F\u662F\u5417\uFF1F"
@@ -1628,10 +1631,10 @@ MonoBehaviour:
     - speaker: Triplets_Star
       type: special
       sequence: 9
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u6211\u4EEC\u662F\u4E09\u80DE\u80CE\u3002\u8138\u4E00\u6837\uFF0C\u8111\u5B50\u4E0D\u4E00\u6837\u3002\u524D\u9762\u90A3\u4E24\u4E2A\u662F\u6211\u59D0\u59D0\uFF0C\u5979\u4EEC\u7231\u73A9\u8FD9\u5957\u2014\u2014\u4ECA\u5929\u8FD9\u9053\u9898\uFF0C\u662F\u6211\u51FA\u7684\u3002"
+      text: "\u6211\u4EEC\u662F\u4E09\u80DE\u80CE\u3002\u8138\u4E00\u6837\uFF0C\u8111\u5B50\u4E0D\u4E00\u6837\u3002\u524D\u9762\u90A3\u4E24\u4E2A\u662F\u6211\u59D0\u59D0\uFF0C\u5979\u4EEC\u7231\u73A9\u8FD9\u5957\u2014\u2014\u4ECA\u5929\u8FD9\u9053\u9898\uFF0C\u662F\u6211\u51FA\u7684"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1639,7 +1642,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 10
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u90A3\u2026\u2026\u62B1\u6B49\uFF0C\u6211\u521A\u624D\u8BED\u6C14\u91CD\u4E86\u3002"
@@ -1650,10 +1653,10 @@ MonoBehaviour:
     - speaker: Triplets_Star
       type: special
       sequence: 11
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u522B\u9053\u6B49\uFF0C\u957F\u5B98\u3002\u9898\u505A\u9519\u4E86\uFF0C\u9053\u6B49\u662F\u6700\u6CA1\u7528\u7684\u4E00\u6837\u4E1C\u897F\u3002\uFF08\u7B11\uFF09\u60A8\u8BE5\u505A\u7684\u662F\u60F3\u660E\u767D\u9519\u5728\u54EA\u3002"
+      text: "\u522B\u9053\u6B49\uFF0C\u957F\u5B98\u3002\u9898\u505A\u9519\u4E86\uFF0C\u9053\u6B49\u662F\u6700\u6CA1\u7528\u7684\u4E00\u6837\u4E1C\u897F\u3002\uFF08\u7B11\uFF09\u60A8\u8BE5\u505A\u7684\u662F\u60F3\u660E\u767D\u9519\u5728\u54EA"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1661,10 +1664,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 12
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u6211\u4F1A\u60F3\u660E\u767D\u7684\u3002\u4E0D\u8FC7\u8BDD\u8BF4\u56DE\u6765\uFF0C\u4F60\u4EEC\u8FD9\u6076\u4F5C\u5267\u4E5F\u8BE5\u6536\u4E00\u6536\u4E86\u3002"
+      text: "\u6211\u4F1A\u60F3\u660E\u767D\u7684\u3002\u4E0D\u8FC7\u8BDD\u8BF4\u56DE\u6765\uFF0C\u4F60\u4EEC\u8FD9\u6076\u4F5C\u5267\u4E5F\u8BE5\u6536\u4E00\u6536\u4E86"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1672,10 +1675,10 @@ MonoBehaviour:
     - speaker: Triplets_Star
       type: special
       sequence: 13
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u6076\u4F5C\u5267\u662F\u4E0D\u597D\uFF0C\u6211\u8BA4\u3002\u4F46\u60A8\u4ECA\u5929\u4E0A\u7684\u8FD9\u5802\u8BFE\uFF0C\u6BD4\u6076\u4F5C\u5267\u6709\u7528\u2014\u2014\u8BC1\u4EF6\u5728\u8FD9\u513F\uFF0C\u60A8\u81EA\u5DF1\u770B\u7740\u529E\u3002"
+      text: "\u6076\u4F5C\u5267\u662F\u4E0D\u597D\uFF0C\u6211\u8BA4\u3002\u4F46\u60A8\u4ECA\u5929\u4E0A\u7684\u8FD9\u5802\u8BFE\uFF0C\u6BD4\u6076\u4F5C\u5267\u6709\u7528\u2014\u2014\u8BC1\u4EF6\u5728\u8FD9\u513F\uFF0C\u60A8\u81EA\u5DF1\u770B\u7740\u529E"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1683,10 +1686,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 14
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u884C\uFF0C\u6211\u770B\u8BC1\u4EF6\u3002"
+      text: "\u884C\uFF0C\u6211\u770B\u8BC1\u4EF6"
       nextGroup:
       isPause: 1
       isBranch: 0
@@ -1696,7 +1699,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u5408\u683C\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
@@ -1707,10 +1710,10 @@ MonoBehaviour:
     - speaker: Triplets_Star
       type: special
       sequence: 2
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u5224\u65AD\u4E0D\u9519\u3002\u4E0B\u6B21\u6362\u4E2A\u73A9\u6CD5\uFF0C\u60A8\u53EF\u522B\u8F93\u3002"
+      text: "\u5224\u65AD\u4E0D\u9519\u3002\u4E0B\u6B21\u6362\u4E2A\u73A9\u6CD5\uFF0C\u60A8\u53EF\u522B\u8F93"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1718,10 +1721,10 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 3
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u2026\u2026\u8FD9\u4E09\u5F20\u8138\uFF0C\u662F\u771F\u7684\u4E00\u6837\u3002\u770B\u6765\u4EE5\u540E\u8BA4\u4EBA\uFF0C\u5F97\u9760\u522B\u7684\u4E86\u3002"
+      text: "\u2026\u2026\u8FD9\u4E09\u5F20\u8138\uFF0C\u662F\u771F\u7684\u4E00\u6837\u3002\u770B\u6765\u4EE5\u540E\u8BA4\u4EBA\uFF0C\u5F97\u9760\u522B\u7684\u4E86"
       nextGroup: END
       isPause: 0
       isBranch: 0
@@ -1731,7 +1734,7 @@ MonoBehaviour:
     - speaker: Player
       type: player
       sequence: 1
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7\uFF0C\u6211\u8FD8\u662F\u4E0D\u76F8\u4FE1\u4F60\u8BF4\u7684\u8BDD"
@@ -1742,23 +1745,10 @@ MonoBehaviour:
     - speaker: Triplets_Star
       type: special
       sequence: 2
-      occasion: 10
+      occasion: 9
       reason: -1
       weight: 0
-      text: "\u4E0D\u4FE1\u5C31\u4E0D\u4FE1\u3002\u4E0D\u8FC7\u957F\u5B98\u2014\u2014\u60A8\u62D2\u7EDD\u6211\uFF0C\u7528\u7684\u662F\u201C\u4E0D\u4FE1\u201D\uFF0C\u4E0D\u662F\u201C\u4E0D\u5408\u89C4\u201D\u3002\u8FD9\u4E24\u6837\uFF0C\u5DEE\u5F97\u8FDC\u3002"
-      nextGroup: END
-      isPause: 0
-      isBranch: 0
-      condition: 0
-  - triggerId: N3
-    lines:
-    - speaker: nNPC
-      type: normal
-      sequence: 1
-      occasion: 8
-      reason: -1
-      weight: 0
-      text: "\u2026\u2026\u6211\u77E5\u9053\u4E86\u3002"
+      text: "\u4E0D\u4FE1\u5C31\u4E0D\u4FE1\u3002\u4E0D\u8FC7\u957F\u5B98\u2014\u2014\u60A8\u62D2\u7EDD\u6211\uFF0C\u7528\u7684\u662F\u201C\u4E0D\u4FE1\u201D\uFF0C\u4E0D\u662F\u201C\u4E0D\u5408\u89C4\u201D\u3002\u8FD9\u4E24\u6837\uFF0C\u5DEE\u5F97\u8FDC"
       nextGroup: END
       isPause: 0
       isBranch: 0

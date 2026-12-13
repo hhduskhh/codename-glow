@@ -4,6 +4,19 @@ using UnityEngine;
 
 public enum DialogueCondition { Continue, DragDocument, ViewIdentity, ViewPermit, UseInfrared, Decide }
 
+// 对应工作簿的 occasion 页。时机编号只在这里定义，避免教学和剧情再次混用。
+public static class DialogueOccasion
+{
+    public const int Opening = 1;
+    public const int WithDocuments = 2;
+    public const int WithoutDocuments = 3;
+    public const int Reject = 5;
+    public const int Reaction = 7;
+    public const int WrongRejection = 8;
+    public const int Story = 9;
+    public const int Tutorial = 10;
+}
+
 [Serializable]
 public class DialogueLine
 {
@@ -41,30 +54,56 @@ public class DialogueDatabase : ScriptableObject
         return null;
     }
 
-    // 同序号表示候选句。只在进入一个组时抽一次，重复点击不会重新抽签。
-    public DialogueLine[] SelectLines(string group, int occasion, int reason, float roll)
+    // 开场句用 isBranch 指向递证组，电脑按桌面上是否有材料选一句。
+    public DialogueLine[] SelectDocumentReply(string group, bool hasDocuments)
+    {
+        int occasion = DialogueOccasion.WithoutDocuments;
+        if (hasDocuments) occasion = DialogueOccasion.WithDocuments;
+        foreach (DialogueLine line in FindLines(group))
+        {
+            if (line.occasion == occasion) return new[] { line };
+        }
+        throw new ArgumentException("缺少递证回应 " + occasion);
+    }
+
+    public DialogueLine[] SelectLines(string group, bool hasDocuments, InspectionReason reason, float roll)
     {
         DialogueLine[] lines = FindLines(group);
         if (lines == null) throw new ArgumentException("找不到对话组 " + group);
+        if (group != "PJF") return lines;
+
         List<DialogueLine> selected = new List<DialogueLine>();
+        bool firstMissing = true;
+        bool chooseReaction = false;
         float total = 0f;
         foreach (DialogueLine line in lines)
         {
-            if (line.reason >= 0 && line.reason != reason) continue;
-            if (group == "N1" || group == "P2")
+            // 第一行共用，后面只有证件合规的访客才会抗议误拒。
+            if (line.occasion == DialogueOccasion.WrongRejection)
             {
-                if (line.occasion != occasion) continue;
+                if (reason != InspectionReason.None) continue;
             }
+            else if (reason == InspectionReason.None && line.sequence > 1) continue;
+
+            if (line.reason >= 0 && line.reason != (int)reason) continue;
+            // 原表原因 1 的第一句是两手空空，第二句是只交了部分材料。
+            if (line.reason == (int)InspectionReason.MissingCard)
+            {
+                bool matches = firstMissing && !hasDocuments || !firstMissing && hasDocuments;
+                firstMissing = false;
+                if (!matches) continue;
+            }
+            // 原因句的 isBranch 表示接下来由电脑抽一次回应，玩家不用再做选择。
             if (line.weight > 0f)
             {
+                if (!chooseReaction) continue;
                 total += line.weight;
-                if (roll >= total && line != lines[lines.Length - 1]) continue;
-                selected.Add(line);
-                break;
+                if (roll >= total && total < 1f) continue;
             }
             selected.Add(line);
+            chooseReaction = line.isBranch;
+            if (line.nextGroup == "END") break;
         }
-        if (selected.Count == 0) throw new ArgumentException("没有符合条件的台词 " + group);
         return selected.ToArray();
     }
 

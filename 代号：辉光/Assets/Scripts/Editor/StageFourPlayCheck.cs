@@ -139,7 +139,7 @@ public static class StageFourPlayCheck
             Require(scores.Records.Count == count, "记录数量不匹配");
             Require(GameObject.Find("DocumentHelp") == null, "对话与操作提示重叠");
             Require(!leaving, "未经过空窗口就叫号");
-            if (line.occasion == 2 && run == 0 && count == 0)
+            if (line.occasion == DialogueOccasion.Opening && run == 0 && count == 0)
                 Require(practiceCount == 1 && sawDrag, "首日跳过教学");
             TMP_Text body = GameObject.Find("Line").GetComponent<TMP_Text>();
             Require(body.text == line.text && !body.isTextOverflowing, "台词显示错误 " + line.text);
@@ -148,7 +148,7 @@ public static class StageFourPlayCheck
             Require(ButtonNamed("ApproveButton").interactable == line.isPause, "放行按钮状态错误");
             Require(ButtonNamed("RejectButton").interactable == line.isPause, "拒绝按钮状态错误");
             Require(ButtonNamed("ReportButton").interactable == (line.isPause && secondDay), "上报时机错误");
-            if (line.occasion == 2)
+            if (line.occasion == DialogueOccasion.Opening)
             {
                 working = true;
                 openingCount++;
@@ -161,7 +161,7 @@ public static class StageFourPlayCheck
                 CheckSupervisor();
                 Require(scores.Records.Count == 0, "教学期间计分");
                 if (secondDay) Require(TextOf("ClockTime") == "08:00", "第二天教学提前计时");
-                if (line.occasion == 11 && line.sequence == 1) Debug.Log("GLOW TUTORIAL " + line.text);
+                if (line.occasion == DialogueOccasion.Tutorial && line.sequence == 1) Debug.Log("GLOW TUTORIAL " + line.text);
             }
             if (line.condition != DialogueCondition.Continue)
             {
@@ -172,7 +172,6 @@ public static class StageFourPlayCheck
             }
             if (line.nextGroup == "END") leaving = true;
             CheckResponse(line);
-            if (run == 0 && line.nextGroup == "N4") SetReplySeed(count == 2);
             Click("DialoguePanel");
         }
         catch (Exception error)
@@ -388,6 +387,8 @@ public static class StageFourPlayCheck
         string action = "RejectButton";
         if (secondDay) action = Actions[count];
         else if (run == 0 && count == 0) action = "ApproveButton";
+        // 新表在按下拒绝时就选定整组回应，需在点击前固定随机结果。
+        if (run == 0 && action == "RejectButton") SetReplySeed(count == 1);
         Click(action);
         InspectionController inspection = UnityEngine.Object.FindObjectOfType<InspectionController>();
         for (int i = 0; i <= count + run; i++)
@@ -412,8 +413,8 @@ public static class StageFourPlayCheck
 
     private static void CheckResponse(DialogueLine line)
     {
-        if (line.occasion == 2) return;
-        if (line.occasion == 11 && line.nextGroup != "END") return;
+        if (line.occasion == DialogueOccasion.Opening) return;
+        if (line.occasion == DialogueOccasion.Tutorial && line.nextGroup != "END") return;
         if (line.reason >= 0)
         {
             explanationCount++;
@@ -425,11 +426,16 @@ public static class StageFourPlayCheck
             if (run == 0 && count == 3) Require(line.reason == 3, "照片原因错误");
             if (secondDay && count == 3) Require(line.reason == 8, "缺证原因错误");
             if (secondDay && count == 4) Require(line.reason == 14, "两证不同名原因错误");
-            if (run == 2 && count == 1) Require(line.reason == 0, "误拒编造原因");
+            if (run == 2 && count == 2) Require(line.text == "没有证件，不能通行", "无证解释错误");
         }
-        if (line.occasion == 7)
+        if (run == 2 && count == 1 && line.sequence > 1)
         {
-            if (line.nextGroup == "P5")
+            Require(line.occasion == DialogueOccasion.WrongRejection, "误拒编造原因");
+            if (line.sequence == 2) StageFiveEvidence.Capture("08-wrong-rejection");
+        }
+        if (line.occasion == DialogueOccasion.Reaction)
+        {
+            if (line.nextGroup != "END")
             {
                 sawPlea = true;
                 if (run == 0 && count == 2) StageFiveEvidence.Capture("04-plea");
@@ -439,7 +445,7 @@ public static class StageFourPlayCheck
                 sawDirect = true;
                 if (run == 0) StageFiveEvidence.Capture("06b-direct");
             }
-            if (run == 0) Require((count == 2) == (line.nextGroup == "P5"), "回应不匹配");
+            if (run == 0) Require((count == 2) == (line.nextGroup != "END"), "回应不匹配");
         }
         if (run == 0 && line.text.StartsWith("下次再来吧")) StageFiveEvidence.Capture("05-answer");
         Debug.Log("GLOW REPLY " + line.text);

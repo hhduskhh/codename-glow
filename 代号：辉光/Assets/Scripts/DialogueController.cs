@@ -42,7 +42,7 @@ public class DialogueController : MonoBehaviour
     {
         DialogueLine line = CurrentLine;
         // 三位姐妹都是第二句把证件放到桌上，回应里的第二句不再重复递交。
-        if (line.occasion == 10 && line.sequence == 2 && lines[lines.Length - 1].isPause)
+        if (line.occasion == DialogueOccasion.Story && line.sequence == 2 && lines[lines.Length - 1].isPause)
             StoryDocumentsOffered?.Invoke();
         dialogueUI.ShowLine(line, visitorName);
         // 暂停句保留在屏幕上，交给核验按钮接管输入。

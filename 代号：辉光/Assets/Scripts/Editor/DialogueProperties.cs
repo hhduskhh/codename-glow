@@ -75,27 +75,41 @@ public static class DialogueProperties
 
     private static void CheckDialogue(DialogueDatabase db)
     {
+        foreach (bool hasDocuments in new[] { true, false })
+        {
+            DialogueLine request = db.FindLines("P")[0];
+            Check(request.isBranch && !request.isPause, "递证分支交给了玩家");
+            DialogueLine[] opening = db.SelectDocumentReply(request.nextGroup, hasDocuments);
+            Check(opening.Length == 1 && opening[0].isPause, "递证后未等待核验");
+            Check((opening[0].occasion == DialogueOccasion.WithDocuments) == hasDocuments, "有证无证混播");
+            DialogueLine[] missing = db.SelectLines("PJF", hasDocuments, InspectionReason.MissingCard, 0);
+            string expected = "没有证件，不能通行";
+            if (hasDocuments) expected = "你的证件材料不全";
+            Check(missing[1].text == expected, "无证和材料不全混播");
+        }
+        DialogueLine[] approval = db.SelectLines("PJT", true, InspectionReason.None, 0);
+        Check(approval.Length == 2 && approval[0].type == "player" && approval[1].nextGroup == "END",
+            "放行后没有完整回应");
         for (int i = 0; i <= 1000; i++)
         {
             float roll = i / 1000f;
-            DialogueLine[] reply = db.SelectLines("N4", 7, -1, roll);
-            Check(reply.Length == 1, "每次只能选一句回应");
-            Check((reply[0].nextGroup == "P5") == (roll >= 0.5f), "求情概率边界 " + roll);
-            for (int reason = 0; reason <= 21; reason++)
+            foreach (InspectionReason reason in Enum.GetValues(typeof(InspectionReason)))
             {
-                DialogueLine[] explanation = db.SelectLines("P4", 5, reason, roll);
-                Check(explanation.Length == 1 && explanation[0].reason == reason, "拒绝原因串线 " + reason);
-                Check((explanation[0].nextGroup == "N3") == (reason == 0), "误拒时编造错误");
-            }
-            foreach (int occasion in new int[] { 3, 9, 4, 5 })
-            {
-                string group = "N1";
-                if (occasion == 4 || occasion == 5) group = "P2";
-                DialogueLine[] selected = db.SelectLines(group, occasion, -1, roll);
-                Check(selected.Length == 1 && selected[0].occasion == occasion, "出示或处置分支混播");
+                DialogueLine[] reply = db.SelectLines("PJF", true, reason, roll);
+                Check(reply[0].sequence == 1 && reply[reply.Length - 1].nextGroup == "END", "拒绝没有正常结束");
+                if (reason == InspectionReason.None)
+                {
+                    Check(reply.Length == 3 && reply[1].occasion == DialogueOccasion.WrongRejection &&
+                        reply[2].occasion == DialogueOccasion.WrongRejection, "误拒时编造错误或求情");
+                    continue;
+                }
+                Check(reply[1].reason == (int)reason && reply[2].occasion == DialogueOccasion.Reaction,
+                    "拒绝原因串线 " + reason);
+                if (roll < 0.5f) Check(reply.Length == 3, "直接离场后仍有台词");
+                else Check(reply.Length == 4 && reply[3].sequence == 4, "求情没有答复 " + roll);
             }
         }
-        Debug.Log("GLOW PROPERTY PASS rolls=1001 reasons=22 occasions=4");
+        Debug.Log("GLOW PROPERTY PASS rolls=1001 reasons=22 missing/partial/wrong-rejection/plea/approval");
     }
 
     private static void CheckRules(WorkdayData first, WorkdayData second)

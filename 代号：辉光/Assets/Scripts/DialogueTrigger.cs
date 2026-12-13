@@ -13,10 +13,9 @@ public class DialogueTrigger : MonoBehaviour
 
     public VisitorData Supervisor => supervisor;
     private string visitorName;
-    private string pausedNextGroup;
     private string storyGroup;
-    private int occasion;
-    private int reason;
+    private bool submittedDocuments;
+    private InspectionReason reason;
     private Action presentDocuments;
     private Action readyToDecide;
     private Action finished;
@@ -63,20 +62,17 @@ public class DialogueTrigger : MonoBehaviour
     {
         visitorName = visitor.visitorName;
         storyGroup = visitor.storyGroup;
-        pausedNextGroup = null;
+        submittedDocuments = hasDocuments;
         presentDocuments = showDocuments;
         readyToDecide = ready;
         finished = completed;
-        reason = -1;
-        occasion = 9;
-        if (hasDocuments) occasion = 3;
+        reason = InspectionReason.None;
         PlayGroup(group);
     }
 
     private void PlayGroup(string group)
     {
-        if (group == "N1") presentDocuments();
-        DialogueLine[] lines = database.SelectLines(group, occasion, reason, UnityEngine.Random.value);
+        DialogueLine[] lines = database.SelectLines(group, submittedDocuments, reason, UnityEngine.Random.value);
         dialogue.Play(lines, visitorName, GroupEnded);
     }
 
@@ -84,7 +80,6 @@ public class DialogueTrigger : MonoBehaviour
     {
         if (line.isPause)
         {
-            pausedNextGroup = line.nextGroup;
             readyToDecide();
             return;
         }
@@ -95,36 +90,30 @@ public class DialogueTrigger : MonoBehaviour
             completed();
             return;
         }
-        // 只有拒绝解释分支才需要按核验原因筛选下一组。
-        if (!line.isBranch) reason = -1;
+        if (line.isBranch)
+        {
+            DialogueLine[] reply = database.SelectDocumentReply(line.nextGroup, submittedDocuments);
+            if (submittedDocuments) presentDocuments();
+            dialogue.Play(reply, visitorName, GroupEnded);
+            return;
+        }
         PlayGroup(line.nextGroup);
     }
 
-    public void PlayResponse(InspectionDecision decision, bool isPractice, int reasonCode)
+    public void PlayResponse(InspectionDecision decision, bool isPractice, InspectionReason reasonCode)
     {
         if (decision == InspectionDecision.Report)
         {
             PlayGroup("Report");
             return;
         }
-        if (!string.IsNullOrEmpty(storyGroup))
-        {
-            // 三姐妹的暂停句没有 nextGroup。按表中约定，JT 是放行，JF 是拒绝。
-            if (decision == InspectionDecision.Approve) PlayGroup(storyGroup + "JT");
-            else PlayGroup(storyGroup + "JF");
-            return;
-        }
-        if (decision == InspectionDecision.Approve)
-        {
-            occasion = 4;
-            if (isPractice) PlayGroup("D1SJT");
-            else PlayGroup("P2");
-            return;
-        }
 
-        occasion = 5;
+        // 普通访客、督察和三姐妹都采用同样的命名规则，JT 放行，JF 拒绝。
+        string group = storyGroup;
+        if (isPractice) group = "D1S";
+        else if (string.IsNullOrEmpty(group)) group = "P";
         reason = reasonCode;
-        if (isPractice) PlayGroup("D1SJF");
-        else PlayGroup(pausedNextGroup);
+        if (decision == InspectionDecision.Approve) PlayGroup(group + "JT");
+        else PlayGroup(group + "JF");
     }
 }
