@@ -35,6 +35,18 @@ public class InspectionController : MonoBehaviour
     private VisitorData currentVisitor;
     private InspectionResult standardResult;
 
+#if UNITY_EDITOR
+    // 试玩工具只能在正式核验时读取当前答案，教学和离场时不沿用上一人的结果。
+    public InspectionResult QuickPlayResult
+    {
+        get
+        {
+            if (state != InspectionState.Inspecting || tutorialFinished != null) return null;
+            return standardResult;
+        }
+    }
+#endif
+
     public bool HasVisitor => state != InspectionState.Idle;
     public event Action<VisitorData, InspectionDecision, InspectionResult> DecisionSubmitted;
     public event Action VisitorLeft;
