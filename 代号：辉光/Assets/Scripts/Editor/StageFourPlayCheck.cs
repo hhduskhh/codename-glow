@@ -143,8 +143,8 @@ public static class StageFourPlayCheck
                 Require(practiceCount == 1 && sawDrag, "首日跳过教学");
             TMP_Text body = GameObject.Find("Line").GetComponent<TMP_Text>();
             Require(body.text == line.text && !body.isTextOverflowing, "台词显示错误 " + line.text);
-            Require(TextOf("ClockDate") == activeDay.rules.currentDate.Replace('-', '.'), "挂钟与核验日期不同步");
-            if (run == 3 && line.reason == 2 && TextOf("ClockTime") != "18:00") return;
+            Require(TextOf("ClockDate") == activeDay.rules.currentDate, "挂钟与核验日期不同步");
+            if (run == 3 && line.reason == 2 && ReadClock() != "18:00") return;
             Require(ButtonNamed("ApproveButton").interactable == line.isPause, "放行按钮状态错误");
             Require(ButtonNamed("RejectButton").interactable == line.isPause, "拒绝按钮状态错误");
             Require(ButtonNamed("ReportButton").interactable == (line.isPause && secondDay), "上报时机错误");
@@ -160,7 +160,7 @@ public static class StageFourPlayCheck
             {
                 CheckSupervisor();
                 Require(scores.Records.Count == 0, "教学期间计分");
-                if (secondDay) Require(TextOf("ClockTime") == "08:00", "第二天教学提前计时");
+                if (secondDay) Require(ReadClock() == "08:00", "第二天教学提前计时");
                 if (line.occasion == DialogueOccasion.Tutorial && line.sequence == 1) Debug.Log("GLOW TUTORIAL " + line.text);
             }
             if (line.condition != DialogueCondition.Continue)
@@ -251,6 +251,19 @@ public static class StageFourPlayCheck
     private static int Cards()
     {
         return UnityEngine.Object.FindObjectsOfType<DocumentButton>().Length;
+    }
+
+    // 从实际指针反推 08:00 到 18:00 的时间，同时核对两根针有没有走散。
+    internal static string ReadClock()
+    {
+        Transform clock = GameObject.Find("Clock").transform;
+        float hourAngle = clock.Find("HourHand").localEulerAngles.z;
+        float minuteAngle = clock.Find("MinuteHand").localEulerAngles.z;
+        int minutes = Mathf.RoundToInt((360f - hourAngle) * 2f) % 720;
+        if (minutes < 8 * 60) minutes += 720;
+        float error = Mathf.DeltaAngle(minuteAngle, -6f * (minutes % 60));
+        Require(Mathf.Abs(error) < 0.1f, "时针和分针不同步");
+        return $"{minutes / 60:00}:{minutes % 60:00}";
     }
 
     private static string TextOf(string name)
@@ -459,7 +472,7 @@ public static class StageFourPlayCheck
         Debug.Log("GLOW SETTLED run=" + run + " " + summary);
         if (run == 3)
         {
-            Require(count == 1 && summary.Contains("正确 1") && TextOf("ClockTime") == "18:00", "收班中断或多叫号");
+            Require(count == 1 && summary.Contains("正确 1") && ReadClock() == "18:00", "收班中断或多叫号");
             Require(practiceCount == 3 && sawPlea && sawDirect && explanationCount == 7, "分支覆盖不足");
             Debug.Log("GLOW PLAY PASS visits=13 tutorials=4 direct=true plea=true closing=true repeatedInputs=" + repeatCount);
             SessionState.SetBool(Active, false);
@@ -468,7 +481,7 @@ public static class StageFourPlayCheck
         }
         if (secondDay) Require(count == 6 && summary.Contains("正确 4"), "第二天结算错误");
         else Require(count == 3, "第一天记录数量错误");
-        if (run < 2) Require(TextOf("ClockTime") == "18:00", "未到点就结算");
+        if (run < 2) Require(ReadClock() == "18:00", "未到点就结算");
         if (run == 0)
         {
             Require(summary.Contains("正确 3"), "第一天结算错误");

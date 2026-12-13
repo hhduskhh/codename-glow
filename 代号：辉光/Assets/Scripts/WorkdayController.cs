@@ -13,7 +13,8 @@ public class WorkdayController : MonoBehaviour
     [SerializeField] private InspectionController inspection;
     [SerializeField] private ScoreTracker scoreTracker;
     [SerializeField] private SettlementUI settlement;
-    [SerializeField] private TMP_Text clockText;
+    [SerializeField] private RectTransform hourHand;
+    [SerializeField] private RectTransform minuteHand;
     [SerializeField] private TMP_Text dateText;
     [SerializeField] private DialogueTrigger tutorial;
     [SerializeField] private bool settleWhenQueueEmptyForTesting;
@@ -23,7 +24,7 @@ public class WorkdayController : MonoBehaviour
     [SerializeField] private bool testSecondWorkday;
     [SerializeField] private RulebookUI rulebook;
     [SerializeField] private Button waitForClosing;
-    [SerializeField] private TMP_Text visitorCount;
+    [SerializeField] private VisitorCounter visitorCounter;
 
     private bool isSecondDay;
     private float openedAt;
@@ -57,8 +58,9 @@ public class WorkdayController : MonoBehaviour
 
         // 日期和证件核验读取同一份规则，整班只需显示一次。
         if (dateText != null && workday.rules != null)
-            dateText.text = (workday.rules.currentDate ?? string.Empty).Replace('-', '.');
+            dateText.text = workday.rules.currentDate ?? string.Empty;
 
+        visitorCounter.TurnOff();
         inspection.PlayTutorial(StartWorkday);
     }
 
@@ -77,7 +79,7 @@ public class WorkdayController : MonoBehaviour
         if (state != WorkdayState.Tutorial) return;
         scoreTracker.ClearRecords();
         spawner.StartDay(workday);
-        visitorCount.text = "已办理  0 / " + spawner.Count;
+        visitorCounter.ShowRemaining(spawner.Count);
         state = WorkdayState.OpeningStory;
         CallNextVisitor();
     }
@@ -114,7 +116,10 @@ public class WorkdayController : MonoBehaviour
         int minute = Mathf.FloorToInt(Mathf.Lerp(workday.startHour * 60, lastMinute, progress));
         if (minute == displayedMinute) return;
         displayedMinute = minute;
-        clockText.text = $"{minute / 60:00}:{minute % 60:00}";
+        // 两根指针都以正上方为零点，顺时针旋转用负角度。
+        // 分针每分钟转 6 度，时针每分钟转半度，所以半点时正好指向两数中间。
+        minuteHand.localRotation = Quaternion.Euler(0f, 0f, -6f * (minute % 60));
+        hourHand.localRotation = Quaternion.Euler(0f, 0f, -0.5f * (minute % 720));
     }
 
     private void CallNextVisitor()
@@ -162,7 +167,8 @@ public class WorkdayController : MonoBehaviour
     private void RecordDecision(VisitorData visitor, InspectionDecision decision, InspectionResult standard)
     {
         scoreTracker.RecordDecision(workday.workdayId, visitor, decision, standard);
-        visitorCount.text = "已办理  " + scoreTracker.Records.Count + " / " + spawner.Count;
+        // 叫号时仍算待办，只有正式记账后才扣除当前访客。
+        visitorCounter.ShowRemaining(spawner.Count - scoreTracker.Records.Count);
     }
 
     private void SettleWorkday()

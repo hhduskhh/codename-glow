@@ -116,8 +116,8 @@ public static class StageSixPlayCheck
 
             Require(WorkdayProgress.IsSecondDay == Second, "日期进度错误");
             Require(WorkdayProgress.FirstDay.Count == (Second ? 6 : 0), "历史记录丢失或混入新游戏");
-            Require(Label("ClockDate") == (Second ? "2030.06.02" : "2030.06.01"), "时钟日期错误");
-            string clock = Label("ClockTime");
+            Require(Label("ClockDate") == (Second ? "2030-06-02" : "2030-06-01"), "时钟日期错误");
+            string clock = ReadClock();
             Require(lastClock == null || string.CompareOrdinal(clock, lastClock) >= 0,
                 "挂钟倒退 " + lastClock + " → " + clock);
             lastClock = clock;
@@ -125,7 +125,7 @@ public static class StageSixPlayCheck
             Require(scores.Records.Count == count, "重复记账或未清空");
             if (round == 4)
             {
-                Require(Label("ClockTime") == "08:00", "新游戏没有恢复时间");
+                Require(ReadClock() == "08:00", "新游戏没有恢复时间");
                 Debug.Log("GLOW SIX PLAY PASS 两天各两轮，24 次接待，六条姐妹分支，回家、重开、返回菜单和新游戏通过");
                 SessionState.SetBool(Active, false);
                 EditorApplication.Exit(0);
@@ -139,6 +139,8 @@ public static class StageSixPlayCheck
             if (GameObject.Find("WaitButton"))
             {
                 Require(count == 6 && pendingReply == null, "未办理完就可以收班");
+                CheckCounter(0);
+                if (round == 0) Capture("counter-empty");
                 Click("WaitButton");
                 return;
             }
@@ -210,6 +212,8 @@ public static class StageSixPlayCheck
     private static void Tutorial(DialogueLine line)
     {
         Require(count == 0, "教学提前记账");
+        Image screen = GameObject.Find("CounterGlass").GetComponent<Image>();
+        Require(screen.color == Color.black && !GameObject.Find("CounterReadout"), "教学时人数屏未熄灭");
         if (Second) Require(lastClock == "08:00", "第二天教学提前计时");
         switch (line.condition)
         {
@@ -278,8 +282,23 @@ public static class StageSixPlayCheck
             Capture("0" + (count + 1) + "-" + groups[count]);
     }
 
+    // 按实际亮起的灯段检查数字，避免台账正确、屏幕却没刷新。
+    private static void CheckCounter(int remaining)
+    {
+        string[] litSegments = { "ABCDEF", "BC", "ABDEG", "ABCDG", "BCFG", "ACDFG", "ACDEFG" };
+        Require(GameObject.Find("CounterGlass").GetComponent<Image>().color.a < 1f, "人数屏未亮起");
+        Transform digit = GameObject.Find("CounterReadout/Digits/Digit").transform;
+        string lit = "";
+        foreach (Transform segment in digit)
+        {
+            if (segment.gameObject.activeInHierarchy) lit += segment.name;
+        }
+        Require(lit == litSegments[remaining], "剩余人数显示错误，应为 " + remaining);
+    }
+
     private static void Decide(VisitorData v, ScoreTracker scores)
     {
+        CheckCounter(6 - count);
         var day = AssetDatabase.LoadAssetAtPath<WorkdayData>(Second ? "Assets/StageFour/DayTwo.asset" :
             "Assets/StageThree/Data/CheckpointWorkday.asset");
         InspectionResult expected = InspectionEvaluator.Evaluate(v, day.rules);
@@ -349,13 +368,14 @@ public static class StageSixPlayCheck
         controller.Reject();
         controller.Report();
         count++;
+        CheckCounter(6 - count);
         Require(scores.Records.Count == count && scores.Records[count - 1].visitorId == v.visitorId, "重复点击或记录串人");
     }
 
     private static void Settlement(ScoreTracker scores)
     {
         CheckSettlementCover();
-        Require(count == 6 && Label("ClockTime") == "18:00", "收班错误");
+        Require(count == 6 && ReadClock() == "18:00", "收班错误");
         var details = GameObject.Find("ResultReasonText").GetComponent<TMP_Text>();
         int correct = 6;
         if (round == 1) correct = 3;
