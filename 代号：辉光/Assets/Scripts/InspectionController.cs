@@ -82,7 +82,9 @@ public class InspectionController : MonoBehaviour
         state = InspectionState.OpeningDialogue;
         visitorView.ShowVisitor(visitor);
         bool hasDocuments = visitor.identityCard != null || (inspectPermits && visitor.entryPermit != null);
-        conversations.PlayOpening(visitor, "P1", hasDocuments, PresentDocuments, EnableDecision, Leave);
+        string opening = visitor.storyGroup;
+        if (string.IsNullOrEmpty(opening)) opening = "P1";
+        conversations.PlayOpening(visitor, opening, hasDocuments, PresentDocuments, EnableDecision, Leave);
         return true;
     }
 

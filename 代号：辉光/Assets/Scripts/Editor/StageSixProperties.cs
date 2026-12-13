@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+public static class StageSixProperties
+{
+    public static void Run()
+    {
+        CheckDay("Assets/StageThree/Data/CheckpointWorkday.asset", true);
+        CheckDay("Assets/StageFour/DayTwo.asset", false);
+    }
+
+    private static void CheckDay(string path, bool first)
+    {
+        WorkdayData day = AssetDatabase.LoadAssetAtPath<WorkdayData>(path);
+        string previous = "";
+        HashSet<string> orders = new HashSet<string>();
+        HashSet<InspectionReason> issues = new HashSet<InspectionReason>();
+        string original = EditorJsonUtility.ToJson(day.caseLibrary);
+        string[] groups = { "Ta", "Tb", "Tc" };
+        for (int seed = 0; seed < 128; seed++)
+        {
+            using (VisitorQueue batch = new VisitorQueue(day, seed))
+            {
+                VisitorData[] visitors = batch.Create(previous);
+                Require(visitors.Length == 6, "每天六人");
+                HashSet<string> ids = new HashSet<string>();
+                HashSet<string> numbers = new HashSet<string>();
+                HashSet<string> names = new HashSet<string>();
+                string order = "";
+                int reports = 0;
+                int approvals = 0;
+                foreach (VisitorData v in visitors)
+                {
+                    Require(ids.Add(v.visitorId) && numbers.Add(v.personNumber) && names.Add(v.visitorName), "重复身份");
+                    Require(v.frontPortrait && v.backPlaceholder && v.appearance && v.appearance != v.frontPortrait, "缺少独立证件照");
+                    InspectionResult result = InspectionEvaluator.Evaluate(v, day.rules);
+                    if (result.shouldReport) reports++;
+                    if (result.ExpectedDecision == InspectionDecision.Approve) approvals++;
+                    if (first) Require(!v.isImpostor && !v.entryPermit, "第一天提前出现第二天内容");
+                    if (first && ids.Count <= 3)
+                    {
+                        Require(v.storyGroup == groups[ids.Count - 1] && v.frontPortrait == visitors[0].frontPortrait,
+                            "三胞胎顺序或形象错误");
+                        Require(result.documentsValid && !result.shouldReport && v.identityCard.personName == v.visitorName,
+                            "三胞胎证件判错");
+                        continue;
+                    }
+                    Require(string.IsNullOrEmpty(v.storyGroup), "普通人串入剧情");
+                    if (order.Length == 0)
+                    {
+                        Require(v.visitorName != previous, "重开首位普通访客重复");
+                        previous = v.visitorName;
+                    }
+                    order += v.visitorName + " ";
+                    Require(result.reasons.Count <= 1 && v.testDescription.EndsWith(" " + result.firstReason),
+                        "出错项与实际判定不一致 " + v.testDescription + " " + result.firstReason);
+                    if (v.entryPermit)
+                        Require(v.entryPermit != v.identityCard && v.entryPermit.personNumber == v.personNumber,
+                            "两证非同一人");
+                    if (v.identityCard && result.firstReason == InspectionReason.Photo)
+                        Require(v.identityCard.photo != null && v.identityCard.photo != v.appearance, "错照不可辨认");
+                    if (v.isImpostor) Require(result.documentsValid && result.shouldReport, "合规伪人应上报");
+                    issues.Add(result.firstReason);
+                }
+                Require(approvals == (first ? 4 : 2) && reports == (first ? 0 : 1), "每日案例分布错误");
+                orders.Add(order);
+            }
+        }
+        foreach (VisitorCase slot in day.caseLibrary.slots)
+            foreach (InspectionReason reason in slot.possibilities)
+                Require(issues.Contains(reason), "未抽到案例 " + reason);
+        Require(orders.Count > 20 && original == EditorJsonUtility.ToJson(day.caseLibrary), "名单单一或污染了案例库");
+        Debug.Log($"GLOW SIX PROPERTY PASS {day.workdayId} 128 轮，普通名单 {orders.Count} 种，案例结果 {issues.Count} 种");
+    }
+
+    public static void Require(bool ok, string error)
+    {
+        if (!ok) throw new Exception(error);
+    }
+}

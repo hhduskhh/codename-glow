@@ -16,5 +16,7 @@ public class VisitorData : ScriptableObject
     public Sprite backPlaceholder;
     public Sprite infraredPlaceholder;
     public bool isImpostor;
+    // 空白使用普通对话。剧情只认表里的组名，不根据证件上的姓名猜身份。
+    public string storyGroup;
     [TextArea] public string testDescription;
 }

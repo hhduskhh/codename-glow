@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   workdayId: "\u7B2C 1 \u5173"
   rules: {fileID: 11400000, guid: 7d827eab19e7c5b4b9c212c21b0ec8f8, type: 2}
+  caseLibrary: {fileID: 11400000, guid: b423bae3e9a35cf4c925d196e48f0275, type: 2}
   visitors:
   - {fileID: 11400000, guid: 021ac4b2f87bb0144916ca99c7d40777, type: 2}
   - {fileID: 11400000, guid: 84b542c9b0a4a9a49a39cb58124830b5, type: 2}

@@ -14,6 +14,7 @@ public class DialogueTrigger : MonoBehaviour
     public VisitorData Supervisor => supervisor;
     private string visitorName;
     private string pausedNextGroup;
+    private string storyGroup;
     private int occasion;
     private int reason;
     private Action presentDocuments;
@@ -23,6 +24,7 @@ public class DialogueTrigger : MonoBehaviour
     private void OnEnable()
     {
         documentDesk.DocumentDragged += DocumentDragged;
+        dialogue.StoryDocumentsOffered += ShowStoryDocuments;
         rulebook.PageClosed += PageClosed;
         monitor.InfraredEnabled += InfraredEnabled;
     }
@@ -30,8 +32,14 @@ public class DialogueTrigger : MonoBehaviour
     private void OnDisable()
     {
         documentDesk.DocumentDragged -= DocumentDragged;
+        dialogue.StoryDocumentsOffered -= ShowStoryDocuments;
         rulebook.PageClosed -= PageClosed;
         monitor.InfraredEnabled -= InfraredEnabled;
+    }
+
+    private void ShowStoryDocuments()
+    {
+        presentDocuments?.Invoke();
     }
 
     private void DocumentDragged()
@@ -54,6 +62,7 @@ public class DialogueTrigger : MonoBehaviour
         Action showDocuments, Action ready, Action completed)
     {
         visitorName = visitor.visitorName;
+        storyGroup = visitor.storyGroup;
         pausedNextGroup = null;
         presentDocuments = showDocuments;
         readyToDecide = ready;
@@ -96,6 +105,13 @@ public class DialogueTrigger : MonoBehaviour
         if (decision == InspectionDecision.Report)
         {
             PlayGroup("Report");
+            return;
+        }
+        if (!string.IsNullOrEmpty(storyGroup))
+        {
+            // 三姐妹的暂停句没有 nextGroup。按表中约定，JT 是放行，JF 是拒绝。
+            if (decision == InspectionDecision.Approve) PlayGroup(storyGroup + "JT");
+            else PlayGroup(storyGroup + "JF");
             return;
         }
         if (decision == InspectionDecision.Approve)

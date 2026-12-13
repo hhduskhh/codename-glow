@@ -7,8 +7,13 @@ public static class StageFiveEvidence
 {
     public static void Capture(string name)
     {
+        Capture(name, "Logs/StageFive", "ApproveButton");
+    }
+
+    public static void Capture(string name, string directory, string anchor)
+    {
         if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
-        Canvas canvas = GameObject.Find("ApproveButton").GetComponentInParent<Canvas>().rootCanvas;
+        Canvas canvas = GameObject.Find(anchor).GetComponentInParent<Canvas>().rootCanvas;
         CanvasScaler scaler = canvas.GetComponent<CanvasScaler>();
         Camera camera = new GameObject("EvidenceCamera").AddComponent<Camera>();
         camera.orthographic = true;
@@ -29,8 +34,8 @@ public static class StageFiveEvidence
             RenderTexture.active = target;
             pixels.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
             pixels.Apply();
-            Directory.CreateDirectory("Logs/StageFive");
-            File.WriteAllBytes("Logs/StageFive/" + name + ".png", pixels.EncodeToPNG());
+            Directory.CreateDirectory(directory);
+            File.WriteAllBytes(Path.Combine(directory, name + ".png"), pixels.EncodeToPNG());
         }
         finally
         {

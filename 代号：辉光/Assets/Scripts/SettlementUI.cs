@@ -2,17 +2,35 @@ using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SettlementUI : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text detailsText;
+    [SerializeField] private Button restartButton;
+    [SerializeField] private Button menuButton;
+    [SerializeField] private Button homeButton;
+
+    public void Configure(bool lastDay)
+    {
+        homeButton.gameObject.SetActive(!lastDay);
+        if (lastDay)
+        {
+            menuButton.GetComponent<RectTransform>().anchoredPosition = new Vector2(-164, -285);
+            restartButton.GetComponent<RectTransform>().anchoredPosition = new Vector2(164, -285);
+        }
+    }
 
     public void Hide()
     {
         panel.SetActive(false);
     }
+
+    public Button RestartButton => restartButton;
+    public Button MenuButton => menuButton;
+    public Button HomeButton => homeButton;
 
     public void Show(string workdayId, IReadOnlyList<InspectionRecord> records)
     {

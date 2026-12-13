@@ -81,5 +81,12 @@ public class RulebookUI : MonoBehaviour
         PageClosed?.Invoke(hasViewedPermit);
     }
 
+    // 收班后不再让键盘焦点从结算页切换到桌上的范本。
+    public void FinishDay()
+    {
+        Close();
+        openButton.interactable = false;
+    }
+
     private void OnDisable() { Close(); }
 }

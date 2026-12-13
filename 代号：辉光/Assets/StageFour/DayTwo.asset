@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   workdayId: 第 2 关
   rules: {fileID: 11400000, guid: 93f9ce40c1235db2cec3e6820461fecb, type: 2}
+  caseLibrary: {fileID: 11400000, guid: 625eb4f160f36534087add488476707c, type: 2}
   visitors:
   - {fileID: 11400000, guid: 2f916fd8f4831daeca7a03a9b8a45e80, type: 2}
   - {fileID: 11400000, guid: 42121e0d12eddc77e6460a4deefe6218, type: 2}

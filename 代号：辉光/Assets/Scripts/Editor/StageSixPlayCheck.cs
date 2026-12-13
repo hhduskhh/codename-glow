@@ -1,0 +1,315 @@
+using System;
+using TMPro;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using static StageSixProperties;
+using static StageFourPlayCheck;
+
+// 只点击正式场景的控件，不替换工作日、队列或随机结果。两天各玩两回。
+[InitializeOnLoad]
+public static class StageSixPlayCheck
+{
+    private const string Active = "Glow.Six";
+    private static int round;
+    private static int count;
+    private static int lastFrame;
+    private static double deadline;
+    private static bool loading;
+    private static int homeFrames;
+    private static int bookStep;
+    private static string previousFirst;
+    private static string pendingReply;
+    private static int replyIndex;
+    private static DialogueDatabase table;
+    private static readonly string[] groups = { "Ta", "Tb", "Tc" };
+    private static bool Second => round == 2 || round == 3;
+
+    static StageSixPlayCheck()
+    {
+        EditorApplication.update += CheckFrame;
+        SceneManager.sceneLoaded += SceneReady;
+    }
+
+    public static void Run()
+    {
+        StageSixProperties.Run();
+        EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");
+        SessionState.SetBool(Active, true);
+        EditorApplication.EnterPlaymode();
+    }
+
+    private static void SceneReady(Scene scene, LoadSceneMode mode)
+    {
+        loading = false;
+    }
+
+    private static void Travel(string name)
+    {
+        loading = true;
+        Click(name);
+    }
+
+    private static string Label(string name)
+    {
+        return GameObject.Find(name).GetComponent<TMP_Text>().text;
+    }
+
+    private static void Capture(string name)
+    {
+        StageFiveEvidence.Capture(name, "Logs/StageSix", "ApproveButton");
+    }
+
+    private static void CheckFrame()
+    {
+        if (!SessionState.GetBool(Active, false) || !EditorApplication.isPlaying) return;
+        try
+        {
+            if (deadline == 0)
+            {
+                deadline = EditorApplication.timeSinceStartup + 150;
+                table = AssetDatabase.LoadAssetAtPath<DialogueDatabase>("Assets/StageThree/Dialogue/CheckpointDialogue.asset");
+            }
+            Require(EditorApplication.timeSinceStartup < deadline, "阶段六试玩超时");
+            if (loading || Time.frameCount <= lastFrame + 1) return;
+            lastFrame = Time.frameCount;
+            string scene = SceneManager.GetActiveScene().name;
+            if (scene == "MainMenu")
+            {
+                Require(round == 0 || round == 4, "提前返回菜单");
+                Travel("StartButton");
+                return;
+            }
+            if (scene == "Home")
+            {
+                Require(round == 2 && WorkdayProgress.FirstDay.Count == 6, "回家缺少台账");
+                Require(Label("HomeDate").Contains("2030.06.01") && Label("HomeSummary").Contains("正确判断　　3"), "家中汇总错误");
+                if (++homeFrames < 15) return;
+                var background = GameObject.Find("HomeBackground").GetComponent<Image>();
+                Require(background.isActiveAndEnabled && background.sprite != null, "回家后显示了空背景");
+                // 临时借用墙画下方的纹理时，不能把上半部透明的两个窗口也露出来。
+                if (background.sprite.name == "CheckpointWall")
+                    Require(background.rectTransform.localScale.y >= 3 && background.rectTransform.pivot.y == 0,
+                        "家中底图露出检查站的透明窗口");
+                Require(!GameObject.Find("HomeSummary").GetComponent<TMP_Text>().isTextOverflowing, "家中统计显示不全");
+                StageFiveEvidence.Capture("07-home","Logs/StageSix","NextDayButton");
+                Debug.Log("GLOW SIX HOME " + Label("HomeSummary").Replace("\n"," "));
+                Travel("NextDayButton");
+                return;
+            }
+
+            Require(WorkdayProgress.IsSecondDay == Second, "日期进度错误");
+            Require(WorkdayProgress.FirstDay.Count == (Second ? 6 : 0), "历史记录丢失或混入新游戏");
+            Require(Label("ClockDate") == (Second ? "2030.06.02" : "2030.06.01"), "时钟日期错误");
+            var scores = UnityEngine.Object.FindObjectOfType<ScoreTracker>();
+            Require(scores.Records.Count == count, "重复记账或未清空");
+            if (round == 4)
+            {
+                Require(Label("ClockTime") == "08:00", "新游戏没有恢复时间");
+                Debug.Log("GLOW SIX PLAY PASS 两天各两轮，24 次接待，六条姐妹分支，回家、重开、返回菜单和新游戏通过");
+                SessionState.SetBool(Active, false);
+                EditorApplication.Exit(0);
+                return;
+            }
+            if (GameObject.Find("SettlementPanel"))
+            {
+                Settlement();
+                return;
+            }
+            if (GameObject.Find("WaitButton"))
+            {
+                Require(count == 6 && pendingReply == null, "未办理完就可以收班");
+                Click("WaitButton");
+                return;
+            }
+            var line = UnityEngine.Object.FindObjectOfType<DialogueController>().CurrentLine;
+            if (line == null) return;
+            var body = GameObject.Find("Line").GetComponent<TMP_Text>();
+            Require(body.text == line.text && !body.isTextOverflowing, "台词溢出 " + line.text);
+            if (line.occasion == 11)
+            {
+                Tutorial(line);
+                return;
+            }
+
+            var v = UnityEngine.Object.FindObjectOfType<VisitorSpawner>().Current;
+            if (line.occasion == 10)
+                CheckStory(v, line);
+            if (line.isPause)
+            {
+                Decide(v, scores);
+                return;
+            }
+            Click("DialoguePanel");
+        }
+        catch (Exception e)
+        {
+            Debug.LogException(e);
+            SessionState.SetBool(Active, false);
+            EditorApplication.Exit(1);
+        }
+    }
+
+    private static void Tutorial(DialogueLine line)
+    {
+        Require(count == 0 && Label("ClockTime") == "08:00", "教学提前计时");
+        switch (line.condition)
+        {
+            case DialogueCondition.DragDocument:
+                var card = UnityEngine.Object.FindObjectOfType<DocumentButton>();
+                PointerEventData drag = new PointerEventData(EventSystem.current);
+                drag.position = RectTransformUtility.WorldToScreenPoint(null, card.transform.position);
+                card.OnBeginDrag(drag);
+                drag.position += new Vector2(45, 16);
+                card.OnDrag(drag);
+                card.OnEndDrag(drag);
+                break;
+            case DialogueCondition.ViewIdentity:
+            case DialogueCondition.ViewPermit:
+                // 等范本显示出来再翻页和关闭，每帧最多点击一个控件。
+                if (bookStep == 0)
+                {
+                    Click("RulebookButton");
+                    bookStep++;
+                }
+                else if (Second && bookStep == 1)
+                {
+                    Click("SwitchDocumentPage");
+                    bookStep++;
+                }
+                else
+                {
+                    Click("CloseRulebook");
+                    bookStep = 0;
+                }
+                break;
+            case DialogueCondition.UseInfrared:
+                Click("InfraredButton");
+                if (round == 2) Capture("08-second-day");
+                break;
+            case DialogueCondition.Decide:
+                Click("ApproveButton");
+                break;
+            default:
+                Click("DialoguePanel");
+                break;
+        }
+    }
+
+    private static void CheckStory(VisitorData visitor, DialogueLine line)
+    {
+        Require(!Second && Label("ClockTime") == "08:00", "姐妹剧情被计时或串日");
+        Require(!Label("Speaker").Contains("Triplets_"), "说话人显示内部代号");
+        if (pendingReply != null)
+        {
+            DialogueLine[] replies = table.FindLines(pendingReply);
+            Require(line == replies[replyIndex++], "未按处置播放对应回应 " + pendingReply);
+            if (line.nextGroup == "END")
+            {
+                Debug.Log("GLOW SIX STORY " + pendingReply + " " + line.text);
+                pendingReply = null;
+            }
+            return;
+        }
+        Require(count < 3 && visitor.storyGroup == groups[count], "三胞胎跳人");
+        Require(line == table.FindLines(groups[count])[line.sequence - 1], "播放了其他姐妹的台词");
+        Require((GameObject.Find("IdentityCard") != null) == (line.sequence >= 2), "剧情递证时机错误");
+        if (round == 0 && line.sequence == (count == 2 ? 9 : 3))
+            Capture("0" + (count + 1) + "-" + groups[count]);
+    }
+
+    private static void Decide(VisitorData v, ScoreTracker scores)
+    {
+        var day = AssetDatabase.LoadAssetAtPath<WorkdayData>(Second ? "Assets/StageFour/DayTwo.asset" :
+            "Assets/StageThree/Data/CheckpointWorkday.asset");
+        InspectionResult expected = InspectionEvaluator.Evaluate(v, day.rules);
+        int cards = v.identityCard ? 1 : 0;
+        if (v.entryPermit) cards++;
+        Require(UnityEngine.Object.FindObjectsOfType<DocumentButton>().Length == cards, "证件张数错误");
+        foreach (DocumentButton button in UnityEngine.Object.FindObjectsOfType<DocumentButton>())
+        {
+            var holder = button.transform.Find("NameText").GetComponent<TMP_Text>();
+            var number = button.transform.Find("NumberText").GetComponent<TMP_Text>();
+            Transform desk = button.transform.parent;
+            string before = holder.text + number.text;
+            for (int i = 0; i <= count % 3; i++)
+            {
+                button.Enlarge();
+                Require(button.transform.parent != desk && before == holder.text + number.text, "放大后证件内容变动");
+                button.ReturnToDesk();
+                Require(button.transform.parent == desk && before == holder.text + number.text, "归还后证件内容变动");
+            }
+        }
+        if (v.identityCard)
+        {
+            Require(Label("IdentityCard/NameText").EndsWith(v.visitorName) &&
+                Label("IdentityCard/NumberText").EndsWith(v.identityCard.personNumber) &&
+                Label("IdentityCard/ValidUntilText").EndsWith(v.identityCard.validUntil), "生成的证件与桌面不符");
+        }
+        if (Second)
+        {
+            Click("InfraredButton");
+            Require(Label("ScreenLabel").Contains("两处") == v.isImpostor, "红外显示错误");
+            if (v.isImpostor && round == 2) Capture("09-report");
+        }
+        bool story = !string.IsNullOrEmpty(v.storyGroup);
+        if (count == (Second ? 0 : 3))
+        {
+            if (round % 2 == 1) Require(v.visitorName != previousFirst, "首位普通访客重复");
+            previousFirst = v.visitorName;
+            if (!Second) Capture(round == 0 ? "04-first-run" : "05-replay");
+        }
+        InspectionDecision choice = expected.ExpectedDecision;
+        if (story)
+        {
+            if (round == 1) choice = InspectionDecision.Reject;
+            pendingReply = v.storyGroup + (round == 0 ? "JT" : "JF");
+            replyIndex = 0;
+        }
+        Debug.Log($"GLOW SIX VISIT run={round + 1} index={count + 1} {v.visitorName} {v.personNumber} {v.storyGroup} {v.testDescription} {choice}");
+        Click(choice + "Button");
+        var controller = UnityEngine.Object.FindObjectOfType<InspectionController>();
+        controller.Approve();
+        controller.Reject();
+        controller.Report();
+        count++;
+        Require(scores.Records.Count == count && scores.Records[count - 1].visitorId == v.visitorId, "重复点击或记录串人");
+    }
+
+    private static void Settlement()
+    {
+        CheckSettlementCover();
+        Require(count == 6 && Label("ClockTime") == "18:00", "收班错误");
+        var details = GameObject.Find("ResultReasonText").GetComponent<TMP_Text>();
+        Require(!details.isTextOverflowing && details.text.StartsWith(round == 1 ? "正确 3" : "正确 6"), "结算错误 " + details.text);
+        Require((GameObject.Find("GoHomeButton") != null) == !Second, "末日按钮错误");
+        if (round == 1) Capture("06-settlement");
+        if (round == 2) Capture("10-final");
+        Debug.Log("GLOW SIX END run=" + (round + 1) + " " + details.text.Split('\n')[0]);
+        count = 0;
+        round++;
+        if (round == 2) Travel("GoHomeButton");
+        else if (round == 4) Travel("MenuButton");
+        else Travel("RestartDayButton");
+    }
+
+    private static void CheckSettlementCover()
+    {
+        Canvas.ForceUpdateCanvases();
+        var overlay = GameObject.Find("SettlementPanel").transform;
+        var hits = new System.Collections.Generic.List<RaycastResult>();
+        string[] names = { "ApproveButton", "RejectButton", "ReportButton", "RulebookButton", "InfraredButton" };
+        foreach (string name in names)
+        {
+            var button = GameObject.Find(name).GetComponent<Button>();
+            Require(!button.IsInteractable(), "收班后仍可操作 " + name);
+            var pointer = new PointerEventData(EventSystem.current);
+            pointer.position = RectTransformUtility.WorldToScreenPoint(null, button.transform.position);
+            EventSystem.current.RaycastAll(pointer, hits);
+            Require(hits.Count > 0 && hits[0].gameObject.transform.IsChildOf(overlay), "点穿结算页 " + name);
+        }
+    }
+}

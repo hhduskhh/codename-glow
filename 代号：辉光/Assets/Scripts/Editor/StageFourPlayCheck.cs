@@ -55,6 +55,8 @@ public static class StageFourPlayCheck
         SerializedProperty dayProperty = settings.FindProperty(dayField);
         WorkdayData day = UnityEngine.Object.Instantiate((WorkdayData)dayProperty.objectReferenceValue);
         activeDay = day;
+        // 固定复查旧案例的出错原因。正常抽取和跨日由阶段六的试玩单独验证。
+        day.caseLibrary = null;
         day.durationSeconds = 12f;
         if (run == 3)
         {
@@ -82,7 +84,7 @@ public static class StageFourPlayCheck
         return GameObject.Find(name).GetComponent<Button>();
     }
 
-    private static void Click(string name)
+    internal static void Click(string name)
     {
         Button button = ButtonNamed(name);
         Require(button.IsInteractable(), name + " 不可点");

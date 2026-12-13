@@ -18,6 +18,7 @@ public class MainMenuController : MonoBehaviour
     // 由“开始”按钮调用，加载已加入构建列表的检查站场景。
     public void StartGame()
     {
+        WorkdayProgress.NewGame();
         SceneManager.LoadScene(gameSceneName);
     }
 
