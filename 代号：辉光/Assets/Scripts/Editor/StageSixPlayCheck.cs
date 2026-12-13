@@ -21,6 +21,10 @@ public static class StageSixPlayCheck
     private static bool loading;
     private static int homeFrames;
     private static int bookStep;
+    private static string lastClock;
+    private static int checkedPhase;
+    private static float sampleStart;
+    private static string sampleClock;
     private static string previousFirst;
     private static string pendingReply;
     private static int replyIndex;
@@ -45,6 +49,9 @@ public static class StageSixPlayCheck
     private static void SceneReady(Scene scene, LoadSceneMode mode)
     {
         loading = false;
+        lastClock = null;
+        checkedPhase = -1;
+        sampleClock = null;
     }
 
     private static void Travel(string name)
@@ -104,6 +111,10 @@ public static class StageSixPlayCheck
             Require(WorkdayProgress.IsSecondDay == Second, "日期进度错误");
             Require(WorkdayProgress.FirstDay.Count == (Second ? 6 : 0), "历史记录丢失或混入新游戏");
             Require(Label("ClockDate") == (Second ? "2030.06.02" : "2030.06.01"), "时钟日期错误");
+            string clock = Label("ClockTime");
+            Require(lastClock == null || string.CompareOrdinal(clock, lastClock) >= 0,
+                "挂钟倒退 " + lastClock + " → " + clock);
+            lastClock = clock;
             var scores = UnityEngine.Object.FindObjectOfType<ScoreTracker>();
             Require(scores.Records.Count == count, "重复记账或未清空");
             if (round == 4)
@@ -127,6 +138,7 @@ public static class StageSixPlayCheck
             }
             var line = UnityEngine.Object.FindObjectOfType<DialogueController>().CurrentLine;
             if (line == null) return;
+            if (!Second && WaitingForClock(line)) return;
             var body = GameObject.Find("Line").GetComponent<TMP_Text>();
             Require(body.text == line.text && !body.isTextOverflowing, "台词溢出 " + line.text);
             if (line.occasion == 11)
@@ -153,9 +165,36 @@ public static class StageSixPlayCheck
         }
     }
 
+    // 每次都停在同一句上，排除点击对话才会走时的情况。重开后换一个等待时长。
+    private static bool WaitingForClock(DialogueLine line)
+    {
+        int phase = 0;
+        if (line.occasion == 10 && pendingReply == null) phase = count + 1;
+        if (line.occasion == 2 && count == 3) phase = 4;
+        if (phase <= checkedPhase) return false;
+
+        if (sampleClock == null)
+        {
+            sampleClock = lastClock;
+            sampleStart = Time.unscaledTime;
+            if (round == 0 && phase == 0) Capture("clock-opening");
+            return true;
+        }
+        float elapsed = Time.unscaledTime - sampleStart;
+        if (elapsed < 2.2f + round) return true;
+        Debug.Log($"GLOW CLOCK run={round + 1} phase={phase} wait={elapsed:F1}s {sampleClock} -> {lastClock}");
+        if (round == 0 && phase == 0) Capture("clock-waited");
+        Require(string.CompareOrdinal(lastClock, sampleClock) > 0 && lastClock != "18:00",
+            "停在同一句话时挂钟停住或提前收班 " + phase + " " + lastClock);
+        sampleClock = null;
+        checkedPhase = phase;
+        return false;
+    }
+
     private static void Tutorial(DialogueLine line)
     {
-        Require(count == 0 && Label("ClockTime") == "08:00", "教学提前计时");
+        Require(count == 0, "教学提前记账");
+        if (Second) Require(lastClock == "08:00", "第二天教学提前计时");
         switch (line.condition)
         {
             case DialogueCondition.DragDocument:
@@ -201,7 +240,7 @@ public static class StageSixPlayCheck
 
     private static void CheckStory(VisitorData visitor, DialogueLine line)
     {
-        Require(!Second && Label("ClockTime") == "08:00", "姐妹剧情被计时或串日");
+        Require(!Second && lastClock != "18:00", "姐妹剧情提前收班或串日");
         Require(!Label("Speaker").Contains("Triplets_"), "说话人显示内部代号");
         if (pendingReply != null)
         {

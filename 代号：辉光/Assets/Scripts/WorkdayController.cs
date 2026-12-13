@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class WorkdayController : MonoBehaviour
 {
-    private enum WorkdayState { Tutorial, Working, Closing, Settled }
+    private enum WorkdayState { Tutorial, OpeningStory, Working, Closing, Settled }
 
     [SerializeField] private WorkdayData workday;
     [SerializeField] private VisitorSpawner spawner;
@@ -26,8 +26,8 @@ public class WorkdayController : MonoBehaviour
     [SerializeField] private TMP_Text visitorCount;
 
     private bool isSecondDay;
-    private bool inStory;
-    private float storyStarted;
+    private float openedAt;
+    private float openingProgress;
     private bool changingScene;
 
     private WorkdayState state;
@@ -50,6 +50,7 @@ public class WorkdayController : MonoBehaviour
         inspection.DecisionSubmitted += RecordDecision;
         inspection.VisitorLeft += CallNextVisitor;
         lastMinute = Mathf.Max(workday.startHour + 1, workday.endHour) * 60;
+        openedAt = Time.unscaledTime;
         settlement.Hide();
         inspection.PrepareWindow();
         UpdateClock(0f);
@@ -77,17 +78,34 @@ public class WorkdayController : MonoBehaviour
         scoreTracker.ClearRecords();
         spawner.StartDay(workday);
         visitorCount.text = "已办理  0 / " + spawner.Count;
+        state = WorkdayState.OpeningStory;
+        CallNextVisitor();
+    }
+
+    private void StartTimedShift()
+    {
+        // 第一位普通访客到场时才开始扣除办理时间，接着当前钟面走到下班。
         endTime = Time.unscaledTime + Mathf.Max(1f, workday.durationSeconds);
         state = WorkdayState.Working;
-        CallNextVisitor();
     }
 
     private void Update()
     {
-        if (state != WorkdayState.Working || inStory) return;
+        if (state == WorkdayState.Tutorial || state == WorkdayState.OpeningStory)
+        {
+            if (isSecondDay) return;
+            // 第一天从开场就走时。最初约一秒走一分钟，久读时逐渐放慢，
+            // 让进度始终小于 1，避免玩家还在读剧情就提前收班。
+            float elapsed = Time.unscaledTime - openedAt;
+            int shiftMinutes = lastMinute - workday.startHour * 60;
+            openingProgress = elapsed / (elapsed + shiftMinutes);
+            UpdateClock(openingProgress);
+            return;
+        }
+        if (state != WorkdayState.Working) return;
         float remaining = endTime - Time.unscaledTime;
         float progress = 1f - Mathf.Clamp01(remaining / Mathf.Max(1f, workday.durationSeconds));
-        UpdateClock(progress);
+        UpdateClock(Mathf.Lerp(openingProgress, 1f, progress));
         if (remaining <= 0f) BeginClosing();
     }
 
@@ -101,12 +119,6 @@ public class WorkdayController : MonoBehaviour
 
     private void CallNextVisitor()
     {
-        // 长剧情占用阅读时间，不挤掉后面的普通访客。离场时把暂停时长补回。
-        if (inStory)
-        {
-            endTime += Time.unscaledTime - storyStarted;
-            inStory = false;
-        }
         // 离场协程可能先于本帧的计时检查恢复，叫号前也检查截止时间。
         if (state == WorkdayState.Working && Time.unscaledTime >= endTime)
             BeginClosing();
@@ -117,8 +129,12 @@ public class WorkdayController : MonoBehaviour
             return;
         }
 
-        if (state != WorkdayState.Working || inspection.HasVisitor) return;
-        if (!spawner.TryGetNextVisitor(out VisitorData visitor))
+        if (inspection.HasVisitor) return;
+        if (state != WorkdayState.OpeningStory && state != WorkdayState.Working) return;
+        bool hasNext = spawner.TryGetNextVisitor(out VisitorData visitor);
+        if (state == WorkdayState.OpeningStory && (!hasNext || string.IsNullOrEmpty(visitor.storyGroup)))
+            StartTimedShift();
+        if (!hasNext)
         {
             if (settleWhenQueueEmptyForTesting) SettleWorkday();
             else waitForClosing.gameObject.SetActive(true);
@@ -127,8 +143,6 @@ public class WorkdayController : MonoBehaviour
 
         try
         {
-            inStory = !string.IsNullOrEmpty(visitor.storyGroup);
-            if (inStory) storyStarted = Time.unscaledTime;
             inspection.BeginInspection(visitor, workday.rules);
         }
         catch (ArgumentException exception)

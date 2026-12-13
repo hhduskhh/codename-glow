@@ -159,7 +159,8 @@ public static class StageFourPlayCheck
             if (!working)
             {
                 CheckSupervisor();
-                Require(scores.Records.Count == 0 && TextOf("ClockTime") == "08:00", "教学期间计分或走时");
+                Require(scores.Records.Count == 0, "教学期间计分");
+                if (secondDay) Require(TextOf("ClockTime") == "08:00", "第二天教学提前计时");
                 if (line.occasion == 11 && line.sequence == 1) Debug.Log("GLOW TUTORIAL " + line.text);
             }
             if (line.condition != DialogueCondition.Continue)
