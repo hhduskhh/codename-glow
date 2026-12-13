@@ -24,7 +24,8 @@ public static class StageSixPlayCheck
     private static string lastClock;
     private static int checkedPhase;
     private static float sampleStart;
-    private static string sampleClock;
+    private static float sampleMinutes;
+    private static bool sawFractionalMinute;
     private static string previousFirst;
     private static string pendingReply;
     private static int replyIndex;
@@ -57,7 +58,7 @@ public static class StageSixPlayCheck
         explanationCount = 0;
         lastClock = null;
         checkedPhase = -1;
-        sampleClock = null;
+        sampleMinutes = -1f;
     }
 
     private static void Travel(string name)
@@ -146,7 +147,7 @@ public static class StageSixPlayCheck
             }
             var line = UnityEngine.Object.FindObjectOfType<DialogueController>().CurrentLine;
             if (line == null) return;
-            if (!Second && WaitingForClock(line)) return;
+            if (WaitingForClock(line)) return;
             var body = GameObject.Find("Line").GetComponent<TMP_Text>();
             Require(body.text == line.text && !body.isTextOverflowing, "台词溢出 " + line.text);
             if (pairVisit > 0 && count == pairVisit && line.reason >= 0)
@@ -183,28 +184,43 @@ public static class StageSixPlayCheck
         }
     }
 
-    // 每次都停在同一句上，排除点击对话才会走时的情况。重开后换一个等待时长。
+    // 停在教学、三姐妹和第一位普通访客的台词上，直接从指针读数检查暂停和走时。
     private static bool WaitingForClock(DialogueLine line)
     {
         int phase = 0;
         if (line.occasion == DialogueOccasion.Story && pendingReply == null) phase = count + 1;
-        if (line.occasion == DialogueOccasion.Opening && count == 3) phase = 4;
+        int firstRegular = Second ? 0 : 3;
+        if (line.occasion == DialogueOccasion.Opening && count == firstRegular) phase = 4;
         if (phase <= checkedPhase) return false;
 
-        if (sampleClock == null)
+        float minutes = ReadClockMinutes();
+        if (sampleMinutes < 0f)
         {
-            sampleClock = lastClock;
+            sampleMinutes = minutes;
             sampleStart = Time.unscaledTime;
+            sawFractionalMinute = false;
             if (round == 0 && phase == 0) Capture("clock-opening");
             return true;
         }
+
         float elapsed = Time.unscaledTime - sampleStart;
-        if (elapsed < 2.2f + round) return true;
-        Debug.Log($"GLOW CLOCK run={round + 1} phase={phase} wait={elapsed:F1}s {sampleClock} -> {lastClock}");
+        if (phase < 4)
+        {
+            Require(Mathf.Abs(minutes - 480f) < 0.001f, "教学或剧情期间指针移动");
+        }
+        else
+        {
+            // 如果又把时间取整，分针只会落在整分刻度上。
+            if (Mathf.Abs(minutes - Mathf.Round(minutes)) > 0.1f) sawFractionalMinute = true;
+            float minutesPerSecond = Second ? 5f : 10f;
+            float expected = sampleMinutes + elapsed * minutesPerSecond;
+            Require(Mathf.Abs(minutes - expected) < 0.1f, "普通访客期间挂钟速度错误");
+        }
+        if (elapsed < 2.2f) return true;
+        if (phase == 4) Require(sawFractionalMinute, "指针仍按整分钟跳动");
+        Debug.Log($"GLOW CLOCK run={round + 1} phase={phase} wait={elapsed:F1}s {sampleMinutes:F2} -> {minutes:F2}");
         if (round == 0 && phase == 0) Capture("clock-waited");
-        Require(string.CompareOrdinal(lastClock, sampleClock) > 0 && lastClock != "18:00",
-            "停在同一句话时挂钟停住或提前收班 " + phase + " " + lastClock);
-        sampleClock = null;
+        sampleMinutes = -1f;
         checkedPhase = phase;
         return false;
     }
@@ -214,7 +230,7 @@ public static class StageSixPlayCheck
         Require(count == 0, "教学提前记账");
         Image screen = GameObject.Find("CounterGlass").GetComponent<Image>();
         Require(screen.color == Color.black && !GameObject.Find("CounterReadout"), "教学时人数屏未熄灭");
-        if (Second) Require(lastClock == "08:00", "第二天教学提前计时");
+        Require(lastClock == "08:00", "教学提前计时");
         switch (line.condition)
         {
             case DialogueCondition.DragDocument:
@@ -260,7 +276,7 @@ public static class StageSixPlayCheck
 
     private static void CheckStory(VisitorData visitor, DialogueLine line)
     {
-        Require(!Second && lastClock != "18:00", "姐妹剧情提前收班或串日");
+        Require(!Second && lastClock == "08:00", "姐妹剧情提前计时或串日");
         string speaker = visitor.visitorName;
         if (line.type == "player") speaker = "检查员";
         Require(Label("Speaker") == speaker, "姐妹对话说话人错误 " + line.text);

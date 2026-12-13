@@ -160,7 +160,7 @@ public static class StageFourPlayCheck
             {
                 CheckSupervisor();
                 Require(scores.Records.Count == 0, "教学期间计分");
-                if (secondDay) Require(ReadClock() == "08:00", "第二天教学提前计时");
+                Require(ReadClock() == "08:00", "教学提前计时");
                 if (line.occasion == DialogueOccasion.Tutorial && line.sequence == 1) Debug.Log("GLOW TUTORIAL " + line.text);
             }
             if (line.condition != DialogueCondition.Continue)
@@ -254,15 +254,22 @@ public static class StageFourPlayCheck
     }
 
     // 从实际指针反推 08:00 到 18:00 的时间，同时核对两根针有没有走散。
-    internal static string ReadClock()
+    internal static float ReadClockMinutes()
     {
         Transform clock = GameObject.Find("Clock").transform;
         float hourAngle = clock.Find("HourHand").localEulerAngles.z;
         float minuteAngle = clock.Find("MinuteHand").localEulerAngles.z;
-        int minutes = Mathf.RoundToInt((360f - hourAngle) * 2f) % 720;
-        if (minutes < 8 * 60) minutes += 720;
+        float minutes = (360f - hourAngle) * 2f;
+        // 旋转角反算有微小浮点误差，避免把 07:59:59.999 当成晚上。
+        if (minutes < 480f - 0.001f) minutes += 720f;
         float error = Mathf.DeltaAngle(minuteAngle, -6f * (minutes % 60));
         Require(Mathf.Abs(error) < 0.1f, "时针和分针不同步");
+        return minutes;
+    }
+
+    internal static string ReadClock()
+    {
+        int minutes = Mathf.FloorToInt(ReadClockMinutes() + 0.001f);
         return $"{minutes / 60:00}:{minutes % 60:00}";
     }
 

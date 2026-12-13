@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class WorkdayController : MonoBehaviour
 {
-    private enum WorkdayState { Tutorial, OpeningStory, Working, Closing, Settled }
+    private enum WorkdayState { Tutorial, Story, Working, Closing, Settled }
 
     [SerializeField] private WorkdayData workday;
     [SerializeField] private VisitorSpawner spawner;
@@ -27,13 +27,12 @@ public class WorkdayController : MonoBehaviour
     [SerializeField] private VisitorCounter visitorCounter;
 
     private bool isSecondDay;
-    private float openedAt;
-    private float openingProgress;
     private bool changingScene;
 
     private WorkdayState state;
     private float endTime;
-    private int displayedMinute = -1;
+    // 暂停时保存剩余秒数，剧情结束后按原进度继续。
+    private float pausedSecondsLeft;
     private int lastMinute;
 
     private void Start()
@@ -51,7 +50,6 @@ public class WorkdayController : MonoBehaviour
         inspection.DecisionSubmitted += RecordDecision;
         inspection.VisitorLeft += CallNextVisitor;
         lastMinute = Mathf.Max(workday.startHour + 1, workday.endHour) * 60;
-        openedAt = Time.unscaledTime;
         settlement.Hide();
         inspection.PrepareWindow();
         UpdateClock(0f);
@@ -80,46 +78,47 @@ public class WorkdayController : MonoBehaviour
         scoreTracker.ClearRecords();
         spawner.StartDay(workday);
         visitorCounter.ShowRemaining(spawner.Count);
-        state = WorkdayState.OpeningStory;
+        pausedSecondsLeft = Mathf.Max(1f, workday.durationSeconds);
+        state = WorkdayState.Story;
         CallNextVisitor();
     }
 
-    private void StartTimedShift()
+    private void SetStoryPaused(bool isStory)
     {
-        // 第一位普通访客到场时才开始扣除办理时间，接着当前钟面走到下班。
-        endTime = Time.unscaledTime + Mathf.Max(1f, workday.durationSeconds);
-        state = WorkdayState.Working;
+        // 只暂停工作日计时，不冻结对话、拖证件和离场协程。
+        if (isStory && state == WorkdayState.Working)
+        {
+            pausedSecondsLeft = endTime - Time.unscaledTime;
+            state = WorkdayState.Story;
+        }
+        else if (!isStory && state == WorkdayState.Story)
+        {
+            endTime = Time.unscaledTime + pausedSecondsLeft;
+            state = WorkdayState.Working;
+        }
     }
 
     private void Update()
     {
-        if (state == WorkdayState.Tutorial || state == WorkdayState.OpeningStory)
-        {
-            if (isSecondDay) return;
-            // 第一天从开场就走时。最初约一秒走一分钟，久读时逐渐放慢，
-            // 让进度始终小于 1，避免玩家还在读剧情就提前收班。
-            float elapsed = Time.unscaledTime - openedAt;
-            int shiftMinutes = lastMinute - workday.startHour * 60;
-            openingProgress = elapsed / (elapsed + shiftMinutes);
-            UpdateClock(openingProgress);
-            return;
-        }
         if (state != WorkdayState.Working) return;
         float remaining = endTime - Time.unscaledTime;
-        float progress = 1f - Mathf.Clamp01(remaining / Mathf.Max(1f, workday.durationSeconds));
-        UpdateClock(Mathf.Lerp(openingProgress, 1f, progress));
-        if (remaining <= 0f) BeginClosing();
+        if (remaining <= 0f)
+        {
+            BeginClosing();
+            return;
+        }
+
+        float progress = 1f - remaining / Mathf.Max(1f, workday.durationSeconds);
+        UpdateClock(progress);
     }
 
     private void UpdateClock(float progress)
     {
-        int minute = Mathf.FloorToInt(Mathf.Lerp(workday.startHour * 60, lastMinute, progress));
-        if (minute == displayedMinute) return;
-        displayedMinute = minute;
-        // 两根指针都以正上方为零点，顺时针旋转用负角度。
-        // 分针每分钟转 6 度，时针每分钟转半度，所以半点时正好指向两数中间。
-        minuteHand.localRotation = Quaternion.Euler(0f, 0f, -6f * (minute % 60));
-        hourHand.localRotation = Quaternion.Euler(0f, 0f, -0.5f * (minute % 720));
+        // 保留不足一分钟的部分，让指针逐帧移动。直接按进度定位，收班时不会滞后。
+        float minutes = Mathf.Lerp(workday.startHour * 60, lastMinute, progress);
+        // 从正上方顺时针旋转，分针每游戏分钟走 6 度，时针走半度。
+        minuteHand.localRotation = Quaternion.Euler(0f, 0f, -6f * (minutes % 60f));
+        hourHand.localRotation = Quaternion.Euler(0f, 0f, -0.5f * (minutes % 720f));
     }
 
     private void CallNextVisitor()
@@ -135,10 +134,11 @@ public class WorkdayController : MonoBehaviour
         }
 
         if (inspection.HasVisitor) return;
-        if (state != WorkdayState.OpeningStory && state != WorkdayState.Working) return;
+        if (state != WorkdayState.Story && state != WorkdayState.Working) return;
         bool hasNext = spawner.TryGetNextVisitor(out VisitorData visitor);
-        if (state == WorkdayState.OpeningStory && (!hasNext || string.IsNullOrEmpty(visitor.storyGroup)))
-            StartTimedShift();
+        // 同一位剧情访客从入场到离开都停表。名单用完后仍可正常等到下班。
+        bool isStory = hasNext && !string.IsNullOrEmpty(visitor.storyGroup);
+        SetStoryPaused(isStory);
         if (!hasNext)
         {
             if (settleWhenQueueEmptyForTesting) SettleWorkday();
