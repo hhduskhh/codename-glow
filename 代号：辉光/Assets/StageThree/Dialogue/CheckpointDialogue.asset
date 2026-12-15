@@ -1766,3 +1766,221 @@ MonoBehaviour:
       isPause: 0
       isBranch: 0
       condition: 0
+  - triggerId: Girl
+    lines:
+    - speaker: Player
+      type: player
+      sequence: 1
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
+      nextGroup:
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Girl
+      type: special
+      sequence: 2
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u7ED9\u60A8\uFF0C\u8FD9\u662F\u6211\u7684\u8EAB\u4EFD\u8BC1\u3002"
+      nextGroup:
+      isPause: 1
+      isBranch: 0
+      condition: 5
+  - triggerId: GirlJT
+    lines:
+    - speaker: Girl
+      type: special
+      sequence: 1
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u8C22\u8C22\uFF0C\u6211\u8FDB\u53BB\u4E86\u3002"
+      nextGroup: END
+      isPause: 0
+      isBranch: 0
+      condition: 0
+  - triggerId: GirlJF
+    lines:
+    - speaker: Girl
+      type: special
+      sequence: 1
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u53EF\u662F\u8BC1\u4EF6\u90FD\u5728\u8FD9\u513F\uFF0C\u54EA\u91CC\u4E0D\u5BF9\u5417\uFF1F"
+      nextGroup: END
+      isPause: 0
+      isBranch: 0
+      condition: 0
+  - triggerId: GirlReport
+    lines:
+    - speaker: Girl
+      type: special
+      sequence: 1
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4E0A\u62A5\uFF1F\u6211\u505A\u9519\u4EC0\u4E48\u4E86\u5417\uFF1F"
+      nextGroup: END
+      isPause: 0
+      isBranch: 0
+      condition: 0
+  - triggerId: Frog
+    lines:
+    - speaker: Player
+      type: player
+      sequence: 1
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
+      nextGroup:
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Frog
+      type: special
+      sequence: 2
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u54C8\u54C8\u54C8\u2026\u2026\u7ED9\uFF0C\u7ED9\u4F60\u770B\u2026\u2026\u54C8\u54C8\u54C8\uFF01"
+      nextGroup:
+      isPause: 1
+      isBranch: 0
+      condition: 5
+  - triggerId: FrogJT
+    lines:
+    - speaker: Frog
+      type: special
+      sequence: 1
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u54C8\u54C8\u54C8\uFF01\u771F\u8BA9\u6211\u8FC7\u53BB\u5566\uFF1F"
+      nextGroup: END
+      isPause: 0
+      isBranch: 0
+      condition: 0
+  - triggerId: FrogJF
+    lines:
+    - speaker: Player
+      type: player
+      sequence: 1
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u8EAB\u4EFD\u8BC1\u4E0A\u7684\u6838\u9A8C\u7AE0\u662F\u5047\u7684\uFF0C\u4E0D\u80FD\u653E\u884C\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Frog
+      type: special
+      sequence: 2
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4E0D\u8BA9\u8FC7\uFF1F\u54C8\u54C8\u54C8\u2026\u2026\u90A3\u6211\u8D70\u5566\uFF01"
+      nextGroup: END
+      isPause: 0
+      isBranch: 0
+      condition: 0
+  - triggerId: FrogReport
+    lines:
+    - speaker: Player
+      type: player
+      sequence: 1
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u5DF2\u4E0A\u62A5\uFF0C\u8BF7\u5728\u539F\u5730\u7B49\u5019\u5904\u7406\u3002"
+      nextGroup:
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Frog
+      type: special
+      sequence: 2
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u54C8\u54C8\u2026\u2026\u4E0A\u62A5\uFF1F\u54C8\u54C8\u54C8\u54C8\uFF01"
+      nextGroup: END
+      isPause: 0
+      isBranch: 0
+      condition: 0
+  - triggerId: AuditCorrect
+    lines:
+    - speaker: Superior
+      type: special
+      sequence: 1
+      occasion: 13
+      reason: -1
+      weight: 0
+      text: "\u62BD\u67E5\u4E00\u4E0B{\u8BBF\u5BA2}\u7684\u8BB0\u5F55\u3002\u4F60\u5F53\u65F6\u9009\u62E9{\u5904\u7F6E}\uFF0C\u4F9D\u636E\u662F\u4EC0\u4E48\uFF1F"
+      nextGroup:
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Superior
+      type: special
+      sequence: 2
+      occasion: 13
+      reason: -1
+      weight: 0
+      text: "\u6211\u6838\u5BF9\u8FC7\u4E86\u3002{\u539F\u56E0}"
+      nextGroup:
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Superior
+      type: special
+      sequence: 3
+      occasion: 13
+      reason: -1
+      weight: 0
+      text: "\u8FD9\u6B21\u5E94\u8BE5{\u5E94\u5F53}\uFF0C\u4F60\u5904\u7406\u5F97\u5BF9\u3002"
+      nextGroup: END
+      isPause: 0
+      isBranch: 0
+      condition: 0
+  - triggerId: AuditWrong
+    lines:
+    - speaker: Superior
+      type: special
+      sequence: 1
+      occasion: 13
+      reason: -1
+      weight: 0
+      text: "\u62BD\u67E5\u4E00\u4E0B{\u8BBF\u5BA2}\u7684\u8BB0\u5F55\u3002\u4F60\u5F53\u65F6\u9009\u62E9{\u5904\u7F6E}\uFF0C\u4F9D\u636E\u662F\u4EC0\u4E48\uFF1F"
+      nextGroup:
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Superior
+      type: special
+      sequence: 2
+      occasion: 13
+      reason: -1
+      weight: 0
+      text: "\u6211\u6838\u5BF9\u8FC7\u4E86\u3002{\u539F\u56E0}"
+      nextGroup:
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Superior
+      type: special
+      sequence: 3
+      occasion: 13
+      reason: -1
+      weight: 0
+      text: "\u8FD9\u6B21\u5E94\u8BE5{\u5E94\u5F53}\u3002\u4F60\u9009\u4E86{\u5904\u7F6E}\uFF0C\u5224\u65AD\u6709\u8BEF\u3002"
+      nextGroup: END
+      isPause: 0
+      isBranch: 0
+      condition: 0

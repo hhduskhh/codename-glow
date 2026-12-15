@@ -94,6 +94,8 @@ public class InspectionController : MonoBehaviour
         currentVisitor = conversations.Supervisor;
         state = InspectionState.ResultDialogue;
         SetButtons(false);
+        // 已收班，显示督察的背影，但不能再把他当来客核验。重开时 Configure 会按当天规则恢复红外。
+        visitorView.ConfigureMonitor(false);
         visitorView.ShowVisitor(currentVisitor);
         conversations.PlayAudit(record, Leave);
     }

@@ -29,6 +29,8 @@ public static class StageSixPlayCheck
     private static string previousFirst;
     private static string pendingReply;
     private static int replyIndex;
+    private static int auditLines;
+    private static readonly string[] dayTwoGroups = { "Girl", "Frog" };
     private static int pairVisit;
     private static int explanationCount;
     private static InspectionResult pairResult;
@@ -54,6 +56,7 @@ public static class StageSixPlayCheck
     {
         loading = false;
         pairVisit = 0;
+        auditLines = 0;
         pairResult = null;
         explanationCount = 0;
         lastClock = null;
@@ -160,6 +163,12 @@ public static class StageSixPlayCheck
                 Debug.Log($"GLOW SEVEN REPLY run={round + 1} {line.text}");
                 StageFiveEvidence.Capture("run-" + (round + 1) + "-reply", "Logs/StageSeven", "ApproveButton");
             }
+            if (line.occasion == DialogueOccasion.Audit)
+            {
+                Require(Second && count == 6 && Label("Speaker") == "督察" && line.sequence == ++auditLines,
+                    "抽查日期、时机或顺序不对");
+                Require(!GameObject.Find("InfraredButton").GetComponent<Button>().IsInteractable(), "抽查仍能对督察使用红外");
+            }
             if (line.occasion == DialogueOccasion.Tutorial)
             {
                 string speaker = "督察";
@@ -192,7 +201,7 @@ public static class StageSixPlayCheck
     {
         int phase = 0;
         if (line.occasion == DialogueOccasion.Story && pendingReply == null) phase = count + 1;
-        int firstRegular = Second ? 0 : 3;
+        int firstRegular = Second ? 2 : 3;
         if (line.occasion == DialogueOccasion.Opening && count == firstRegular) phase = 4;
         if (phase <= checkedPhase) return false;
 
@@ -307,10 +316,11 @@ public static class StageSixPlayCheck
 
     private static void CheckStory(VisitorData visitor, DialogueLine line)
     {
-        Require(!Second && lastClock == "08:00", "姐妹剧情提前计时或串日");
+        Require(lastClock == "08:00", "剧情提前计时");
+        string[] today = Second ? dayTwoGroups : groups;
         string speaker = visitor.visitorName;
         if (line.type == "player") speaker = "检查员";
-        Require(Label("Speaker") == speaker, "姐妹对话说话人错误 " + line.text);
+        Require(Label("Speaker") == speaker, "剧情对话说话人错误 " + line.text);
         if (pendingReply != null)
         {
             DialogueLine[] replies = table.FindLines(pendingReply);
@@ -322,8 +332,8 @@ public static class StageSixPlayCheck
             }
             return;
         }
-        Require(count < 3 && visitor.storyGroup == groups[count], "三胞胎跳人");
-        Require(line == table.FindLines(groups[count])[line.sequence - 1], "播放了其他姐妹的台词");
+        Require(count < today.Length && visitor.storyGroup == today[count], "剧情跳人或串日");
+        Require(line == table.FindLines(today[count])[line.sequence - 1], "播放了其他人的台词");
         Require((GameObject.Find("IdentityCard") != null) == (line.sequence >= 2), "剧情递证时机错误");
         if (round == 0 && line.sequence == (count == 2 ? 9 : 3))
             Capture("0" + (count + 1) + "-" + groups[count]);
@@ -379,7 +389,7 @@ public static class StageSixPlayCheck
             if (v.isImpostor && round == 2) Capture("09-report");
         }
         bool story = !string.IsNullOrEmpty(v.storyGroup);
-        if (count == (Second ? 0 : 3))
+        if (count == (Second ? 2 : 3))
         {
             if (round % 2 == 1) Require(v.visitorName != previousFirst, "首位普通访客重复");
             previousFirst = v.visitorName;
@@ -389,7 +399,10 @@ public static class StageSixPlayCheck
         if (story)
         {
             if (round == 1) choice = InspectionDecision.Reject;
-            pendingReply = v.storyGroup + (round == 0 ? "JT" : "JF");
+            string suffix = "JT";
+            if (choice == InspectionDecision.Reject) suffix = "JF";
+            if (choice == InspectionDecision.Report) suffix = "Report";
+            pendingReply = v.storyGroup + suffix;
             replyIndex = 0;
         }
         if (v.entryPermit)
@@ -421,6 +434,7 @@ public static class StageSixPlayCheck
 
     private static void Settlement(ScoreTracker scores)
     {
+        Require(auditLines == (Second ? 3 : 0), "抽查重复或缺失");
         CheckSettlementCover();
         Require(count == 6 && ReadClock() == "18:00", "收班错误");
         var details = GameObject.Find("ResultReasonText").GetComponent<TMP_Text>();

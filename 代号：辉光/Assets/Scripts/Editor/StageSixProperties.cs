@@ -51,6 +51,28 @@ public static class StageSixProperties
                             "三胞胎证件判错");
                         continue;
                     }
+                    if (!first && ids.Count <= 2)
+                    {
+                        Require(v.storyVisit != null && v.identityCard && !v.entryPermit, "第二天剧情或证件缺失");
+                        if (ids.Count == 1)
+                        {
+                            Require(v.storyGroup == "Girl" && result.documentsValid && !result.shouldReport,
+                                "女生必须先到，证件合规");
+                            Require(v.frontPortrait.name == "PonytailGirlArmExtended" &&
+                                v.appearance.name == "PonytailGirlIdentityPhoto" && v.backPlaceholder.name == "PonytailGirlBack" &&
+                                v.storyVisit.responsePortrait.name == "PonytailGirlCoverEye", "女生用图错误");
+                        }
+                        else
+                        {
+                            Require(v.storyGroup == "Frog" && result.firstReason == InspectionReason.WrongStamp &&
+                                result.ExpectedDecision == InspectionDecision.Report, "奶蛙必须第二位，假章且应上报");
+                            Require(v.frontPortrait.name == "YellowCreatureStanding" &&
+                                v.appearance.name == "YellowCreatureIdentityPhoto" && v.backPlaceholder.name == "YellowCreatureBack" &&
+                                v.storyVisit.offeringPortrait.name == "YellowCreatureLaughing", "奶蛙用图错误");
+                        }
+                        Require(v.identityCard.photo == v.appearance, "剧情照片错误");
+                        continue;
+                    }
                     Require(string.IsNullOrEmpty(v.storyGroup), "普通人串入剧情");
                     if (order.Length == 0)
                     {
@@ -84,7 +106,7 @@ public static class StageSixProperties
                         issues.Add((InspectionReason)Enum.Parse(typeof(InspectionReason), code));
                 }
                 Require(multiple == 1, "当前案例库每班应有一位普通访客带两处错误，种子 " + seed);
-                Require(approvals == (first ? 4 : 2) && reports == (first ? 0 : 1), "每日案例分布错误");
+                Require(approvals == (first ? 4 : 2) && reports == (first ? 0 : 2), "每日案例分布错误");
                 orders.Add(order);
             }
         }

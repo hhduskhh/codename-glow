@@ -22,6 +22,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8481c1ed2e61214e573a09afee76e203, type: 2}
   - {fileID: 11400000, guid: 023ed47dc11e8b2ce48c7166ec15d17a, type: 2}
   - {fileID: 11400000, guid: 48051709f0a9beebf37ade9ce58a9783, type: 2}
+  auditAtClosing: 1
   durationSeconds: 120
   startHour: 8
   endHour: 18

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -10,13 +9,13 @@ using Object = UnityEngine.Object;
 using static StageFourPlayCheck;
 using static StageSixProperties;
 
-// 只在编辑器内构造临时工作日。用测试编号代替未定稿的对白，原案例库、台账与对话表不写盘。
+// 前三轮使用第二天正式数据，第四轮用副本验证到点时仍有剧情排队的情况。
 [InitializeOnLoad]
 public static class StageEightPlayCheck
 {
     private const string Active = "Glow.StageEight";
     private const string Automatic = "Glow.StageEight.Automatic";
-    private const string Art = "Assets/Art/Characters/";
+    private static DialogueDatabase table;
     private static int round;
     private static int visits;
     private static int ExpectedVisits => round == 3 ? 3 : 6;
@@ -45,14 +44,14 @@ public static class StageEightPlayCheck
         SessionState.EraseBool(Automatic);
     }
 
-    // 只在编辑器试玩期间换用副本，停止后正常开局仍读取原来的两天名单。
-    [MenuItem("Tools/辉光/阶段八临时试玩")]
+    // 直接从第二天开始，不修改正式的开局设置。
+    [MenuItem("Tools/辉光/阶段八第二天试玩")]
     public static void Preview()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;
         if (SceneManager.GetActiveScene().name != "CheckPoint")
         {
-            Debug.LogWarning("请先打开 Assets/Scenes/CheckPoint.unity 再开始临时试玩");
+            Debug.LogWarning("请先打开 Assets/Scenes/CheckPoint.unity 再开始第二天试玩");
             return;
         }
         round = 0;
@@ -80,51 +79,20 @@ public static class StageEightPlayCheck
             var work = new SerializedObject(Object.FindObjectOfType<WorkdayController>());
             work.FindProperty("testSecondWorkday").boolValue = true;
             var reference = work.FindProperty("secondWorkday");
-            day = Object.Instantiate((WorkdayData)reference.objectReferenceValue);
-            day.auditAtClosing = true;
-            if (round == 3) day.durationSeconds = 1f;
-            day.caseLibrary = Object.Instantiate(day.caseLibrary);
-            var library = day.caseLibrary;
-            Array.Resize(ref library.slots, 4);
-
-            // 不同轮次更换测试图片，验证不会把上一轮的正面、背面或动作带到下一轮。
-            VisitorData person = Object.Instantiate(library.appearances[0]);
-            Sprite pose = null;
-            if (round == 0)
+            day = (WorkdayData)reference.objectReferenceValue;
+            table = AssetDatabase.LoadAssetAtPath<DialogueDatabase>("Assets/StageThree/Dialogue/CheckpointDialogue.asset");
+            if (SessionState.GetBool(Automatic, false) && round == 3)
             {
-                person.appearance = SpriteOf("PonytailGirlIdentityPhoto");
-                pose = SpriteOf("PonytailGirlCoverEye");
+                day = Object.Instantiate(day);
+                day.caseLibrary = Object.Instantiate(day.caseLibrary);
+                day.durationSeconds = 1f;
+                CheckOrder();
+                day.caseLibrary.storyVisits[1].afterRegular = 3;
+                reference.objectReferenceValue = day;
             }
-            else
-            {
-                string prefix = round == 1 ? "TwinTailGirl" : "PurpleHairWoman";
-                person.frontPortrait = SpriteOf(prefix);
-                person.backPlaceholder = SpriteOf(prefix + "Back");
-                person.appearance = SpriteOf(prefix + "IdentityPhoto");
-                if (round == 1) pose = SpriteOf("TwinTailGirlAltered");
-            }
-            VisitorData frog = Object.Instantiate(day.visitors[4]);
-            frog.appearance = SpriteOf("YellowCreatureIdentityPhoto");
-            frog.infraredPlaceholder = null;
-            library.storyVisits = new[]
-            {
-                new StoryVisit { group = "CheckA", displayName = "测试甲", appearance = person, responsePortrait = pose },
-                new StoryVisit { group = "CheckB", displayName = "测试乙", appearance = frog, afterRegular = round,
-                    isImpostor = true, issue = InspectionReason.WrongStamp, offeringPortrait = SpriteOf("YellowCreatureLaughing") }
-            };
-            if (round == 0 && SessionState.GetBool(Automatic, false)) CheckOrder();
-            reference.objectReferenceValue = day;
             work.ApplyModifiedPropertiesWithoutUndo();
-            PrepareTestTable();
         }
         catch (Exception error) { Fail(error); }
-    }
-
-    private static Sprite SpriteOf(string name)
-    {
-        foreach (Object item in AssetDatabase.LoadAllAssetsAtPath(Art + name + ".png"))
-            if (item is Sprite sprite && sprite.name == name) return sprite;
-        throw new Exception("缺图 " + name);
     }
 
     private static void CheckOrder()
@@ -139,8 +107,8 @@ public static class StageEightPlayCheck
                 using (var batch = new VisitorQueue(day, seed))
                 {
                     var queue = batch.Create("");
-                    Require(queue.Length == 6 && queue[0].storyGroup == "CheckA" &&
-                        queue[position + 1].storyGroup == "CheckB", "剧情位置被打乱");
+                    Require(queue.Length == 6 && queue[0].storyGroup == "Girl" &&
+                        queue[position + 1].storyGroup == "Frog", "剧情位置被打乱");
                     for (int i = 1; i < queue.Length; i++)
                     {
                         if (i == position + 1) continue;
@@ -158,56 +126,6 @@ public static class StageEightPlayCheck
         Debug.Log("GLOW EIGHT ORDER PASS positions=5 seeds=32");
     }
 
-    private static void PrepareTestTable()
-    {
-        var trigger = new SerializedObject(Object.FindObjectOfType<DialogueTrigger>());
-        var data = trigger.FindProperty("database");
-        var source = (DialogueDatabase)data.objectReferenceValue;
-        List<DialogueSequence> groups = new List<DialogueSequence>();
-        foreach (string id in new[] { "D2S", "P", "N", "PJT", "PJF", "Report" })
-            groups.Add(new DialogueSequence { triggerId = id, lines = source.FindLines(id) });
-        foreach (StoryVisit visit in day.caseLibrary.storyVisits)
-        {
-            var ask = new DialogueLine { type = "player", sequence = 1, occasion = DialogueOccasion.Story,
-                text = source.FindLines("P")[0].text };
-            var offer = new DialogueLine { type = "special", sequence = 2, occasion = DialogueOccasion.Story,
-                text = source.FindLines("N")[0].text, isPause = true, condition = DialogueCondition.Decide };
-            groups.Add(new DialogueSequence { triggerId = visit.group, lines = new[] { ask, offer } });
-            foreach (string suffix in new[] { "JT", "JF", "Report" })
-            {
-                string id = visit.group + suffix;
-                var response = new DialogueLine { type = "special", sequence = 1, occasion = DialogueOccasion.Story,
-                    text = ResponseLabel(id), nextGroup = "END" };
-                groups.Add(new DialogueSequence { triggerId = id, lines = new[] { response } });
-            }
-        }
-        // 后两轮用台账原文作为模板，前两轮直接读记录，两种方式都要和实际处置相同。
-        if (round >= 2)
-        {
-            foreach (string id in new[] { "AuditCorrect", "AuditWrong" })
-            {
-                string verdict = id == "AuditCorrect" ? "正确" : "错误";
-                var result = new DialogueLine { speaker = "Superior", type = "special", sequence = 1,
-                    occasion = DialogueOccasion.Audit, text = "{访客}　" + verdict + "　你选择{处置}，应{应当}。" };
-                var reason = new DialogueLine { speaker = "Superior", type = "special", sequence = 2,
-                    occasion = DialogueOccasion.Audit, text = "{原因}", nextGroup = "END" };
-                groups.Add(new DialogueSequence { triggerId = id, lines = new[] { result, reason } });
-            }
-        }
-        DialogueDatabase table = ScriptableObject.CreateInstance<DialogueDatabase>();
-        table.ReplaceSequences(groups.ToArray());
-        data.objectReferenceValue = table;
-        trigger.ApplyModifiedPropertiesWithoutUndo();
-    }
-
-    private static string ResponseLabel(string id)
-    {
-        string action = "上报";
-        if (id.EndsWith("JT")) action = "放行";
-        if (id.EndsWith("JF")) action = "拒绝";
-        return "分支测试　" + action + "　" + id;
-    }
-
     private static void Fail(Exception error)
     {
         SessionState.SetBool(Active, false);
@@ -218,7 +136,7 @@ public static class StageEightPlayCheck
 
     private static void Capture(string name)
     {
-        StageFiveEvidence.Capture((round + 1) + "-" + name, "Logs/StageEight/Checks", "ApproveButton");
+        StageFiveEvidence.Capture((round + 1) + "-" + name, "Logs/StageEight/Official", "ApproveButton");
     }
 
     private static void Tick()
@@ -235,7 +153,17 @@ public static class StageEightPlayCheck
             Require(scores.Records.Count == visits, "重复计分、重开未清空或抽查计分");
             if (GameObject.Find("SettlementPanel"))
             {
-                Require(visits == ExpectedVisits && responses == 2 && auditLines == 2 && pending == null, "跳过或重复剧情");
+                Require(visits == ExpectedVisits && responses == 2 && auditLines == 3 && pending == null, "跳过或重复剧情");
+                int correct = 0;
+                foreach (var record in scores.Records)
+                {
+                    if (record.isCorrect) correct++;
+                    Require(record.scoreChange == (record.isCorrect ? 1 : 0), "抽查改变了记录分数");
+                }
+                string summary = $"正确 {correct}　错误 {visits - correct}　总分 {correct}";
+                var results = GameObject.Find("ResultReasonText").GetComponent<TMP_Text>();
+                Require(results.text.StartsWith(summary) && !results.isTextOverflowing, "抽查后总分错误或结算内容溢出");
+                Capture("settlement");
                 Debug.Log($"GLOW EIGHT ROUND PASS round={round + 1} visits={visits} replies={responses} audit=1");
                 if (++round == 4)
                 {
@@ -300,7 +228,7 @@ public static class StageEightPlayCheck
         var choice = controller.QuickPlayResult.ExpectedDecision;
         if (visitor.storyVisit != null)
         {
-            bool frog = visitor.storyGroup == "CheckB";
+            bool frog = visitor.storyGroup == "Frog";
             Require(choice == (frog ? InspectionDecision.Report : InspectionDecision.Approve), "身份或处置错误");
             if (round == 1 || round == 3) choice = frog ? InspectionDecision.Reject : InspectionDecision.Report;
             if (round == 2) choice = frog ? InspectionDecision.Approve : InspectionDecision.Reject;
@@ -309,6 +237,7 @@ public static class StageEightPlayCheck
             if (choice == InspectionDecision.Reject) suffix = "JF";
             pending = visitor.storyGroup + suffix;
             Click("InfraredButton");
+            if (frog && round == 0) Capture("infrared");
             Require(GameObject.Find("ScreenLabel").GetComponent<TMP_Text>().text.Contains("两处") == frog, "红外串人");
             Click("InfraredButton");
         }
@@ -338,6 +267,7 @@ public static class StageEightPlayCheck
             if (visit.offeringPortrait) pose = visit.offeringPortrait;
             var card = GameObject.Find("IdentityCard/PhotoImage").GetComponent<Image>();
             Require(card.sprite == visit.appearance.appearance && card.sprite != front.sprite, "证件照串人");
+            StageSevenChecks.CheckDisplay(visitor);
             if (visit.isImpostor)
                 Require(visitor.identityCard.stamp == day.caseLibrary.wrongStamp, "伪造证件未显示假章");
         }
@@ -346,11 +276,15 @@ public static class StageEightPlayCheck
         if (pending != null)
         {
             if (visit.responsePortrait) pose = visit.responsePortrait;
-            Require(line.text == ResponseLabel(pending), "未按实际处置回应 " + pending);
-            phase = pending;
-            Debug.Log("GLOW EIGHT RESPONSE " + pending);
-            pending = null;
-            responses++;
+            var replies = table.FindLines(pending);
+            Require(line == replies[line.sequence - 1], "未按实际处置回应 " + pending);
+            phase = pending + "-" + line.sequence;
+            Debug.Log("GLOW EIGHT RESPONSE " + pending + " " + line.text);
+            if (line.nextGroup == "END")
+            {
+                pending = null;
+                responses++;
+            }
         }
         Require(front.sprite == pose, "动作不对应 " + phase);
         if (line.type != "player")
@@ -379,15 +313,27 @@ public static class StageEightPlayCheck
     {
         Require(visits == ExpectedVisits && !GameObject.Find("IdentityCard") && !GameObject.Find("WaitButton"), "抽查提前、残留或重复");
         Require(front.sprite == Object.FindObjectOfType<DialogueTrigger>().Supervisor.frontPortrait, "抽查不是督察");
-        Require(!GameObject.Find("ApproveButton").GetComponent<Button>().interactable, "抽查时仍能处置");
-        if (++auditLines == 1)
+        foreach (string name in new[] { "ApproveButton", "RejectButton", "ReportButton", "InfraredButton" })
+            Require(!GameObject.Find(name).GetComponent<Button>().IsInteractable(), "抽查时仍能操作 " + name);
+        var back = GameObject.Find("MonitorBack").GetComponent<Image>();
+        Require(back.enabled && back.sprite == Object.FindObjectOfType<DialogueTrigger>().Supervisor.backPlaceholder,
+            "抽查时背影丢失或串人");
+        Require(line.sequence == ++auditLines && auditLines <= 3, "抽查台词重复或跳过");
+        if (auditLines == 1)
         {
             foreach (var record in scores.Records)
-                if (line.text.StartsWith(record.visitorName + "　")) sampled = record;
-            Require(sampled != null && line.text.EndsWith(sampled.DecisionSummary()), "抽查并非实际记录");
-            Require(line.text.Contains(sampled.isCorrect ? "正确" : "错误"), "抽查结论有误");
+            {
+                if (line.text.Contains(record.visitorName)) sampled = record;
+            }
+            Require(sampled != null && line.text.Contains(InspectionRecord.DecisionText(sampled.decision)), "抽查并非实际记录");
         }
-        else Require(auditLines == 2 && sampled.reasons == line.text, "抽查理由不符");
+        else if (auditLines == 2) Require(line.text.Contains(sampled.reasons), "抽查理由不符");
+        else
+        {
+            Require(line.text.Contains("应该" + InspectionRecord.DecisionText(sampled.expectedDecision)), "应当处置有误");
+            Require(line.text.Contains(sampled.isCorrect ? "处理得对" : "判断有误"), "抽查结论有误");
+            Require(!line.text.Contains("{"), "抽查未填入台账内容");
+        }
         Debug.Log("GLOW EIGHT AUDIT " + line.text);
         Capture("audit-" + auditLines);
     }
