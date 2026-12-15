@@ -12,10 +12,14 @@ public class DialogueUI : MonoBehaviour
     [SerializeField] private Button continueArea;
     [SerializeField] private TMP_Text hintText;
 
+    private DialogueTicket ticket;
+
     public event Action NextRequested;
 
     private void Awake()
     {
+        ticket = panel.GetComponent<DialogueTicket>();
+        if (ticket != null) ticket.Initialize(lineText);
         continueArea.onClick.AddListener(NotifyNext);
     }
 
@@ -36,6 +40,8 @@ public class DialogueUI : MonoBehaviour
         hintText.text = GetHint(line.condition);
         continueArea.interactable = canContinue;
         continueArea.targetGraphic.raycastTarget = canContinue;
+        if (ticket != null) ticket.Show(line.type == "player", canContinue);
+
         // 桌面操作说明和台词占用同一块底栏，任何对话显示期间都不能叠字。
         documentHelp.SetActive(false);
         panel.SetActive(true);
