@@ -18,5 +18,7 @@ public class VisitorData : ScriptableObject
     public bool isImpostor;
     // 空白使用普通对话。剧情只认表里的组名，不根据证件上的姓名猜身份。
     public string storyGroup;
+    // 只在本次排班的临时访客上引用剧情配置，不改动原始立绘资源。
+    [System.NonSerialized] public StoryVisit storyVisit;
     [TextArea] public string testDescription;
 }

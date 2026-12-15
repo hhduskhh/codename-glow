@@ -70,6 +70,33 @@ public class DialogueTrigger : MonoBehaviour
         PlayGroup(group);
     }
 
+    public void PlayAudit(InspectionRecord record, Action completed)
+    {
+        string group = "AuditCorrect";
+        if (!record.isCorrect) group = "AuditWrong";
+        DialogueLine[] templates = database.FindLines(group);
+        // 对话表尚未给出专属台词时，只显示原有台账内容，不编造玩家的选择。
+        DialogueLine[] lines;
+        if (templates == null)
+        {
+            string verdict = record.isCorrect ? "正确" : "错误";
+            lines = new[]
+            {
+                new DialogueLine { speaker = "Superior", type = "special", occasion = DialogueOccasion.Audit,
+                    sequence = 1, text = record.visitorName + "　" + verdict + "　" + record.DecisionSummary() },
+                new DialogueLine { speaker = "Superior", type = "special", occasion = DialogueOccasion.Audit,
+                    sequence = 2, text = record.reasons, nextGroup = "END" }
+            };
+        }
+        else
+        {
+            lines = new DialogueLine[templates.Length];
+            for (int i = 0; i < lines.Length; i++) lines[i] = templates[i].ForRecord(record);
+        }
+        finished = completed;
+        dialogue.Play(lines, supervisor.visitorName, GroupEnded);
+    }
+
     private void PlayGroup(string group)
     {
         DialogueLine[] lines = database.SelectLines(group, submittedDocuments, reason, UnityEngine.Random.value);
@@ -104,7 +131,8 @@ public class DialogueTrigger : MonoBehaviour
     {
         if (decision == InspectionDecision.Report)
         {
-            PlayGroup("Report");
+            if (string.IsNullOrEmpty(storyGroup)) PlayGroup("Report");
+            else PlayGroup(storyGroup + "Report");
             return;
         }
 

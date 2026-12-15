@@ -33,8 +33,23 @@ public class VisitorSpawner : MonoBehaviour
 
     public void ResetQueue(VisitorData[] configuredVisitors)
     {
-        visitors = configuredVisitors;
+        // 收班时会筛掉尚未叫到的普通访客，不能改动工作日原始名单。
+        visitors = (VisitorData[])configuredVisitors.Clone();
         nextIndex = 0;
+    }
+
+    // 到点只保留排定的剧情。已叫到窗口的那一位不在未办理名单中。
+    public int KeepRemainingStories()
+    {
+        int write = nextIndex;
+        for (int i = nextIndex; i < visitors.Length; i++)
+        {
+            if (visitors[i] == null || string.IsNullOrEmpty(visitors[i].storyGroup)) continue;
+            visitors[write] = visitors[i];
+            write++;
+        }
+        System.Array.Resize(ref visitors, write);
+        return write - nextIndex;
     }
 
     public bool TryGetNextVisitor(out VisitorData visitor)

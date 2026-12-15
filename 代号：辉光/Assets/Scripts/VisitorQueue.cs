@@ -18,7 +18,9 @@ public sealed class VisitorQueue : IDisposable
         rules = day.rules;
         random = new System.Random(seed);
         int maxNumber = (int)Math.Pow(10, rules.numberDigitCount);
-        firstNumber = random.Next(1, maxNumber - library.slots.Length - Stories.Length);
+        int total = library.slots.Length + library.storyVisits.Length;
+        if (library.tripletAppearance != null) total += Stories.Length;
+        firstNumber = random.Next(1, maxNumber - total + 1);
     }
 
     public VisitorData[] Create(string previousFirstName)
@@ -68,12 +70,15 @@ public sealed class VisitorQueue : IDisposable
         int selected = -1;
         if (candidates.Count > 0) selected = candidates[random.Next(candidates.Count)];
 
-        int pose = random.Next(library.appearances.Length);
+        ValidateStoryVisits(slots.Length);
+        List<VisitorData> regularLooks = GetRegularAppearances();
+        int pose = random.Next(regularLooks.Count);
         for (int i = 0; i < slots.Length; i++)
         {
             VisitorCase slot = slots[i];
-            VisitorData visitor = NewVisitor(library.appearances[pose], names[i]);
-            pose = (pose + 1) % library.appearances.Length;
+            AddStoryVisits(i);
+            VisitorData visitor = NewVisitor(regularLooks[pose], names[i]);
+            pose = (pose + 1) % regularLooks.Count;
             visitor.isImpostor = slot.isImpostor;
             if (slot.fromOutside) visitor.settlement = library.outsideSettlement;
             InspectionReason extra = InspectionReason.None;
@@ -82,7 +87,60 @@ public sealed class VisitorQueue : IDisposable
             if (extra != InspectionReason.None) visitor.testDescription += "+" + extra;
             VisitorDocuments.Issue(visitor, library, rules, issues[i], random, extra);
         }
+        AddStoryVisits(slots.Length);
         return created.ToArray();
+    }
+
+    // 同一个角色有多张动作图。即使正面不同，背影相同也要给当天的剧情保留。
+    private List<VisitorData> GetRegularAppearances()
+    {
+        List<VisitorData> looks = new List<VisitorData>();
+        foreach (VisitorData candidate in library.appearances)
+        {
+            if (candidate == null) continue;
+            bool reserved = false;
+            foreach (StoryVisit visit in library.storyVisits)
+            {
+                if (candidate.frontPortrait == visit.appearance.frontPortrait ||
+                    (candidate.backPlaceholder != null && candidate.backPlaceholder == visit.appearance.backPlaceholder))
+                {
+                    reserved = true;
+                    break;
+                }
+            }
+            if (!reserved) looks.Add(candidate);
+        }
+        if (looks.Count == 0) throw new ArgumentException("当天没有可用的普通访客立绘");
+        return looks;
+    }
+
+    private void ValidateStoryVisits(int regularCount)
+    {
+        HashSet<string> seen = new HashSet<string>();
+        foreach (VisitorData sister in created) seen.Add(sister.storyGroup);
+        foreach (StoryVisit visit in library.storyVisits)
+        {
+            if (visit == null || visit.appearance == null || string.IsNullOrWhiteSpace(visit.group) ||
+                string.IsNullOrWhiteSpace(visit.displayName) || !seen.Add(visit.group))
+                throw new ArgumentException("剧情访客缺少资料或重复出场");
+            if (visit.afterRegular < 0 || visit.afterRegular > regularCount ||
+                (visit.isImpostor && !rules.enableReporting))
+                throw new ArgumentException("剧情出场位置或工作日不正确 " + visit.group);
+        }
+    }
+
+    private void AddStoryVisits(int regularCount)
+    {
+        foreach (StoryVisit visit in library.storyVisits)
+        {
+            if (visit.afterRegular != regularCount) continue;
+            VisitorData person = NewVisitor(visit.appearance, visit.displayName);
+            person.storyVisit = visit;
+            person.storyGroup = visit.group;
+            person.visitorId = visit.group;
+            person.isImpostor = visit.isImpostor;
+            VisitorDocuments.Issue(person, library, rules, visit.issue, random);
+        }
     }
 
     private bool CanAddIssue(InspectionReason issue)

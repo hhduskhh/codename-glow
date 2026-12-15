@@ -11,10 +11,27 @@ public class VisitorCase
     public InspectionReason[] possibilities;
 }
 
+// 固定出场只绑定到某一天的案例库，姓名和普通访客的随机顺序不参与剧情判定。
+[Serializable]
+public class StoryVisit
+{
+    [Min(0), Tooltip("在几名普通访客之后出场。同一位置按列表先后顺序出场。")]
+    public int afterRegular;
+    public string group;
+    public string displayName;
+    public VisitorData appearance;
+    public InspectionReason issue;
+    public bool isImpostor;
+    [Tooltip("没有单独动作时留空，沿用当前姿势。")]
+    public Sprite offeringPortrait;
+    public Sprite responsePortrait;
+}
+
 [CreateAssetMenu(menuName = "辉光/访客案例库")]
 public class VisitorCaseLibrary : ScriptableObject
 {
     public VisitorCase[] slots;
+    public StoryVisit[] storyVisits = new StoryVisit[0];
     [Tooltip("每班随机选一位有证件问题的普通访客，从这里再选一项不冲突的身份证错误。留空则不追加。")]
     public InspectionReason[] additionalCardIssues;
     public string[] temporaryNames;

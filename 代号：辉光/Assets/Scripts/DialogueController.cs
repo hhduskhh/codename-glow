@@ -41,7 +41,7 @@ public class DialogueController : MonoBehaviour
     private void ShowCurrentLine()
     {
         DialogueLine line = CurrentLine;
-        // 三位姐妹都是第二句把证件放到桌上，回应里的第二句不再重复递交。
+        // 剧情访客在开场第二句递证。处置回应没有暂停句，不能再递一次。
         if (line.occasion == DialogueOccasion.Story && line.sequence == 2 && lines[lines.Length - 1].isPause)
             StoryDocumentsOffered?.Invoke();
         dialogueUI.ShowLine(line, visitorName);

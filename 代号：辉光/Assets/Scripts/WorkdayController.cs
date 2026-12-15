@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class WorkdayController : MonoBehaviour
 {
-    private enum WorkdayState { Tutorial, Story, Working, Closing, Settled }
+    private enum WorkdayState { Tutorial, Story, Working, Closing, Auditing, Settled }
 
     [SerializeField] private WorkdayData workday;
     [SerializeField] private VisitorSpawner spawner;
@@ -125,11 +125,14 @@ public class WorkdayController : MonoBehaviour
     {
         // 离场协程可能先于本帧的计时检查恢复，叫号前也检查截止时间。
         if (state == WorkdayState.Working && Time.unscaledTime >= endTime)
+        {
             BeginClosing();
+            return;
+        }
 
         if (state == WorkdayState.Closing)
         {
-            if (!inspection.HasVisitor) SettleWorkday();
+            FinishScheduledVisits();
             return;
         }
 
@@ -161,7 +164,17 @@ public class WorkdayController : MonoBehaviour
     {
         state = WorkdayState.Closing;
         UpdateClock(1f);
-        if (!inspection.HasVisitor) SettleWorkday();
+        if (spawner.KeepRemainingStories() > 0)
+            visitorCounter.ShowRemaining(spawner.Count - scoreTracker.Records.Count);
+        FinishScheduledVisits();
+    }
+
+    private void FinishScheduledVisits()
+    {
+        if (inspection.HasVisitor) return;
+        if (spawner.TryGetNextVisitor(out VisitorData visitor))
+            inspection.BeginInspection(visitor, workday.rules);
+        else SettleWorkday();
     }
 
     private void RecordDecision(VisitorData visitor, InspectionDecision decision, InspectionResult standard)
@@ -173,10 +186,24 @@ public class WorkdayController : MonoBehaviour
 
     private void SettleWorkday()
     {
-        if (state == WorkdayState.Settled) return;
-        state = WorkdayState.Settled;
+        if (state == WorkdayState.Settled || state == WorkdayState.Auditing) return;
         waitForClosing.gameObject.SetActive(false);
         if (rulebook != null) rulebook.FinishDay();
+
+        // 从已办记录中抽一次。即使到点时仍有访客，也先等他离场，再让督察进场。
+        if (workday.auditAtClosing && scoreTracker.Records.Count > 0)
+        {
+            state = WorkdayState.Auditing;
+            int index = UnityEngine.Random.Range(0, scoreTracker.Records.Count);
+            inspection.PlayAudit(scoreTracker.Records[index], ShowSettlement);
+            return;
+        }
+        ShowSettlement();
+    }
+
+    private void ShowSettlement()
+    {
+        state = WorkdayState.Settled;
         settlement.Show(workday.workdayId, scoreTracker.Records);
     }
 

@@ -19,7 +19,7 @@ public class InspectionController : MonoBehaviour
     private bool reportingEnabled;
 
     private DialogueTrigger conversations;
-    private Action tutorialFinished;
+    private Action supervisorFinished;
     private bool inspectPermits;
 
     public void Configure(DocumentRules rules, DialogueTrigger trigger)
@@ -41,7 +41,7 @@ public class InspectionController : MonoBehaviour
     {
         get
         {
-            if (state != InspectionState.Inspecting || tutorialFinished != null) return null;
+            if (state != InspectionState.Inspecting || supervisorFinished != null) return null;
             return standardResult;
         }
     }
@@ -76,7 +76,7 @@ public class InspectionController : MonoBehaviour
     public void PlayTutorial(Action finished)
     {
         // 督察与普通访客共用按钮和离场流程，但不入队、不计分。
-        tutorialFinished = finished;
+        supervisorFinished = finished;
         currentVisitor = conversations.Supervisor;
         state = InspectionState.OpeningDialogue;
         visitorView.ShowVisitor(currentVisitor);
@@ -84,6 +84,18 @@ public class InspectionController : MonoBehaviour
         if (inspectPermits) group = "D2S";
         else PresentDocuments();
         conversations.PlayOpening(currentVisitor, group, true, PresentDocuments, EnableDecision, Leave);
+    }
+
+    // 抽查与教学共用督察的离场流程。全程不发证、不开放处置按钮、不占下一位访客的名额。
+    public void PlayAudit(InspectionRecord record, Action finished)
+    {
+        if (state != InspectionState.Idle) throw new InvalidOperationException("当前访客尚未离场");
+        supervisorFinished = finished;
+        currentVisitor = conversations.Supervisor;
+        state = InspectionState.ResultDialogue;
+        SetButtons(false);
+        visitorView.ShowVisitor(currentVisitor);
+        conversations.PlayAudit(record, Leave);
     }
 
     public bool BeginInspection(VisitorData visitor, DocumentRules rules)
@@ -102,6 +114,8 @@ public class InspectionController : MonoBehaviour
 
     private void PresentDocuments()
     {
+        if (currentVisitor.storyVisit != null)
+            visitorView.ChangePose(currentVisitor.storyVisit.offeringPortrait);
         if (inspectPermits)
             documentDesk.ShowDocuments(new[] { currentVisitor.identityCard, currentVisitor.entryPermit });
         else
@@ -129,13 +143,15 @@ public class InspectionController : MonoBehaviour
         // 先锁定，再写记录。同一位访客离场前，任何额外点击都会被忽略。
         state = InspectionState.ResultDialogue;
         SetButtons(false);
-        bool isPractice = tutorialFinished != null;
+        bool isPractice = supervisorFinished != null;
         InspectionReason reason = InspectionReason.None;
         if (!isPractice)
         {
             reason = standardResult.firstReason;
             DecisionSubmitted?.Invoke(currentVisitor, decision, standardResult);
         }
+        if (currentVisitor.storyVisit != null)
+            visitorView.ChangePose(currentVisitor.storyVisit.responsePortrait);
         conversations.PlayResponse(decision, isPractice, reason);
     }
 
@@ -154,10 +170,10 @@ public class InspectionController : MonoBehaviour
         currentVisitor = null;
         standardResult = null;
         state = InspectionState.Idle;
-        if (tutorialFinished != null)
+        if (supervisorFinished != null)
         {
-            Action finished = tutorialFinished;
-            tutorialFinished = null;
+            Action finished = supervisorFinished;
+            supervisorFinished = null;
             finished();
             yield break;
         }

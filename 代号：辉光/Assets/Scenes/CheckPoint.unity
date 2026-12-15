@@ -16763,9 +16763,9 @@ MonoBehaviour:
     headTop: 0.002
     headWidth: 0.31
   - portrait: {fileID: 58949993, guid: 19d4e728c4b045b893a89c655ceac563, type: 3}
-    headCenter: 0.38
-    headTop: 0.002
-    headWidth: 0.31
+    headCenter: 0.248
+    headTop: 0.1
+    headWidth: 0.41
   nameStamp: {fileID: 423857353}
   continueArrow: {fileID: 1047994107}
   photoSpace: 120

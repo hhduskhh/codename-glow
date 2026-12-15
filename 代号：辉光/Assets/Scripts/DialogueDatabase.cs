@@ -15,6 +15,7 @@ public static class DialogueOccasion
     public const int WrongRejection = 8;
     public const int Story = 9;
     public const int Tutorial = 10;
+    public const int Audit = 13;
 }
 
 [Serializable]
@@ -31,6 +32,17 @@ public class DialogueLine
     public bool isPause;
     public bool isBranch;
     public DialogueCondition condition;
+
+    // 每次只替换本次抽查的显示文字，不把姓名和判定写回共用表。
+    public DialogueLine ForRecord(InspectionRecord record)
+    {
+        DialogueLine copy = (DialogueLine)MemberwiseClone();
+        copy.text = text.Replace("{访客}", record.visitorName);
+        copy.text = copy.text.Replace("{处置}", InspectionRecord.DecisionText(record.decision));
+        copy.text = copy.text.Replace("{应当}", InspectionRecord.DecisionText(record.expectedDecision));
+        copy.text = copy.text.Replace("{原因}", record.reasons);
+        return copy;
+    }
 }
 
 [Serializable]

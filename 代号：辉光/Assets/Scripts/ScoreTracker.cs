@@ -15,6 +15,18 @@ public class InspectionRecord
     public string reasons;
     public bool isCorrect;
     public int scoreChange;
+
+    // 抽查和收班引用同一行记录，避免两处显示不同的判定。
+    public string DecisionSummary()
+    {
+        return "你选择" + DecisionText(decision) + "，应" + DecisionText(expectedDecision) + "。";
+    }
+
+    public static string DecisionText(InspectionDecision decision)
+    {
+        if (decision == InspectionDecision.Report) return "上报";
+        return decision == InspectionDecision.Approve ? "放行" : "拒绝";
+    }
 }
 
 public class ScoreTracker : MonoBehaviour

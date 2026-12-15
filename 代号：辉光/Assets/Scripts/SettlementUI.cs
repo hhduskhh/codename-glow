@@ -44,9 +44,7 @@ public class SettlementUI : MonoBehaviour
             totalScore += record.scoreChange;
             details.Append(i + 1).Append(". ").Append(record.visitorName)
                 .Append("  ").Append(record.isCorrect ? "正确" : "错误").AppendLine()
-                .Append("你选择").Append(DecisionText(record.decision))
-                .Append("，应").Append(DecisionText(record.expectedDecision))
-                .Append("。").AppendLine(record.reasons);
+                .Append(record.DecisionSummary()).AppendLine(record.reasons);
         }
 
         titleText.text = $"{workdayId}结算";
@@ -56,11 +54,5 @@ public class SettlementUI : MonoBehaviour
         detailsText.text = details.ToString();
         panel.transform.SetAsLastSibling();
         panel.SetActive(true);
-    }
-
-    private string DecisionText(InspectionDecision decision)
-    {
-        if (decision == InspectionDecision.Report) return "上报";
-        return decision == InspectionDecision.Approve ? "放行" : "拒绝";
     }
 }

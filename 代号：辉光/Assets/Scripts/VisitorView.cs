@@ -20,6 +20,12 @@ public class VisitorView : MonoBehaviour
         visitorImage.enabled = visitorImage.sprite != null;
     }
 
+    // 只换窗口动作。背影、红外开关和证件照始终属于同一位访客。
+    public void ChangePose(Sprite portrait)
+    {
+        if (portrait != null) visitorImage.sprite = portrait;
+    }
+
     public void HideVisitor()
     {
         if (monitor != null) monitor.ShowVisitor(null);
