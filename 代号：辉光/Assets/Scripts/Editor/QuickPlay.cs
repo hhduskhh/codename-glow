@@ -171,10 +171,11 @@ internal static class QuickPlay
             return;
         }
 
-        // 玩家自行打开范本时不替他处置，也不点击被盖住的对话框。
+        // 手动核验时允许一直开着范本，处置后照常快进回应。全自动和教学仍等待玩家看完。
         bool viewingSample = line.condition == DialogueCondition.ViewIdentity ||
                              line.condition == DialogueCondition.ViewPermit;
-        if (!viewingSample && GameObject.Find("RulebookPanel"))
+        bool waitForReader = automatic || line.occasion == DialogueOccasion.Tutorial;
+        if (waitForReader && !viewingSample && GameObject.Find("RulebookPanel"))
         {
             Status = "关闭范本后继续";
             return;

@@ -9,8 +9,6 @@ public class RulebookUI : MonoBehaviour
     [SerializeField] private Button closeButton;
     [SerializeField] private DocumentView sampleView;
     [SerializeField] private DocumentRules rules;
-    [SerializeField] private CanvasGroup decisionButtons;
-    private bool savedInteractable;
     private bool isOpen;
     [SerializeField] private Button nextPageButton;
     private bool showingPermit;
@@ -58,14 +56,10 @@ public class RulebookUI : MonoBehaviour
         showingPermit = false;
         hasViewedPermit = false;
         isOpen = true;
-        if (decisionButtons != null)
-        {
-            savedInteractable = decisionButtons.interactable;
-            decisionButtons.interactable = false;
-        }
+        // 范本只供对照。处置按钮的可用状态始终由 InspectionController 管理。
         rulebookPanel.SetActive(true);
         rulebookPanel.transform.SetAsLastSibling();
-        // 转移键盘焦点，防止回车误触背后的处置按钮。
+        // 打开时先选中关闭按钮，避免回车误触上一次选择的处置。
         if (EventSystem.current != null && closeButton != null)
             EventSystem.current.SetSelectedGameObject(closeButton.gameObject);
     }
@@ -75,7 +69,6 @@ public class RulebookUI : MonoBehaviour
         if (!isOpen) return;
         isOpen = false;
         if (rulebookPanel != null) rulebookPanel.SetActive(false);
-        if (decisionButtons != null) decisionButtons.interactable = savedInteractable;
         if (EventSystem.current != null && openButton != null)
             EventSystem.current.SetSelectedGameObject(openButton.gameObject);
         PageClosed?.Invoke(hasViewedPermit);

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-// 只挂在范本纸张 ReferencePage 上，防误触遮挡层不跟着移动。
+// 只拖动范本纸张，纸张外的桌面仍可操作。
 [RequireComponent(typeof(RectTransform))]
 public class RulebookDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {

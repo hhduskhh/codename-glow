@@ -355,6 +355,20 @@ public static class StageFourPlayCheck
                     Require(scores.Records.Count == 0, "练习计分");
                     return;
                 }
+                // 等纸张显示一帧再点击，避免同一帧里刚打开就翻页，UI 还没收到鼠标事件。
+                if (run < 2 && bookStep == 0)
+                {
+                    Click("RulebookButton");
+                    bookStep++;
+                    return;
+                }
+                if (secondDay && bookStep == 1)
+                {
+                    Click("SwitchDocumentPage");
+                    bookStep++;
+                    return;
+                }
+                bookStep = 0;
                 Submit(scores);
                 break;
         }
@@ -396,13 +410,18 @@ public static class StageFourPlayCheck
             {
                 infrared.onClick.Invoke();
                 Require(window.enabled && back.enabled && !heat.enabled && label.text == string.Empty, "未切回普通画面");
-                ButtonNamed("RulebookButton").onClick.Invoke();
-                ButtonNamed("SwitchDocumentPage").onClick.Invoke();
-                Require(GameObject.Find("SampleIdentity").transform.Find("TypeText").GetComponent<TMP_Text>().text == "入境许可证格式示意", "范本翻页失败");
-                Require(!ButtonNamed("ReportButton").IsInteractable(), "范本未挡住上报");
-                ButtonNamed("SwitchDocumentPage").onClick.Invoke();
-                ButtonNamed("CloseRulebook").onClick.Invoke();
             }
+        }
+
+        // 前两轮直接在范本旁点击处置，连同 UI 遮挡一起测。其余轮次保留关着范本的路径。
+        if (run < 2)
+        {
+            Require(GameObject.Find("RulebookPanel") != null, "处置前范本已关闭");
+            if (secondDay)
+                Require(TextOf("SampleIdentity/TypeText") == "入境许可证格式示意", "范本翻页失败");
+            Require(ButtonNamed("ApproveButton").IsInteractable(), "范本禁用了放行");
+            Require(ButtonNamed("RejectButton").IsInteractable(), "范本禁用了拒绝");
+            Require(ButtonNamed("ReportButton").IsInteractable() == secondDay, "范本改变了上报权限");
         }
         string action = "RejectButton";
         if (secondDay) action = Actions[count];
@@ -410,6 +429,15 @@ public static class StageFourPlayCheck
         // 新表在按下拒绝时就选定整组回应，需在点击前固定随机结果。
         if (run == 0 && action == "RejectButton") SetReplySeed(count == 1);
         Click(action);
+        if (run < 2)
+        {
+            Require(scores.Records.Count == count + 1, "打开范本时点击处置未记账");
+            Click("CloseRulebook");
+            Require(!ButtonNamed("ApproveButton").IsInteractable() &&
+                !ButtonNamed("RejectButton").IsInteractable() &&
+                !ButtonNamed("ReportButton").IsInteractable(), "关闭范本后可以重复处置");
+            Debug.Log("GLOW RULEBOOK PASS " + action);
+        }
         InspectionController inspection = UnityEngine.Object.FindObjectOfType<InspectionController>();
         for (int i = 0; i <= count + run; i++)
         {
