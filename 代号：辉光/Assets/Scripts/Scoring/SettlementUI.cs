@@ -13,9 +13,16 @@ public class SettlementUI : MonoBehaviour
     [SerializeField] private Button menuButton;
     [SerializeField] private Button homeButton;
 
+    [SerializeField] private SettlementLedger ledger;
+
     public void Configure(bool lastDay)
     {
         homeButton.gameObject.SetActive(!lastDay);
+        if (ledger != null)
+        {
+            ledger.Configure(lastDay);
+            return;
+        }
         if (lastDay)
         {
             menuButton.GetComponent<RectTransform>().anchoredPosition = new Vector2(-164, -285);
@@ -48,7 +55,9 @@ public class SettlementUI : MonoBehaviour
         details.Insert(0, $"正确 {result.Correct}　错误 {result.Incorrect}　总分 {result.TotalScore}\n\n");
         if (records.Count == 0) details.Append("今日没有完成核验。");
         detailsText.text = details.ToString();
+        if (ledger != null) ledger.Show(result, records);
         panel.transform.SetAsLastSibling();
         panel.SetActive(true);
+        PanelFade.Play(panel);
     }
 }

@@ -19,6 +19,11 @@ public class RulebookUI : MonoBehaviour
     public void Configure(DocumentRules dayRules)
     {
         rules = dayRules;
+        // 第一天只有一页，把关闭按钮移到书页中央。
+        RectTransform close = closeButton.GetComponent<RectTransform>();
+        float center = 355f;
+        if (rules.inspectEntryPermits) center = 180.5f;
+        close.anchoredPosition = new Vector2(center, close.anchoredPosition.y);
         if (nextPageButton != null) nextPageButton.gameObject.SetActive(rules.inspectEntryPermits);
     }
 
@@ -58,6 +63,7 @@ public class RulebookUI : MonoBehaviour
         isOpen = true;
         // 范本只供对照。处置按钮的可用状态始终由 InspectionController 管理。
         rulebookPanel.SetActive(true);
+        PanelFade.Play(rulebookPanel);
         rulebookPanel.transform.SetAsLastSibling();
         // 打开时先选中关闭按钮，避免回车误触上一次选择的处置。
         if (EventSystem.current != null && closeButton != null)

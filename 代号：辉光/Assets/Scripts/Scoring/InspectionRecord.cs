@@ -5,6 +5,8 @@ public class InspectionRecord
 {
     public string visitorId;
     public string visitorName;
+    // 结算使用窗口中的本人，不能从可能伪造的身份证取照片。
+    [NonSerialized] public UnityEngine.Sprite portrait;
     public string workdayId;
     public InspectionDecision decision;
     public InspectionDecision expectedDecision;

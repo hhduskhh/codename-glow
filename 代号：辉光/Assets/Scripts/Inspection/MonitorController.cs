@@ -11,6 +11,7 @@ public class MonitorController : MonoBehaviour
     [SerializeField] private Image silhouette;
     [SerializeField] private TMP_Text screenLabel;
     [SerializeField] private Sprite defaultSilhouette;
+    [SerializeField] private RawImage infraredLamp;
     private VisitorData visitor;
     private bool infraredEnabled;
     private bool infrared;
@@ -45,6 +46,14 @@ public class MonitorController : MonoBehaviour
     {
         bool hasVisitor = visitor != null;
         infraredButton.interactable = infraredEnabled && hasVisitor;
+
+        if (infraredLamp != null)
+        {
+            Color32 lamp = new Color32(107, 112, 107, 255);
+            if (infraredButton.interactable) lamp = new Color32(234, 197, 133, 255);
+            if (infrared) lamp = new Color32(255, 111, 59, 255);
+            infraredLamp.color = lamp;
+        }
 
         // 普通画面居中显示背影，红外画面沿用左侧人像、右侧线索的布局。
         windowImage.enabled = !infrared;

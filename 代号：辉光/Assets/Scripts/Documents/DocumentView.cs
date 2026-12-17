@@ -13,6 +13,30 @@ public class DocumentView : MonoBehaviour
     [SerializeField] private Image photoImage;
     [SerializeField] private Image stampImage;
 
+    [Header("证件与范本共用版式")]
+    [SerializeField] private RawImage paper;
+    [SerializeField] private RawImage strip;
+    [SerializeField] private TMP_Text sealCaption;
+
+    // 按实际证件类型换色，槽位可以复用，不能靠上一次的标题判断。
+    private void SetPrintStyle(bool isPermit)
+    {
+        if (paper == null || strip == null || sealCaption == null) return;
+        if (isPermit)
+        {
+            paper.color = new Color32(255, 240, 222, 255);
+            strip.color = new Color32(120, 60, 45, 255);
+            // 许可证的章号字段自带“审批公章”，相片下只标明身份。
+            sealCaption.text = "持证人";
+        }
+        else
+        {
+            paper.color = new Color32(245, 255, 249, 255);
+            strip.color = new Color32(35, 72, 65, 255);
+            sealCaption.text = "核验章";
+        }
+    }
+
     public void ShowDocument(DocumentData data)
     {
         if (data == null)
@@ -25,6 +49,7 @@ public class DocumentView : MonoBehaviour
             ShowPermit(data);
             return;
         }
+        SetPrintStyle(false);
         SetText(typeText, "居民身份证");
         SetText(nameText, "姓名：" + data.personName);
         SetText(numberText, "编号：" + data.personNumber);
@@ -44,6 +69,7 @@ public class DocumentView : MonoBehaviour
             return;
         }
         ShowDocument(rules.sampleDocument);
+        SetPrintStyle(false);
         SetText(typeText, "身份证格式示意");
         SetText(nameText, "姓名：示例姓名");
         string exampleNumber = rules.numberPrefix;
@@ -80,6 +106,7 @@ public class DocumentView : MonoBehaviour
 
     private void SetPermitFields(string holder, string expiry, string district, string sealId)
     {
+        SetPrintStyle(true);
         SetText(nameText, "持有人：" + holder);
         SetText(numberText, "入境期限：" + expiry);
         SetText(settlementText, "准许城区：" + district);

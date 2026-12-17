@@ -64,33 +64,41 @@ public class DialogueTicket : MonoBehaviour, ITextPreprocessor, IPointerDownHand
 
     private void SetPortrait(Sprite portrait)
     {
-        photo.sprite = portrait;
-        RectTransform rect = photo.rectTransform;
+        FramePortrait(photo, portrait, 93f, 64f, 12f);
+    }
+
+    // 结算和存根共用同一组取景数据，避免为两处分别维护人物偏移。
+    public void FramePortrait(Image target, Sprite portrait, float faceWidth, float center, float top)
+    {
+        target.sprite = portrait;
+        target.preserveAspect = false;
+        RectTransform rect = target.rectTransform;
         for (int i = 0; i < crops.Length; i++)
         {
             PortraitCrop crop = crops[i];
             if (crop == null || crop.portrait != portrait) continue;
 
             // 根据精灵裁切后的宽高换算。让不同原画的头部在相纸里保持相近的大小。
-            float width = 93f / Mathf.Max(crop.headWidth, 0.01f);
+            float width = faceWidth / Mathf.Max(crop.headWidth, 0.01f);
             float height = width * portrait.rect.height / portrait.rect.width;
             rect.sizeDelta = new Vector2(width, height);
-            rect.anchoredPosition = new Vector2(64f - width * crop.headCenter, height * crop.headTop - 12f);
+            rect.anchoredPosition = new Vector2(center - width * crop.headCenter, height * crop.headTop - top);
             return;
         }
 
         // 新立绘没有配置取景时，先完整显示，避免沿用上一位访客的裁切。
-        rect.sizeDelta = new Vector2(128f, 159f);
+        rect.sizeDelta = ((RectTransform)rect.parent).rect.size;
+        target.preserveAspect = true;
         rect.anchoredPosition = Vector2.zero;
     }
 
     // TMP 只用返回值排版，优先在长句中间的标点处换行，保留原始台词。
     public string PreprocessText(string text)
     {
-        if (string.IsNullOrEmpty(text) || text.Length < 29 || text.Contains("\n")) return text;
+        if (string.IsNullOrEmpty(text) || text.Length < 27 || text.Contains("\n")) return text;
         int middle = text.Length / 2;
         int best = -1;
-        for (int i = middle - 7; i < middle + 7; i++)
+        for (int i = middle - 7; i < Mathf.Min(middle + 10, text.Length - 4); i++)
         {
             if ("，。！？；、：".IndexOf(text[i]) < 0) continue;
             if (best < 0 || Mathf.Abs(i - middle) < Mathf.Abs(best - middle)) best = i;
