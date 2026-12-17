@@ -28,3 +28,31 @@ Unity 游戏课程项目，包含游戏源项目及策划文档。
 - `AGENTS.md`：项目开发协作规范。
 
 Unity 缓存、日志和本机配置由 `.gitignore` 排除，打开项目后会按需重新生成。
+
+## 新功能和资源放在哪里
+
+在 Unity 的 Project 窗口打开 `Assets`。先看要改的是行为、配置还是画面。比如给第二天加一名剧情访客，先把立绘放进 `Art/Characters`，再创建外貌数据，最后在 `Data/Cases/DayTwoCases.asset` 的 Story Visits 里指定出场位置、外貌和对白组。
+
+| 要做的事 | 脚本目录（相对 Scripts） | 配置或资源（相对 Assets） |
+| --- | --- | --- |
+| 排班、倒计时、跨天进度 | Workdays | Data/Workdays 工作日，Data/Cases 案例库 |
+| 生成访客、递交证件、显示人物和人数 | Visitors | Data/Visitors/Looks 外貌，Supervisor 督察，DayOne 和 DayTwo 固定名单 |
+| 拖动证件、查看范本 | Documents | Data/Rules 核验标准，Data/Samples 范本与预览数据，Art/Documents 印章等图片 |
+| 放行、拒绝、上报、红外监控 | Inspection | UI/Checkpoint |
+| 对话、教学、存根 | Dialogue | Data/Dialogue 表格与导入结果，UI/DialogueTicket |
+| 记录处理结果、计算得分、显示结算 | Scoring | 结算界面在 Scenes/CheckPoint.unity |
+| 主菜单、回家 | Navigation | Scenes/MainMenu.unity、Scenes/Home.unity |
+| 预览、导表、快速试玩、自动验收 | Preview 放场景预览组件，Editor 下分 Tools、QuickPlay 和 Checks | 自动验收截图放在项目的 Logs 下 |
+
+### 怎样顺着代码读一班工作
+
+1. `WorkdayController` 选择工作日，配置核验规则并播放教学。教学结束后，`VisitorSpawner` 启动当天队列。
+2. `InspectionController` 接收玩家操作，`InspectionEvaluator` 判断证件和身份。工作日控制器收到处置事件后调用 `ScoreTracker`，把结果存成一条 `InspectionRecord`。
+3. `SettlementUI` 汇总本班记录。回家时 `WorkdayProgress` 保留第一天的台账，`HomeController` 读取它。两页都用 `WorkdaySummary` 统计人数、对错和总分。要改每人得几分，先看 `ScoreTracker.RecordDecision`。
+
+### 新增和移动文件
+
+- 新目录和脚本用英文大驼峰，脚本名与主类名一致。按用途命名，例如 `DayThreeCases.asset`。新增一天还需要扩展当前两天的切换逻辑。
+- 第一天沿用 `CheckpointWorkday.asset` 和 `TestRules.asset`。两天的规则都引用 `Data/Samples/SampleIdentity.asset`，请保留这份范本。
+- 改对白请看[导表说明](阶段五开发与验收.md#怎样改对话)。编辑器共用路径在 `Scripts/Editor/ProjectPaths.cs`。只在编辑器使用的工具放入 Editor，场景挂载的组件放在外面。
+- 新字体放 UI/Fonts，保留 TextMesh Pro 自带目录。移动资源优先在 Unity 的 Project 窗口操作，提交时一起提交 .meta。移动后检查按路径加载的工具和文档链接。
