@@ -1426,7 +1426,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  m_Material: {fileID: 2100000, guid: fef312f188d0f4548b2da67390e8a11a, type: 2}
+  m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1434,13 +1434,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 48a5f6c4d6b60fa49b368604cecd1dec, type: 3}
+  m_Texture: {fileID: 2800000, guid: 99095a8ce7bc499483736e7271f881d6, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0.40625
-    y: 0.13194445
-    width: 0.1875
-    height: 0.1875
+    x: 0
+    y: 0
+    width: 1
+    height: 1
 --- !u!222 &448178261
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1466,7 +1466,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -296.25}
-  m_SizeDelta: {x: 360, y: 202.5}
+  m_SizeDelta: {x: 420, y: 217.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &485119966
 GameObject:
