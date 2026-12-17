@@ -14,6 +14,12 @@ public static class StageSixProperties
     private static void CheckDay(string path, bool first)
     {
         WorkdayData day = AssetDatabase.LoadAssetAtPath<WorkdayData>(path);
+        if (first)
+        {
+            var photo = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Characters/PonytailGirlIdentityPhoto.png");
+            Require(photo && day.visitors[0].appearance == photo && day.visitors[0].identityCard.photo == photo &&
+                day.visitors[2].appearance == photo, "单马尾仍使用立绘裁片");
+        }
         string previous = "";
         HashSet<string> orders = new HashSet<string>();
         HashSet<InspectionReason> issues = new HashSet<InspectionReason>();
@@ -32,6 +38,7 @@ public static class StageSixProperties
                 HashSet<string> numbers = new HashSet<string>();
                 HashSet<string> names = new HashSet<string>();
                 string order = "";
+                List<Sprite> faces = new List<Sprite>();
                 int multiple = 0;
                 int reports = 0;
                 int approvals = 0;
@@ -74,6 +81,12 @@ public static class StageSixProperties
                         continue;
                     }
                     Require(string.IsNullOrEmpty(v.storyGroup), "普通人串入剧情");
+                    Require(AssetDatabase.GetAssetPath(v.appearance).EndsWith("IdentityPhoto.png"), "证件照引用了立绘切片");
+                    if (v.identityCard && !result.reasons.Contains("证件照片与本人不符。") && result.firstReason != InspectionReason.Photo)
+                        Require(v.identityCard.photo == v.appearance, "合规照片与本人不符");
+                    int last = faces.LastIndexOf(v.backPlaceholder);
+                    Require(last < 0 || faces.Count - last >= 3, "已有普通外貌还没用完就重复");
+                    faces.Add(v.backPlaceholder);
                     if (order.Length == 0)
                     {
                         Require(v.visitorName != previous, "重开首位普通访客重复");

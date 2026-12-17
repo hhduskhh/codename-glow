@@ -57,6 +57,7 @@ MonoBehaviour:
   appearances:
   - {fileID: 11400000, guid: 2a19de81517c4867b011865de8b909d6, type: 2}
   - {fileID: 11400000, guid: aefe10b6eeca4263b2fc28e3876168a3, type: 2}
+  - {fileID: 11400000, guid: c0e5e8cc7ba7471d932786e6cde844b8, type: 2}
   outsideSettlement: "\u5317\u5CB8\u805A\u5C45\u5730"
   wrongPhoto: {fileID: 21300000, guid: 8eb4d971de8242b6bf543e4860557363, type: 3}
   wrongStamp: {fileID: 21300000, guid: 6f16ffdb9af28ba4a90f92ea56824339, type: 3}

@@ -371,6 +371,12 @@ public static class StageSixPlayCheck
             for (int i = 0; i <= count % 3; i++)
             {
                 button.Enlarge();
+                if (i == 0 && button.name == "IdentityCard" && string.IsNullOrEmpty(v.storyGroup))
+                {
+                    var photo = button.transform.Find("PhotoImage").GetComponent<Image>();
+                    Require(photo.sprite == v.identityCard.photo, "放大后照片错位");
+                    StageFiveEvidence.Capture($"run{round + 1}-{count + 1}-{v.frontPortrait.name}", "Logs/VisitorArt", "ApproveButton");
+                }
                 Require(button.transform.parent != desk && before == holder.text + number.text, "放大后证件内容变动");
                 button.ReturnToDesk();
                 Require(button.transform.parent == desk && before == holder.text + number.text, "归还后证件内容变动");

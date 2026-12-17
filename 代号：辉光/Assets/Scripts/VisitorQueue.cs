@@ -71,14 +71,14 @@ public sealed class VisitorQueue : IDisposable
         if (candidates.Count > 0) selected = candidates[random.Next(candidates.Count)];
 
         ValidateStoryVisits(slots.Length);
-        List<VisitorData> regularLooks = GetRegularAppearances();
-        int pose = random.Next(regularLooks.Count);
+        // 每班先打乱人物顺序，用完所有不同面孔才从头再取，拉开重复出场的间隔。
+        VisitorData[] regularLooks = GetRegularAppearances().ToArray();
+        Shuffle(regularLooks);
         for (int i = 0; i < slots.Length; i++)
         {
             VisitorCase slot = slots[i];
             AddStoryVisits(i);
-            VisitorData visitor = NewVisitor(regularLooks[pose], names[i]);
-            pose = (pose + 1) % regularLooks.Count;
+            VisitorData visitor = NewVisitor(regularLooks[i % regularLooks.Length], names[i]);
             visitor.isImpostor = slot.isImpostor;
             if (slot.fromOutside) visitor.settlement = library.outsideSettlement;
             InspectionReason extra = InspectionReason.None;
@@ -95,20 +95,27 @@ public sealed class VisitorQueue : IDisposable
     private List<VisitorData> GetRegularAppearances()
     {
         List<VisitorData> looks = new List<VisitorData>();
+        // 预留剧情用图。不同动作共用背影或证件照，也只能算一个人。
+        List<VisitorData> used = new List<VisitorData>();
+        if (library.tripletAppearance != null) used.Add(library.tripletAppearance);
+        foreach (StoryVisit story in library.storyVisits) used.Add(story.appearance);
         foreach (VisitorData candidate in library.appearances)
         {
             if (candidate == null) continue;
-            bool reserved = false;
-            foreach (StoryVisit visit in library.storyVisits)
+            bool duplicate = false;
+            foreach (VisitorData person in used)
             {
-                if (candidate.frontPortrait == visit.appearance.frontPortrait ||
-                    (candidate.backPlaceholder != null && candidate.backPlaceholder == visit.appearance.backPlaceholder))
+                if (candidate.frontPortrait == person.frontPortrait ||
+                    (candidate.appearance != null && candidate.appearance == person.appearance) ||
+                    (candidate.backPlaceholder != null && candidate.backPlaceholder == person.backPlaceholder))
                 {
-                    reserved = true;
+                    duplicate = true;
                     break;
                 }
             }
-            if (!reserved) looks.Add(candidate);
+            if (duplicate) continue;
+            looks.Add(candidate);
+            used.Add(candidate);
         }
         if (looks.Count == 0) throw new ArgumentException("当天没有可用的普通访客立绘");
         return looks;
