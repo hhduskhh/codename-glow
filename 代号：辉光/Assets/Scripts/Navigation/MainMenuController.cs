@@ -11,9 +11,8 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Button startButton;
     [SerializeField] private Button optionsButton;
     [SerializeField] private RectTransform mainPage;
-    [SerializeField] private RawImage cursor;
-    [SerializeField] private RawImage daybreak;
-    [SerializeField] private RawImage background;
+    // 原画默认选中“开始”，切到“选项”时才显示第二种高亮。
+    [SerializeField] private RawImage optionsHighlight;
     [SerializeField] private RawImage[] dust;
 
     private AudioSource speaker;
@@ -58,16 +57,13 @@ public class MainMenuController : MonoBehaviour
     // 鼠标悬停和方向键使用同一套 EventSystem 焦点。
     public void Hover(Button button)
     {
-        if (optionsPanel.activeSelf || selection == button.gameObject) return;
+        if (optionsPanel.activeSelf || EventSystem.current.currentSelectedGameObject == button.gameObject) return;
         EventSystem.current.SetSelectedGameObject(button.gameObject);
     }
 
     private void Update()
     {
         float time = Time.unscaledTime;
-        float light = 0.96f + 0.04f * Mathf.Sin(time * 0.5f);
-        background.color = new Color(light, light, light, 1f);
-        daybreak.color = new Color(1f, 0.745f, 0.31f, 0.92f + 0.08f * Mathf.Sin(time));
         Drift(time);
         if (optionsPanel.activeSelf)
         {
@@ -83,9 +79,7 @@ public class MainMenuController : MonoBehaviour
             selection = current;
             speaker.PlayOneShot(tick);
         }
-        RectTransform target = (RectTransform)selection.transform;
-        cursor.rectTransform.anchoredPosition = target.anchoredPosition + Vector2.left * 94f;
-        cursor.enabled = Mathf.Repeat(time, 1.2f) < 0.95f;
+        optionsHighlight.enabled = selection == optionsButton.gameObject;
     }
 
     private void Drift(float time)
@@ -117,6 +111,7 @@ public class MainMenuController : MonoBehaviour
         optionsPanel.SetActive(false);
         mainPage.gameObject.SetActive(true);
         Select(optionsButton.gameObject);
+        optionsHighlight.enabled = true;
     }
 
     public void SetVolume(float volume)
