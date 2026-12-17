@@ -64,7 +64,6 @@ public class DocumentView : MonoBehaviour
         ClearDisplay();
         SetText(typeText, "入境许可证格式示意");
         SetPermitFields("示例姓名", "年-月-日", rules.checkpointDistrict, rules.permitStampId);
-        SetText(validUntilText, "本地免证：" + rules.localSettlement);
         SetImage(photoImage, samplePhoto);
         SetImage(stampImage, rules.permitStamp);
     }

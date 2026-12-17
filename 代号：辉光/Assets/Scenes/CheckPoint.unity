@@ -16630,18 +16630,6 @@ RectTransform:
   m_AnchoredPosition: {x: 140, y: -23.5}
   m_SizeDelta: {x: 142, y: 177}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!225 &964965944
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 964965942}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
 --- !u!1 &1047994106
 GameObject:
   m_ObjectHideFlags: 0
