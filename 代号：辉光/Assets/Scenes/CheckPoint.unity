@@ -16431,6 +16431,26 @@ MonoBehaviour:
     headTop: 0.077
     headWidth: 0.17
     windowFaceWidth: 216
+  - portrait: {fileID: 21300000, guid: afcde0a05a2d479fa2b4b37c66b40b7c, type: 3}
+    headCenter: 0.453
+    headTop: 0.089
+    headWidth: 0.148
+    windowFaceWidth: 238
+  - portrait: {fileID: 21300000, guid: 12893a9b8d8042aeaf38d0df5d1ac9ae, type: 3}
+    headCenter: 0.453
+    headTop: 0.089
+    headWidth: 0.148
+    windowFaceWidth: 238
+  - portrait: {fileID: 21300000, guid: 8e113533e1e041ec9e20d0e95caf7762, type: 3}
+    headCenter: 0.453
+    headTop: 0.089
+    headWidth: 0.148
+    windowFaceWidth: 238
+  - portrait: {fileID: 21300000, guid: 46bd3a26aec848b5b52b8db701c17684, type: 3}
+    headCenter: 0.453
+    headTop: 0.089
+    headWidth: 0.148
+    windowFaceWidth: 238
   nameStamp: {fileID: 423857353}
   continueArrow: {fileID: 1047994107}
   photoSpace: 120
