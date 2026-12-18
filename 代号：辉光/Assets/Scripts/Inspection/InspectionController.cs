@@ -139,6 +139,7 @@ public class InspectionController : MonoBehaviour
     private void SubmitDecision(InspectionDecision decision)
     {
         if (state != InspectionState.Inspecting) return;
+        GameAudio.PlayDecision(decision);
 
         // 先锁定，再写记录。同一位访客离场前，任何额外点击都会被忽略。
         state = InspectionState.ResultDialogue;

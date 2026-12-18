@@ -95,6 +95,7 @@ public class MainMenuController : MonoBehaviour
 
     public void StartGame()
     {
+        GameAudio.PlayStart();
         WorkdayProgress.NewGame();
         SceneManager.LoadScene(gameSceneName);
     }
