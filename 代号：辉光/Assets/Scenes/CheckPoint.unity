@@ -16446,6 +16446,16 @@ MonoBehaviour:
     headTop: 0.089
     headWidth: 0.148
     windowFaceWidth: 238
+  - portrait: {fileID: 21300000, guid: 518601a804eb491ca78cd0adf99bd0ed, type: 3}
+    headCenter: 0.481
+    headTop: 0.016
+    headWidth: 0.155
+    windowFaceWidth: 224
+  - portrait: {fileID: 21300000, guid: 23e2981336bc4e7d8abad377b1172528, type: 3}
+    headCenter: 0.483
+    headTop: 0.064
+    headWidth: 0.268
+    windowFaceWidth: 224
   - portrait: {fileID: 21300000, guid: 46bd3a26aec848b5b52b8db701c17684, type: 3}
     headCenter: 0.453
     headTop: 0.089

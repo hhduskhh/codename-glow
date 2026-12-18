@@ -26,7 +26,7 @@ public class WorkdayController : MonoBehaviour
     [SerializeField] private Button waitForClosing;
     [SerializeField] private VisitorCounter visitorCounter;
 
-    private bool isSecondDay;
+    private bool isLastDay;
     private bool changingScene;
 
     private WorkdayState state;
@@ -37,9 +37,8 @@ public class WorkdayController : MonoBehaviour
 
     private void Start()
     {
-        isSecondDay = (WorkdayProgress.IsSecondDay || testSecondWorkday) && secondWorkday != null;
-        if (isSecondDay) workday = secondWorkday;
-        settlement.Configure(isSecondDay);
+        SelectWorkday();
+        settlement.Configure(isLastDay);
         settlement.RestartButton.onClick.AddListener(Restart);
         settlement.MenuButton.onClick.AddListener(ReturnToMenu);
         settlement.HomeButton.onClick.AddListener(GoHome);
@@ -59,7 +58,23 @@ public class WorkdayController : MonoBehaviour
             dateText.text = workday.rules.currentDate ?? string.Empty;
 
         visitorCounter.TurnOff();
-        inspection.PlayTutorial(StartWorkday);
+        if (workday.hasSupervisorTutorial) inspection.PlayTutorial(StartWorkday);
+        else StartWorkday();
+    }
+
+    private void SelectWorkday()
+    {
+        // 第二天继续使用场景中的绑定，之后沿工作日配置找到本班和下一班。
+        if (testSecondWorkday && WorkdayProgress.DayNumber == 1 && secondWorkday != null)
+            WorkdayProgress.StartNextDay();
+
+        WorkdayData next = secondWorkday;
+        for (int day = 1; day < WorkdayProgress.DayNumber && next != null; day++)
+        {
+            workday = next;
+            next = workday.nextWorkday;
+        }
+        isLastDay = next == null;
     }
 
     private void OnDestroy()
@@ -224,7 +239,6 @@ public class WorkdayController : MonoBehaviour
     private void Restart()
     {
         if (!CanLeave()) return;
-        if (isSecondDay) WorkdayProgress.StartNextDay();
         SceneManager.LoadScene("CheckPoint");
     }
 
@@ -237,7 +251,7 @@ public class WorkdayController : MonoBehaviour
 
     private void GoHome()
     {
-        if (isSecondDay || !CanLeave()) return;
+        if (isLastDay || !CanLeave()) return;
         WorkdayProgress.GoHome(workday.rules.currentDate, scoreTracker.Records);
         SceneManager.LoadScene("Home");
     }

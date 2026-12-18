@@ -17,6 +17,8 @@ public class StoryVisit
 {
     [Min(0), Tooltip("在几名普通访客之后出场。同一位置按列表先后顺序出场。")]
     public int afterRegular;
+    [Tooltip("到点后继续叫到此人之前的访客，保留策划表指定的出场名次。")]
+    public bool keepRankAtClosing;
     public string group;
     public string displayName;
     public VisitorData appearance;

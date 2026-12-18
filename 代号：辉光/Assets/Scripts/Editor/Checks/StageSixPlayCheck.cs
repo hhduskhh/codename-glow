@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using static PlayCheckTools;
 
-// 只点击正式场景的控件，不替换工作日、队列或随机结果。两天各玩两回。
+// 在正式场景复查阶段六的两天名单，两天各玩两回。
 [InitializeOnLoad]
 public static class StageSixPlayCheck
 {
@@ -34,6 +34,7 @@ public static class StageSixPlayCheck
     private static int explanationCount;
     private static InspectionResult pairResult;
     private static DialogueDatabase table;
+    private static WorkdayData fixture;
     private static readonly string[] groups = { "Ta", "Tb", "Tc" };
     private static bool Second => round == 2 || round == 3;
 
@@ -61,6 +62,19 @@ public static class StageSixPlayCheck
         lastClock = null;
         checkedPhase = -1;
         sampleMinutes = -1f;
+        if (fixture != null)
+        {
+            UnityEngine.Object.Destroy(fixture.caseLibrary);
+            UnityEngine.Object.Destroy(fixture);
+            fixture = null;
+        }
+        if (!SessionState.GetBool(Active, false) || scene.name != "CheckPoint") return;
+
+        var work = new SerializedObject(UnityEngine.Object.FindObjectOfType<WorkdayController>());
+        var reference = work.FindProperty(Second ? "secondWorkday" : "workday");
+        fixture = StageSixProperties.CreateFixture((WorkdayData)reference.objectReferenceValue, !Second);
+        reference.objectReferenceValue = fixture;
+        work.ApplyModifiedPropertiesWithoutUndo();
     }
 
     private static void Travel(string name)
@@ -101,7 +115,7 @@ public static class StageSixPlayCheck
             }
             if (scene == "Home")
             {
-                Require(round == 2 && WorkdayProgress.FirstDay.Count == 6, "回家缺少台账");
+                Require(round == 2 && WorkdayProgress.CompletedDay.Count == 6, "回家缺少台账");
                 Require(Label("HomeDate").Contains("2030.06.01") && Label("HomeSummary").Contains("正确判断　　3"), "家中汇总错误");
                 if (++homeFrames < 15) return;
                 var background = GameObject.Find("HomeBackground").GetComponent<Image>();
@@ -117,8 +131,8 @@ public static class StageSixPlayCheck
                 return;
             }
 
-            Require(WorkdayProgress.IsSecondDay == Second, "日期进度错误");
-            Require(WorkdayProgress.FirstDay.Count == (Second ? 6 : 0), "历史记录丢失或混入新游戏");
+            Require(WorkdayProgress.DayNumber == (Second ? 2 : 1), "日期进度错误");
+            Require(WorkdayProgress.CompletedDay.Count == (Second ? 6 : 0), "历史记录丢失或混入新游戏");
             Require(Label("ClockDate") == (Second ? "2030-06-02" : "2030-06-01"), "时钟日期错误");
             string clock = ReadClock();
             Require(lastClock == null || string.CompareOrdinal(clock, lastClock) >= 0,
@@ -164,13 +178,13 @@ public static class StageSixPlayCheck
             }
             if (line.occasion == DialogueOccasion.Audit)
             {
-                Require(Second && count == 6 && Label("Speaker") == "督察" && line.sequence == ++auditLines,
+                Require(Second && count == 6 && Label("Speaker") == "司寇丹" && line.sequence == ++auditLines,
                     "抽查日期、时机或顺序不对");
                 Require(!GameObject.Find("InfraredButton").GetComponent<Button>().IsInteractable(), "抽查仍能对督察使用红外");
             }
             if (line.occasion == DialogueOccasion.Tutorial)
             {
-                string speaker = "督察";
+                string speaker = "司寇丹";
                 if (line.type == "player") speaker = "检查员";
                 Require(Label("Speaker") == speaker, "教学说话人错误 " + line.text);
                 Tutorial(line);

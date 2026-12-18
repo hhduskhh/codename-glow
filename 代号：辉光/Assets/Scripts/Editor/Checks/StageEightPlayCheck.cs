@@ -8,7 +8,7 @@ using UnityEngine.UI;
 using Object = UnityEngine.Object;
 using static PlayCheckTools;
 
-// 前三轮使用第二天正式数据，第四轮用副本验证到点时仍有剧情排队的情况。
+// 自动运行时复查阶段八的旧名单，手动预览使用当前的第二天名单。
 [InitializeOnLoad]
 public static class StageEightPlayCheck
 {
@@ -78,16 +78,24 @@ public static class StageEightPlayCheck
             var work = new SerializedObject(Object.FindObjectOfType<WorkdayController>());
             work.FindProperty("testSecondWorkday").boolValue = true;
             var reference = work.FindProperty("secondWorkday");
+            bool automatic = SessionState.GetBool(Automatic, false);
+            if (automatic && day != null && !EditorUtility.IsPersistent(day))
+            {
+                Object.Destroy(day.caseLibrary);
+                Object.Destroy(day);
+            }
             day = (WorkdayData)reference.objectReferenceValue;
             table = AssetDatabase.LoadAssetAtPath<DialogueDatabase>(ProjectPaths.Dialogue);
-            if (SessionState.GetBool(Automatic, false) && round == 3)
+            if (automatic)
             {
-                day = Object.Instantiate(day);
-                day.caseLibrary = Object.Instantiate(day.caseLibrary);
-                day.durationSeconds = 1f;
-                CheckOrder();
-                day.caseLibrary.storyVisits[1].afterRegular = 3;
+                day = StageSixProperties.CreateFixture(day, false);
                 reference.objectReferenceValue = day;
+                if (round == 3)
+                {
+                    day.durationSeconds = 1f;
+                    CheckOrder();
+                    day.caseLibrary.storyVisits[1].afterRegular = 3;
+                }
             }
             work.ApplyModifiedPropertiesWithoutUndo();
         }

@@ -38,11 +38,17 @@ public class VisitorSpawner : MonoBehaviour
         nextIndex = 0;
     }
 
-    // 到点只保留排定的剧情。已叫到窗口的那一位不在未办理名单中。
+    // 有固定名次的剧情需要保留前面的叫号，避免到点后跳过普通访客导致剧情提前出场。
     public int KeepRemainingStories()
     {
         int write = nextIndex;
-        for (int i = nextIndex; i < visitors.Length; i++)
+        for (int i = visitors.Length - 1; i >= nextIndex; i--)
+        {
+            if (visitors[i]?.storyVisit?.keepRankAtClosing != true) continue;
+            write = i + 1;
+            break;
+        }
+        for (int i = write; i < visitors.Length; i++)
         {
             if (visitors[i] == null || string.IsNullOrEmpty(visitors[i].storyGroup)) continue;
             visitors[write] = visitors[i];

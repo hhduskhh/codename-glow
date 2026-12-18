@@ -138,7 +138,7 @@ internal static class QuickPlay
         if (scene == "Home")
         {
             Status = "在家中，点击「开始下一天」。";
-            if (automatic) Click("NextDayButton", "开始第二天");
+            if (automatic) Click("NextDayButton", "开始第 " + (WorkdayProgress.DayNumber + 1) + " 天");
             return;
         }
         if (scene != "CheckPoint")
@@ -148,12 +148,12 @@ internal static class QuickPlay
         }
         if (GameObject.Find("SettlementPanel"))
         {
-            if (WorkdayProgress.IsSecondDay || !GameObject.Find("GoHomeButton"))
+            if (!GameObject.Find("GoHomeButton"))
             {
-                Stop("已到第二天结算，可重开或返回主菜单。");
+                Stop("已到最后一天结算，可重开或返回主菜单。");
                 return;
             }
-            Status = "第一天结算，可重开或回家。";
+            Status = "本班已结算，可重开或回家。";
             if (automatic) Click("GoHomeButton", "回家");
             return;
         }

@@ -32,7 +32,6 @@ public class DialogueUI : MonoBehaviour
     {
         bool canContinue = line.condition == DialogueCondition.Continue;
         if (line.type == "player") speakerText.text = "检查员";
-        else if (line.occasion == DialogueOccasion.Tutorial || line.occasion == DialogueOccasion.Audit) speakerText.text = "督察";
         else speakerText.text = visitorName;
         lineText.text = line.text;
         lineText.enableAutoSizing = true;

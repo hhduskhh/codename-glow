@@ -49,6 +49,8 @@ public static class StageFourPlayCheck
     private static void ConfigureScene(Scene scene, LoadSceneMode mode)
     {
         if (!SessionState.GetBool(Active, false) || scene.name != "CheckPoint") return;
+        // 每轮单独验收一班，第二天的试玩进度不能带进下一轮的第一天。
+        WorkdayProgress.NewGame();
         SerializedObject settings = new SerializedObject(UnityEngine.Object.FindObjectOfType<WorkdayController>());
         settings.FindProperty("testSecondWorkday").boolValue = secondDay;
         // 缩短工作日副本，让验收实际走挂钟收班，同时保留项目资产的原始时长。

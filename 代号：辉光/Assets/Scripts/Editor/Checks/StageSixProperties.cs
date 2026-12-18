@@ -6,6 +6,47 @@ using UnityEngine;
 
 public static class StageSixProperties
 {
+    // 阶段六、八记录的是当时的两班案例。用运行时副本复查，正式排班可以继续更新。
+    internal static WorkdayData CreateFixture(WorkdayData original, bool first)
+    {
+        WorkdayData day = UnityEngine.Object.Instantiate(original);
+        day.caseLibrary = UnityEngine.Object.Instantiate(original.caseLibrary);
+        day.nextWorkday = null;
+        const string looks = "Assets/Data/Visitors/Looks/";
+        day.caseLibrary.appearances = new[]
+        {
+            AssetDatabase.LoadAssetAtPath<VisitorData>(looks + "RegularLook1.asset"),
+            AssetDatabase.LoadAssetAtPath<VisitorData>(looks + "RegularLook2.asset"),
+            AssetDatabase.LoadAssetAtPath<VisitorData>(looks + "BriefcaseLook.asset")
+        };
+        if (first)
+        {
+            day.caseLibrary.tripletAppearance = day.visitors[1];
+            day.caseLibrary.tripletNames = new[] { "子晤日", "子映月", "子晓星" };
+        }
+        else
+        {
+            StoryVisit daughter = day.caseLibrary.storyVisits[0];
+            var thirdDay = AssetDatabase.LoadAssetAtPath<WorkdayData>("Assets/Data/Workdays/DayThree.asset");
+            StoryVisit frog = System.Array.Find(thirdDay.caseLibrary.storyVisits, visit => visit.group == "Frog");
+            day.caseLibrary.storyVisits = new[]
+            {
+                daughter,
+                new StoryVisit
+                {
+                    group = frog.group,
+                    displayName = frog.displayName,
+                    appearance = frog.appearance,
+                    issue = frog.issue,
+                    isImpostor = frog.isImpostor,
+                    offeringPortrait = frog.offeringPortrait
+                }
+            };
+            daughter.keepRankAtClosing = false;
+        }
+        return day;
+    }
+
     public static void Run()
     {
         CheckDay(ProjectPaths.DayOne, true);
@@ -14,7 +55,20 @@ public static class StageSixProperties
 
     private static void CheckDay(string path, bool first)
     {
-        WorkdayData day = AssetDatabase.LoadAssetAtPath<WorkdayData>(path);
+        WorkdayData day = CreateFixture(AssetDatabase.LoadAssetAtPath<WorkdayData>(path), first);
+        try
+        {
+            CheckCases(day, first);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(day.caseLibrary);
+            UnityEngine.Object.DestroyImmediate(day);
+        }
+    }
+
+    private static void CheckCases(WorkdayData day, bool first)
+    {
         if (first)
         {
             var photo = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Characters/PonytailGirlIdentityPhoto.png");

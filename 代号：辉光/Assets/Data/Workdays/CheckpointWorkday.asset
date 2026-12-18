@@ -22,3 +22,4 @@ MonoBehaviour:
   durationSeconds: 60
   startHour: 8
   endHour: 18
+  hasSupervisorTutorial: 1

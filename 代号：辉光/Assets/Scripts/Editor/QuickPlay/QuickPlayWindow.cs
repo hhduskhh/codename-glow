@@ -41,7 +41,7 @@ public class QuickPlayWindow : EditorWindow
         string title = "从主菜单开始";
         if (playing) title = "从当前进度继续";
         EditorGUILayout.LabelField(title, EditorStyles.boldLabel);
-        EditorGUILayout.HelpBox("两种模式都会快进对话和督察练习。手动核验保留你的选择，全自动按游戏判定跑到第二天结算。", MessageType.Info);
+        EditorGUILayout.HelpBox("两种模式都会快进对话和督察练习。手动核验保留你的选择，全自动按游戏判定跑到最后一天结算。", MessageType.Info);
         EditorGUILayout.BeginHorizontal();
         if (GUILayout.Button("手动核验", GUILayout.Height(32))) QuickPlay.Start(QuickPlay.Mode.ManualDecision);
         if (GUILayout.Button("全自动", GUILayout.Height(32))) QuickPlay.Start(QuickPlay.Mode.Automatic);
@@ -73,8 +73,7 @@ public class QuickPlayWindow : EditorWindow
         DialogueController dialogue = FindObjectOfType<DialogueController>();
         if (dialogue != null)
         {
-            if (WorkdayProgress.IsSecondDay) text += "\n第二天";
-            else text += "\n第一天";
+            text += "\n第 " + WorkdayProgress.DayNumber + " 天";
             ScoreTracker scores = FindObjectOfType<ScoreTracker>();
             VisitorSpawner spawner = FindObjectOfType<VisitorSpawner>();
             if (scores != null) text += "，已办理 " + scores.Records.Count + " 人";

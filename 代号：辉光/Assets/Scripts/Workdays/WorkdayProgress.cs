@@ -4,10 +4,10 @@ using UnityEngine;
 // 场景切换时只保存这一局已经办完的记录，不保留游戏物体或临时证件。
 public static class WorkdayProgress
 {
-    private static readonly List<InspectionRecord> firstDay = new List<InspectionRecord>();
+    private static readonly List<InspectionRecord> completedDay = new List<InspectionRecord>();
     private static readonly Dictionary<string, string> previousNames = new Dictionary<string, string>();
-    public static IReadOnlyList<InspectionRecord> FirstDay => firstDay;
-    public static bool IsSecondDay { get; private set; }
+    public static IReadOnlyList<InspectionRecord> CompletedDay => completedDay;
+    public static int DayNumber { get; private set; } = 1;
     public static string CompletedDate { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -19,21 +19,21 @@ public static class WorkdayProgress
 
     public static void NewGame()
     {
-        firstDay.Clear();
+        completedDay.Clear();
         CompletedDate = "";
-        IsSecondDay = false;
+        DayNumber = 1;
     }
 
     public static void GoHome(string date, IReadOnlyList<InspectionRecord> records)
     {
-        firstDay.Clear();
-        firstDay.AddRange(records);
+        completedDay.Clear();
+        completedDay.AddRange(records);
         CompletedDate = date;
     }
 
     public static void StartNextDay()
     {
-        IsSecondDay = true;
+        DayNumber++;
     }
 
     // 最近的首位普通访客只用来避免马上重复，不影响任何局的得分。

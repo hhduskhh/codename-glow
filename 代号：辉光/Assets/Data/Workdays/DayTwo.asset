@@ -26,3 +26,5 @@ MonoBehaviour:
   durationSeconds: 120
   startHour: 8
   endHour: 18
+  nextWorkday: {fileID: 11400000, guid: 50d3c8b0cce44fcab793d891817eed60, type: 2}
+  hasSupervisorTutorial: 1

@@ -67,7 +67,9 @@ public class DialogueTrigger : MonoBehaviour
         readyToDecide = ready;
         finished = completed;
         reason = InspectionReason.None;
-        PlayGroup(group);
+        string fallbackGroup = null;
+        if (!string.IsNullOrEmpty(storyGroup)) fallbackGroup = "P";
+        PlayGroup(group, fallbackGroup);
     }
 
     public void PlayAudit(InspectionRecord record, Action completed)
@@ -97,8 +99,10 @@ public class DialogueTrigger : MonoBehaviour
         dialogue.Play(lines, supervisor.visitorName, GroupEnded);
     }
 
-    private void PlayGroup(string group)
+    private void PlayGroup(string group, string fallbackGroup = null)
     {
+        // 已排班的角色可以先复用核验对白，之后补同名组即可换成专属台词。
+        if (fallbackGroup != null && database.FindLines(group) == null) group = fallbackGroup;
         DialogueLine[] lines = database.SelectLines(group, submittedDocuments, reason, UnityEngine.Random.value);
         dialogue.Play(lines, visitorName, GroupEnded);
     }
@@ -132,7 +136,7 @@ public class DialogueTrigger : MonoBehaviour
         if (decision == InspectionDecision.Report)
         {
             if (string.IsNullOrEmpty(storyGroup)) PlayGroup("Report");
-            else PlayGroup(storyGroup + "Report");
+            else PlayGroup(storyGroup + "Report", "Report");
             return;
         }
 
@@ -141,7 +145,7 @@ public class DialogueTrigger : MonoBehaviour
         if (isPractice) group = "D1S";
         else if (string.IsNullOrEmpty(group)) group = "P";
         reason = reasonCode;
-        if (decision == InspectionDecision.Approve) PlayGroup(group + "JT");
-        else PlayGroup(group + "JF");
+        if (decision == InspectionDecision.Approve) PlayGroup(group + "JT", "PJT");
+        else PlayGroup(group + "JF", "PJF");
     }
 }

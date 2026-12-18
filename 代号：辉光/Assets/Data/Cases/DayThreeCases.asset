@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0891566771c4cb41a7c4fdcf961415c, type: 3}
+  m_Name: DayThreeCases
+  m_EditorClassIdentifier:
+  slots:
+  - label: "\u5916\u5730\u53CC\u8BC1"
+    fromOutside: 1
+    isImpostor: 0
+    possibilities: 00000000
+  - label: "\u8EAB\u4EFD\u8BC1\u95EE\u9898"
+    fromOutside: 0
+    isImpostor: 0
+    possibilities: 020000000a00000003000000
+  - label: 许可问题
+    fromOutside: 1
+    isImpostor: 0
+    possibilities: 08000000110000000e0000000f00000012000000
+  storyVisits:
+  - afterRegular: 1
+    keepRankAtClosing: 1
+    group: Tb
+    displayName: 子映月
+    appearance: {fileID: 11400000, guid: 84b542c9b0a4a9a49a39cb58124830b5, type: 2}
+    issue: 0
+    isImpostor: 0
+    offeringPortrait: {fileID: 0}
+    responsePortrait: {fileID: 0}
+  - afterRegular: 1
+    keepRankAtClosing: 1
+    group: Family_Mother
+    displayName: 李烟
+    appearance: {fileID: 11400000, guid: aefe10b6eeca4263b2fc28e3876168a3, type: 2}
+    issue: 0
+    isImpostor: 0
+    offeringPortrait: {fileID: 0}
+    responsePortrait: {fileID: 0}
+  - afterRegular: 3
+    keepRankAtClosing: 1
+    group: Faker_Father
+    displayName: 丁替
+    appearance: {fileID: 11400000, guid: 55253a8184784a6a93a8bf9c5b55b5bb, type: 2}
+    issue: 0
+    isImpostor: 1
+    offeringPortrait: {fileID: 0}
+    responsePortrait: {fileID: 0}
+  - afterRegular: 3
+    keepRankAtClosing: 1
+    group: Frog
+    displayName: 奶大蛙
+    appearance: {fileID: 11400000, guid: 3f807927912d4d90985454e71a037b4b, type: 2}
+    issue: 9
+    isImpostor: 1
+    offeringPortrait: {fileID: 58949993, guid: 19d4e728c4b045b893a89c655ceac563, type: 3}
+    responsePortrait: {fileID: 0}
+  additionalCardIssues: 020000000a0000000400000009000000
+  temporaryNames:
+  - "\u6797\u6668"
+  - "\u675C\u5DDD"
+  - "\u8BB8\u5B81"
+  - "\u5468\u5C9A"
+  - "\u6C88\u9752"
+  - "\u9646\u9065"
+  appearances:
+  - {fileID: 11400000, guid: a50fe5acb5d042b98cedca5fe864cf3d, type: 2}
+  - {fileID: 11400000, guid: f47803e2f6d44caaa8b75a80af42e1ba, type: 2}
+  - {fileID: 11400000, guid: addc278836f64dc8a3321bddf0fffe62, type: 2}
+  outsideSettlement: "\u5317\u5CB8\u805A\u5C45\u5730"
+  wrongPhoto: {fileID: 21300000, guid: 6a50feced2ce9f147a73cc330d13ff7a, type: 3}
+  wrongStamp: {fileID: 21300000, guid: 6f16ffdb9af28ba4a90f92ea56824339, type: 3}

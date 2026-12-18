@@ -25,6 +25,7 @@ MonoBehaviour:
     fromOutside: 0
     isImpostor: 0
     possibilities: 010000000400000009000000
+  storyVisits: []
   additionalCardIssues: 020000000a0000000400000009000000
   temporaryNames:
   - "\u6797\u6668"
@@ -34,14 +35,9 @@ MonoBehaviour:
   - "\u6C88\u9752"
   - "\u9646\u9065"
   appearances:
-  - {fileID: 11400000, guid: 2a19de81517c4867b011865de8b909d6, type: 2}
-  - {fileID: 11400000, guid: aefe10b6eeca4263b2fc28e3876168a3, type: 2}
-  - {fileID: 11400000, guid: c0e5e8cc7ba7471d932786e6cde844b8, type: 2}
+  - {fileID: 11400000, guid: a50fe5acb5d042b98cedca5fe864cf3d, type: 2}
+  - {fileID: 11400000, guid: f47803e2f6d44caaa8b75a80af42e1ba, type: 2}
+  - {fileID: 11400000, guid: addc278836f64dc8a3321bddf0fffe62, type: 2}
   outsideSettlement: "\u5317\u5CB8\u805A\u5C45\u5730"
-  wrongPhoto: {fileID: 21300000, guid: 8eb4d971de8242b6bf543e4860557363, type: 3}
+  wrongPhoto: {fileID: 21300000, guid: 6a50feced2ce9f147a73cc330d13ff7a, type: 3}
   wrongStamp: {fileID: 21300000, guid: 6f16ffdb9af28ba4a90f92ea56824339, type: 3}
-  tripletAppearance: {fileID: 11400000, guid: 84b542c9b0a4a9a49a39cb58124830b5, type: 2}
-  tripletNames:
-  - "\u5C0F\u65E5"
-  - "\u5C0F\u6708"
-  - "\u5C0F\u661F"
