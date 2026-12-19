@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   appearance: {fileID: 21300000, guid: 9554ec146a404147b76c59328d0b0795, type: 3}
   frontPortrait: {fileID: 21300000, guid: 518601a804eb491ca78cd0adf99bd0ed, type: 3}
+  backPlaceholder: {fileID: 21300000, guid: 9cc2729422d443fcb6a1a472e20ccd40, type: 3}

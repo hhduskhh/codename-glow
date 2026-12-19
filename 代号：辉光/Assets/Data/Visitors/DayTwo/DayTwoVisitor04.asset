@@ -16,7 +16,7 @@ MonoBehaviour:
   personNumber: HG-0013
   settlement: 北岸聚居地
   visitorName: 周岚
-  appearance: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
+  appearance: {fileID: 21300000, guid: 8eb4d971de8242b6bf543e4860557363, type: 3}
   identityCard: {fileID: 11400000, guid: 9eaff66e200ec9d05f5e84055e3ff58c, type: 2}
   testDescription: 两证持有人不一致
   entryPermit: {fileID: 11400000, guid: 012ee6e2c8fb46f1fde0bfc87ef9338b, type: 2}

@@ -16,7 +16,7 @@ MonoBehaviour:
   personNumber: HG-0014
   settlement: 北岸聚居地
   visitorName: 沈青
-  appearance: {fileID: 2129292711, guid: 55be5939e44f413da9cdbb7e14b5f37f, type: 3}
+  appearance: {fileID: 21300000, guid: 7f39ebdc7e2e416a8367f8f2a6ce57b3, type: 3}
   identityCard: {fileID: 11400000, guid: 960d18f8088d5053319867e7577ea98c, type: 2}
   testDescription: 证件合规、红外双热源
   entryPermit: {fileID: 11400000, guid: 02b8156a1cab101dbe9f9fd1915d4c51, type: 2}

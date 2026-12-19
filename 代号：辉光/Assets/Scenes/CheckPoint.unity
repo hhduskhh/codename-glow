@@ -16111,6 +16111,76 @@ MonoBehaviour:
     headTop: 0.073
     headWidth: 0.176
     windowFaceWidth: 228
+  - portrait: {fileID: 21300000, guid: 8033e9a42204457397cd0cd5d612fa6f, type: 3}
+    headCenter: 0.512
+    headTop: 0.073
+    headWidth: 0.176
+    windowFaceWidth: 228
+  - portrait: {fileID: 21300000, guid: d07d799855644bfb879d92cd0201ee8c, type: 3}
+    headCenter: 0.512
+    headTop: 0.073
+    headWidth: 0.176
+    windowFaceWidth: 228
+  - portrait: {fileID: 21300000, guid: 1ebb1f5ce954497f85ca542170904bb5, type: 3}
+    headCenter: 0.512
+    headTop: 0.073
+    headWidth: 0.176
+    windowFaceWidth: 228
+  - portrait: {fileID: -640588322, guid: efd1a742343f4fc0b5304b14e736d3d7, type: 3}
+    headCenter: 0.503
+    headTop: 0.001
+    headWidth: 0.506
+    windowFaceWidth: 232
+  - portrait: {fileID: -640588322, guid: 2d0ceb21c7a24a8885c7c1031e5f56c5, type: 3}
+    headCenter: 0.503
+    headTop: 0.001
+    headWidth: 0.506
+    windowFaceWidth: 232
+  - portrait: {fileID: -640588322, guid: 620c1f709175486288984886de071011, type: 3}
+    headCenter: 0.503
+    headTop: 0.001
+    headWidth: 0.506
+    windowFaceWidth: 232
+  - portrait: {fileID: -640588322, guid: 02540bcc0cdc4cbf9d580de3d11ea5f6, type: 3}
+    headCenter: 0.503
+    headTop: 0.001
+    headWidth: 0.506
+    windowFaceWidth: 232
+  - portrait: {fileID: -640588322, guid: 5b0092255eda44f79a55ce509836963d, type: 3}
+    headCenter: 0.503
+    headTop: 0.001
+    headWidth: 0.506
+    windowFaceWidth: 232
+  - portrait: {fileID: -640588322, guid: fa1c2663e23e4f7696120cfd094c54bf, type: 3}
+    headCenter: 0.503
+    headTop: 0.001
+    headWidth: 0.506
+    windowFaceWidth: 232
+  - portrait: {fileID: -640588322, guid: 933ba3e40b21493aa6c6e7cb9767d793, type: 3}
+    headCenter: 0.503
+    headTop: 0.001
+    headWidth: 0.506
+    windowFaceWidth: 232
+  - portrait: {fileID: -640588322, guid: d149e63315894b758694b5be0e83a4f9, type: 3}
+    headCenter: 0.503
+    headTop: 0.001
+    headWidth: 0.506
+    windowFaceWidth: 232
+  - portrait: {fileID: -640588322, guid: 95b35df0d6b348dca3047b21e2501281, type: 3}
+    headCenter: 0.503
+    headTop: 0.001
+    headWidth: 0.506
+    windowFaceWidth: 232
+  - portrait: {fileID: -640588322, guid: 5b57576295d642b392b63266b7e8b34f, type: 3}
+    headCenter: 0.503
+    headTop: 0.001
+    headWidth: 0.506
+    windowFaceWidth: 232
+  - portrait: {fileID: -640588322, guid: a678a62b85ac4329972f530406f0352d, type: 3}
+    headCenter: 0.503
+    headTop: 0.001
+    headWidth: 0.506
+    windowFaceWidth: 232
   nameStamp: {fileID: 423857353}
   continueArrow: {fileID: 1047994107}
   photoSpace: 120
