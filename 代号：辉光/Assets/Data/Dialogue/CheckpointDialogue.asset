@@ -1171,7 +1171,7 @@ MonoBehaviour:
       occasion: 9
       reason: -1
       weight: 0
-      text: "\u987A\u4FBF\u95EE\u4E00\u53E5\uFF0C\u60A8\u662F\u4ECA\u5929\u65B0\u4E0A\u4EFB\u7684\u5427\uFF1F"
+      text: "\u987A\u4FBF\u95EE\u4E00\u53E5\uFF0C\u60A8\u662F\u6700\u8FD1\u65B0\u4E0A\u4EFB\u7684\u5427\uFF1F"
       nextGroup:
       isPause: 0
       isBranch: 0
@@ -1182,7 +1182,7 @@ MonoBehaviour:
       occasion: 9
       reason: -1
       weight: 0
-      text: "\u662F\u7684\uFF0C\u7B2C\u4E00\u5929\u5F53\u73ED"
+      text: "\u662F\u7684"
       nextGroup:
       isPause: 0
       isBranch: 0
