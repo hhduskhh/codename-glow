@@ -116,7 +116,7 @@ public static class StageSixPlayCheck
             if (scene == "Home")
             {
                 Require(round == 2 && WorkdayProgress.CompletedDay.Count == 6, "回家缺少台账");
-                Require(Label("HomeDate").Contains("2030.06.01") && Label("HomeSummary").Contains("正确判断　　3"), "家中汇总错误");
+                Require(Label("HomeDate").Contains("2745.06.01") && Label("HomeSummary").Contains("正确判断　　3"), "家中汇总错误");
                 if (++homeFrames < 15) return;
                 var background = GameObject.Find("HomeBackground").GetComponent<Image>();
                 Require(background.isActiveAndEnabled && background.sprite != null, "回家后显示了空背景");
@@ -133,7 +133,7 @@ public static class StageSixPlayCheck
 
             Require(WorkdayProgress.DayNumber == (Second ? 2 : 1), "日期进度错误");
             Require(WorkdayProgress.CompletedDay.Count == (Second ? 6 : 0), "历史记录丢失或混入新游戏");
-            Require(Label("ClockDate") == (Second ? "2030-06-02" : "2030-06-01"), "时钟日期错误");
+            Require(Label("ClockDate") == (Second ? "2745-06-02" : "2745-06-01"), "时钟日期错误");
             string clock = ReadClock();
             Require(lastClock == null || string.CompareOrdinal(clock, lastClock) >= 0,
                 "挂钟倒退 " + lastClock + " → " + clock);

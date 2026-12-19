@@ -76,7 +76,7 @@ public class DocumentView : MonoBehaviour
         for (int i = 0; i < rules.numberDigitCount; i++) exampleNumber += "0";
         SetText(numberText, "编号：" + exampleNumber);
         SetText(settlementText, "居住地：示例居住地");
-        SetText(validUntilText, "有效期至：2031-12-31");
+        SetText(validUntilText, "有效期至：2746-12-31");
         SetText(stampIdText, rules.validStampId);
         SetImage(stampImage, rules.validStamp);
     }

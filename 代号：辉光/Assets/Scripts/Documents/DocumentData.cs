@@ -13,7 +13,7 @@ public class DocumentData : ScriptableObject
     public string permittedDistrict;
     public bool isAltered;
     public Sprite photo;
-    [Tooltip("游戏日期，使用 yyyy-MM-dd，例如 2030-12-31。")]
+    [Tooltip("游戏日期，使用 yyyy-MM-dd，例如 2745-12-31。")]
     public string validUntil;
     public string stampId;
     public Sprite stamp;

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TestRules
   localSettlement: 晨光聚居地
   m_EditorClassIdentifier: 
-  currentDate: 2030-06-01
+  currentDate: 2745-06-01
   expiryDateInclusive: 1
   standardName: "\u8EAB\u4EFD\u8BC1\u683C\u5F0F\u8303\u672C"
   numberPrefix: HG-
