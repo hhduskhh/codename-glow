@@ -15,6 +15,8 @@ public class DialogueTrigger : MonoBehaviour
     private string visitorName;
     private string storyGroup;
     private bool submittedDocuments;
+    private bool motherEnteredToday;
+    private string toolGroup;
     private InspectionReason reason;
     private Action presentDocuments;
     private Action readyToDecide;
@@ -55,13 +57,20 @@ public class DialogueTrigger : MonoBehaviour
     private void InfraredEnabled()
     {
         dialogue.NotifyAction(DialogueCondition.UseInfrared);
+        if (toolGroup == null || dialogue.CurrentLine == null || !dialogue.CurrentLine.isPause) return;
+
+        // 已在等待处置，只替换当前提示，不能再次触发递证或开启处置按钮。
+        dialogue.ShowInspectionHint(database.FindLines(toolGroup)[0]);
+        toolGroup = null;
     }
 
     public void PlayOpening(VisitorData visitor, string group, bool hasDocuments,
         Action showDocuments, Action ready, Action completed)
     {
         visitorName = visitor.visitorName;
-        storyGroup = visitor.storyGroup;
+        toolGroup = null;
+        storyGroup = SelectStoryGroup(visitor.storyGroup);
+        if (!string.IsNullOrEmpty(storyGroup)) group = storyGroup;
         submittedDocuments = hasDocuments;
         presentDocuments = showDocuments;
         readyToDecide = ready;
@@ -70,6 +79,31 @@ public class DialogueTrigger : MonoBehaviour
         string fallbackGroup = null;
         if (!string.IsNullOrEmpty(storyGroup)) fallbackGroup = "P";
         PlayGroup(group, fallbackGroup);
+    }
+
+    // 保留案例库里的角色标识，只在播放时换成工作簿里的对白组。
+    private string SelectStoryGroup(string role)
+    {
+        switch (role)
+        {
+            case "Girl": return "Fd";
+            case "Frog": return "MF";
+            case "LoliFaker":
+                toolGroup = "LFEID";
+                return "LF";
+            case "Family_Mother":
+                if (WorkdayProgress.DaughterEntered) return "FmDA";
+                return "FmDN";
+            case "Faker_Father":
+                toolGroup = "FfEID";
+                if (motherEnteredToday) return "FfFMADA";
+                return "FfFN";
+            case "Family_Father":
+                if (WorkdayProgress.MotherEntered) return "FfMADA";
+                if (WorkdayProgress.DaughterEntered) return "FfMNDA";
+                return "FfN";
+            default: return role;
+        }
     }
 
     public void PlayAudit(InspectionRecord record, Action completed)
@@ -133,9 +167,18 @@ public class DialogueTrigger : MonoBehaviour
 
     public void PlayResponse(InspectionDecision decision, bool isPractice, InspectionReason reasonCode)
     {
+        toolGroup = null;
+        // 假父亲在母亲当天出现，尚未结算，直接看本班的选择。
+        if (storyGroup == "FmDA" || storyGroup == "FmDN")
+            motherEnteredToday = storyGroup == "FmDA" && decision == InspectionDecision.Approve;
+
         if (decision == InspectionDecision.Report)
         {
-            if (string.IsNullOrEmpty(storyGroup)) PlayGroup("Report");
+            if (storyGroup == "LF") PlayGroup("LFFEID");
+            else if (storyGroup == "FfFMADA" || storyGroup == "FfFN") PlayGroup("FfFEID");
+            else if (storyGroup == "MF") PlayGroup("FrogReport", "Report");
+            else if (storyGroup == "Fd") PlayGroup("GirlReport", "Report");
+            else if (string.IsNullOrEmpty(storyGroup)) PlayGroup("Report");
             else PlayGroup(storyGroup + "Report", "Report");
             return;
         }

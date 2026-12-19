@@ -16,7 +16,9 @@ public static class DialogueImporter
     {
         string[] header = { "character", "type", "group", "random",
             "occasion", "reason", "sequence", "text", "nextGroup", "isPause", "isBranch" };
-        List<string[]> rows = ReadTable("Dialog.csv", header);
+        List<string> mainHeader = new List<string>(header);
+        mainHeader.Add("usingTool");
+        List<string[]> rows = ReadTable("Dialog.csv", mainHeader.ToArray());
         rows.AddRange(ReadTable("Supplement.csv", header));
         Dictionary<string, List<DialogueLine>> groups = new Dictionary<string, List<DialogueLine>>();
         foreach (string[] row in rows)
@@ -28,6 +30,8 @@ public static class DialogueImporter
             DialogueLine line = new DialogueLine();
             line.speaker = row[0];
             line.type = row[1];
+            // 以角色列为准，避免把检查员的内心独白显示在访客一侧。
+            if (line.speaker == "Player") line.type = "player";
             if (row[3] != "") line.weight = float.Parse(row[3], CultureInfo.InvariantCulture);
             if (row[4] != "") line.occasion = int.Parse(row[4]);
             if (row[5] != "") line.reason = int.Parse(row[5]);
@@ -36,6 +40,11 @@ public static class DialogueImporter
             line.nextGroup = row[8];
             line.isPause = ReadFlag(row[9]);
             line.isBranch = ReadFlag(row[10]);
+            if (row.Length == 12 && ReadFlag(row[11]))
+            {
+                // 红外旁白显示在核验阶段，玩家看完后仍能直接处置。
+                line.isPause = true;
+            }
             if (line.isPause) line.condition = DialogueCondition.Decide;
             // 相同序号保留表中先后次序，尤其是两种缺证原因和两种随机回应。
             List<DialogueLine> groupLines = groups[group];
@@ -44,12 +53,21 @@ public static class DialogueImporter
             groupLines.Insert(index, line);
         }
 
+        // 家庭对白共用递证开场。拼好后再校验，每条路线只递交一次证件。
+        JoinFamilyOpening(groups, "Fm", "FmDA", "FmDN");
+        JoinFamilyOpening(groups, "FfF", "FfFMADA", "FfFN");
+        JoinFamilyOpening(groups, "Ff", "FfMADA", "FfMNDA", "FfN");
+
+        // 两段拒绝回应沿用了上一组的序号，其中一段在倒数第二句提前标了 END。
+        NormalizeReply(groups["FfMNDAJF"]);
+        NormalizeReply(groups["FfNJF"]);
+
         foreach (string required in new[] { "P", "N", "PJT", "PJF", "Report", "D1S", "D1SJT", "D1SJF", "D2S" })
         {
             if (!groups.ContainsKey(required)) throw new FormatException("缺少对话组 " + required);
         }
 
-        // 教学操作单独配置，保留原表的 11 列。按序号绑定，避免改台词后失效。
+        // 教学操作单独配置，补充表沿用原来的 11 列。按序号绑定，避免改台词后失效。
         foreach (string[] step in ReadTable("TutorialSteps.csv", "group", "sequence", "condition"))
         {
             DialogueCondition action = (DialogueCondition)Enum.Parse(typeof(DialogueCondition), step[2]);
@@ -85,6 +103,30 @@ public static class DialogueImporter
         EditorUtility.SetDirty(database);
         AssetDatabase.SaveAssetIfDirty(database);
         Debug.Log($"已导入 {sequences.Count} 组检查站对话，{rows.Count} 条台词。");
+    }
+
+    private static void JoinFamilyOpening(Dictionary<string, List<DialogueLine>> groups,
+        string opening, params string[] branches)
+    {
+        List<DialogueLine> prefix = groups[opening];
+        prefix[prefix.Count - 1].isBranch = false;
+        foreach (string branch in branches)
+        {
+            List<DialogueLine> lines = groups[branch];
+            lines.InsertRange(0, prefix);
+            for (int i = 0; i < lines.Count; i++) lines[i].sequence = i + 1;
+        }
+        groups.Remove(opening);
+    }
+
+    private static void NormalizeReply(List<DialogueLine> lines)
+    {
+        for (int i = 0; i < lines.Count; i++)
+        {
+            lines[i].sequence = i + 1;
+            lines[i].nextGroup = "";
+        }
+        lines[lines.Count - 1].nextGroup = "END";
     }
 
     private static bool ReadFlag(string value)

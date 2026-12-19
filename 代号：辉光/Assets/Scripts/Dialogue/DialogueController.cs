@@ -49,6 +49,14 @@ public class DialogueController : MonoBehaviour
         if (line.isPause) FinishGroup();
     }
 
+    public void ShowInspectionHint(DialogueLine hint)
+    {
+        if (CurrentLine == null || !CurrentLine.isPause) return;
+        lines = new[] { hint };
+        lineIndex = 0;
+        dialogueUI.ShowLine(hint, visitorName);
+    }
+
     private void ContinueDialogue()
     {
         NotifyAction(DialogueCondition.Continue);

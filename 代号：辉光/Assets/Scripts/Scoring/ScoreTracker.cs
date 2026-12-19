@@ -18,6 +18,7 @@ public class ScoreTracker : MonoBehaviour
         record.workdayId = workdayId;
         record.visitorId = visitor.visitorId;
         record.visitorName = visitor.visitorName;
+        record.storyGroup = visitor.storyGroup;
         record.portrait = visitor.frontPortrait;
         if (record.portrait == null) record.portrait = visitor.appearance;
         record.decision = decision;
