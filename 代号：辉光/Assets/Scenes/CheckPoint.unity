@@ -16096,6 +16096,21 @@ MonoBehaviour:
     headTop: 0.064
     headWidth: 0.268
     windowFaceWidth: 224
+  - portrait: {fileID: 21300000, guid: cb8f6577bcb54f4e8728739140e9f35c, type: 3}
+    headCenter: 0.483
+    headTop: 0.064
+    headWidth: 0.268
+    windowFaceWidth: 224
+  - portrait: {fileID: 21300000, guid: a8fa0c1623554fa4bd33ff231eab4b8d, type: 3}
+    headCenter: 0.483
+    headTop: 0.064
+    headWidth: 0.268
+    windowFaceWidth: 224
+  - portrait: {fileID: 21300000, guid: 3754444293324dcdba283ce156f51a2f, type: 3}
+    headCenter: 0.483
+    headTop: 0.064
+    headWidth: 0.268
+    windowFaceWidth: 224
   - portrait: {fileID: 21300000, guid: 46bd3a26aec848b5b52b8db701c17684, type: 3}
     headCenter: 0.453
     headTop: 0.089
@@ -18681,6 +18696,387 @@ MonoBehaviour:
   visitorImage: {fileID: 181371830}
   ticket: {fileID: 1064610925}
   monitor: {fileID: 2400000014}
+  dialogue: {fileID: 1232774487}
+  fadeSeconds: 0.12
+  expressions:
+  - group: Ta
+    sequence: 0
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: fa1c2663e23e4f7696120cfd094c54bf, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Ta
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 933ba3e40b21493aa6c6e7cb9767d793, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Ta
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 620c1f709175486288984886de071011, type: 3}
+    restingPortrait: {fileID: -640588322, guid: 933ba3e40b21493aa6c6e7cb9767d793, type: 3}
+    holdSeconds: 0.34
+  - group: Ta
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: fa1c2663e23e4f7696120cfd094c54bf, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Ta
+    sequence: 10
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 933ba3e40b21493aa6c6e7cb9767d793, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: TaJT
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: fa1c2663e23e4f7696120cfd094c54bf, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: TaJF
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: fa1c2663e23e4f7696120cfd094c54bf, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tb
+    sequence: 0
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 5b0092255eda44f79a55ce509836963d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tb
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 2d0ceb21c7a24a8885c7c1031e5f56c5, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tb
+    sequence: 3
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: efd1a742343f4fc0b5304b14e736d3d7, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tb
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 02540bcc0cdc4cbf9d580de3d11ea5f6, type: 3}
+    restingPortrait: {fileID: -640588322, guid: 5b0092255eda44f79a55ce509836963d, type: 3}
+    holdSeconds: 0.8
+  - group: Tb
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 5b0092255eda44f79a55ce509836963d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tb
+    sequence: 10
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 2d0ceb21c7a24a8885c7c1031e5f56c5, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tb
+    sequence: 12
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 5b0092255eda44f79a55ce509836963d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tb
+    sequence: 14
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: efd1a742343f4fc0b5304b14e736d3d7, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tb
+    sequence: 15
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 2d0ceb21c7a24a8885c7c1031e5f56c5, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: TbJT
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: efd1a742343f4fc0b5304b14e736d3d7, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: TbJF
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 5b0092255eda44f79a55ce509836963d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: TbJF
+    sequence: 3
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 2d0ceb21c7a24a8885c7c1031e5f56c5, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tc
+    sequence: 0
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 5b57576295d642b392b63266b7e8b34f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tc
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: a678a62b85ac4329972f530406f0352d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tc
+    sequence: 3
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: d149e63315894b758694b5be0e83a4f9, type: 3}
+    restingPortrait: {fileID: -640588322, guid: a678a62b85ac4329972f530406f0352d, type: 3}
+    holdSeconds: 0.8
+  - group: Tc
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 95b35df0d6b348dca3047b21e2501281, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tc
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: a678a62b85ac4329972f530406f0352d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tc
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 5b57576295d642b392b63266b7e8b34f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tc
+    sequence: 9
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: d149e63315894b758694b5be0e83a4f9, type: 3}
+    restingPortrait: {fileID: -640588322, guid: a678a62b85ac4329972f530406f0352d, type: 3}
+    holdSeconds: 1.2
+  - group: Tc
+    sequence: 11
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: a678a62b85ac4329972f530406f0352d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Tc
+    sequence: 13
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 95b35df0d6b348dca3047b21e2501281, type: 3}
+    restingPortrait: {fileID: -640588322, guid: 5b57576295d642b392b63266b7e8b34f, type: 3}
+    holdSeconds: 1.1
+  - group: Tc
+    sequence: 14
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 5b57576295d642b392b63266b7e8b34f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: TcJT
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: a678a62b85ac4329972f530406f0352d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: TcJF
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: -640588322, guid: 5b57576295d642b392b63266b7e8b34f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Fd
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 2117455919, guid: 290faec5d85747809a9f55c2daac1647, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: N
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 23e2981336bc4e7d8abad377b1172528, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a8fa0c1623554fa4bd33ff231eab4b8d, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 23e2981336bc4e7d8abad377b1172528, type: 3}
+    holdSeconds: 0.8
+  - group: N
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 23e2981336bc4e7d8abad377b1172528, type: 3}
+    occasion: 3
+    portrait: {fileID: 21300000, guid: cb8f6577bcb54f4e8728739140e9f35c, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: PJT
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 23e2981336bc4e7d8abad377b1172528, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 23e2981336bc4e7d8abad377b1172528, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: PJT
+    sequence: 2
+    defaultPortrait: {fileID: 21300000, guid: 23e2981336bc4e7d8abad377b1172528, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a8fa0c1623554fa4bd33ff231eab4b8d, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 23e2981336bc4e7d8abad377b1172528, type: 3}
+    holdSeconds: 0.8
+  - group: PJF
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 23e2981336bc4e7d8abad377b1172528, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: cb8f6577bcb54f4e8728739140e9f35c, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: PJF
+    sequence: 2
+    defaultPortrait: {fileID: 21300000, guid: 23e2981336bc4e7d8abad377b1172528, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 3754444293324dcdba283ce156f51a2f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Report
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 23e2981336bc4e7d8abad377b1172528, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: cb8f6577bcb54f4e8728739140e9f35c, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: N
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 12893a9b8d8042aeaf38d0df5d1ac9ae, type: 3}
+    occasion: 3
+    portrait: {fileID: 21300000, guid: 8e113533e1e041ec9e20d0e95caf7762, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: PJT
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 12893a9b8d8042aeaf38d0df5d1ac9ae, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 12893a9b8d8042aeaf38d0df5d1ac9ae, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: PJF
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 12893a9b8d8042aeaf38d0df5d1ac9ae, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8e113533e1e041ec9e20d0e95caf7762, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: PJF
+    sequence: 2
+    defaultPortrait: {fileID: 21300000, guid: 12893a9b8d8042aeaf38d0df5d1ac9ae, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 46bd3a26aec848b5b52b8db701c17684, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 8e113533e1e041ec9e20d0e95caf7762, type: 3}
+    holdSeconds: 0.8
+  - group: PJF
+    sequence: 3
+    defaultPortrait: {fileID: 21300000, guid: 12893a9b8d8042aeaf38d0df5d1ac9ae, type: 3}
+    occasion: 7
+    portrait: {fileID: 21300000, guid: afcde0a05a2d479fa2b4b37c66b40b7c, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: PJF
+    sequence: 2
+    defaultPortrait: {fileID: 21300000, guid: 12893a9b8d8042aeaf38d0df5d1ac9ae, type: 3}
+    occasion: 8
+    portrait: {fileID: 21300000, guid: afcde0a05a2d479fa2b4b37c66b40b7c, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: Report
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 12893a9b8d8042aeaf38d0df5d1ac9ae, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8e113533e1e041ec9e20d0e95caf7762, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: N
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1ebb1f5ce954497f85ca542170904bb5, type: 3}
+    restingPortrait: {fileID: 21300000, guid: b4aa4235bd0f45ff9b268c1b0fb33b4d, type: 3}
+    holdSeconds: 0.8
+  - group: N
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    occasion: 3
+    portrait: {fileID: 21300000, guid: d07d799855644bfb879d92cd0201ee8c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    holdSeconds: 0.8
+  - group: PJT
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: b4aa4235bd0f45ff9b268c1b0fb33b4d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: PJT
+    sequence: 2
+    defaultPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8033e9a42204457397cd0cd5d612fa6f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: PJF
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: PJF
+    sequence: 2
+    defaultPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: d07d799855644bfb879d92cd0201ee8c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    holdSeconds: 0.8
+  - group: PJF
+    sequence: 3
+    defaultPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    occasion: 7
+    portrait: {fileID: 21300000, guid: d07d799855644bfb879d92cd0201ee8c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    holdSeconds: 0.8
+  - group: Report
+    sequence: 1
+    defaultPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
 --- !u!1 &1243841349
 GameObject:
   m_ObjectHideFlags: 0

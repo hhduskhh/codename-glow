@@ -7,6 +7,9 @@ public class DialogueController : MonoBehaviour
 
     private DialogueLine[] lines;
     private int lineIndex;
+    private string currentGroup;
+    // 组名和台词序号一起定位台词，避免修改文案后表情失效。
+    public event Action<string, DialogueLine> LineShown;
     private Action<DialogueLine> onFinished;
     private string visitorName;
     public event Action StoryDocumentsOffered;
@@ -29,8 +32,9 @@ public class DialogueController : MonoBehaviour
         dialogueUI.NextRequested -= ContinueDialogue;
     }
 
-    public void Play(DialogueLine[] newLines, string name, Action<DialogueLine> finished)
+    public void Play(DialogueLine[] newLines, string name, Action<DialogueLine> finished, string group)
     {
+        currentGroup = group;
         lines = newLines;
         visitorName = name;
         lineIndex = 0;
@@ -44,6 +48,7 @@ public class DialogueController : MonoBehaviour
         // 剧情访客在开场第二句递证。处置回应没有暂停句，不能再递一次。
         if (line.occasion == DialogueOccasion.Story && line.sequence == 2 && lines[lines.Length - 1].isPause)
             StoryDocumentsOffered?.Invoke();
+        LineShown?.Invoke(currentGroup, line);
         dialogueUI.ShowLine(line, visitorName);
         // 暂停句保留在屏幕上，交给核验按钮接管输入。
         if (line.isPause) FinishGroup();

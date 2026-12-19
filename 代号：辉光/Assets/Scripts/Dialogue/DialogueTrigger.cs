@@ -130,7 +130,7 @@ public class DialogueTrigger : MonoBehaviour
             for (int i = 0; i < lines.Length; i++) lines[i] = templates[i].ForRecord(record);
         }
         finished = completed;
-        dialogue.Play(lines, supervisor.visitorName, GroupEnded);
+        dialogue.Play(lines, supervisor.visitorName, GroupEnded, group);
     }
 
     private void PlayGroup(string group, string fallbackGroup = null)
@@ -138,7 +138,7 @@ public class DialogueTrigger : MonoBehaviour
         // 已排班的角色可以先复用核验对白，之后补同名组即可换成专属台词。
         if (fallbackGroup != null && database.FindLines(group) == null) group = fallbackGroup;
         DialogueLine[] lines = database.SelectLines(group, submittedDocuments, reason, UnityEngine.Random.value);
-        dialogue.Play(lines, visitorName, GroupEnded);
+        dialogue.Play(lines, visitorName, GroupEnded, group);
     }
 
     private void GroupEnded(DialogueLine line)
@@ -159,7 +159,7 @@ public class DialogueTrigger : MonoBehaviour
         {
             DialogueLine[] reply = database.SelectDocumentReply(line.nextGroup, submittedDocuments);
             if (submittedDocuments) presentDocuments();
-            dialogue.Play(reply, visitorName, GroupEnded);
+            dialogue.Play(reply, visitorName, GroupEnded, line.nextGroup);
             return;
         }
         PlayGroup(line.nextGroup);
