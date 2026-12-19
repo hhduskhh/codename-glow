@@ -32,6 +32,38 @@ internal static class PlayCheckTools
         ExecuteEvents.ExecuteHierarchy(hit, ev, ExecuteEvents.pointerClickHandler);
     }
 
+    internal static void CheckBubbles(DialogueLine line)
+    {
+        Canvas.ForceUpdateCanvases();
+        Button panel = ButtonNamed("DialoguePanel");
+        bool canContinue = line.condition == DialogueCondition.Continue && !line.isPause;
+        Require(panel.IsInteractable() == canContinue && panel.targetGraphic.raycastTarget == canContinue,
+            "对话点击状态错误");
+        string shown = "";
+        int arrows = 0;
+        var occupied = new System.Collections.Generic.List<Rect>();
+        foreach (RectTransform bubble in panel.transform)
+        {
+            if (!bubble.gameObject.activeSelf) continue;
+            if (bubble.name != "Current" && bubble.name != "History") continue;
+            var body = bubble.GetComponentInChildren<TMPro.TMP_Text>();
+            body.ForceMeshUpdate();
+            Require(!body.isTextOverflowing && !body.isTextTruncated, "台词溢出 " + body.text);
+            Rect bounds = bubble.rect;
+            bounds.position += (Vector2)bubble.localPosition;
+            Rect window = ((RectTransform)panel.transform).rect;
+            Require(window.Contains(bounds.min) && window.Contains(bounds.max), "气泡越界 " + body.text);
+            foreach (Rect other in occupied) Require(!other.Overlaps(bounds), "气泡重叠 " + body.text);
+            occupied.Add(bounds);
+            if (bubble.Find("Next").gameObject.activeSelf) arrows++;
+            if (bubble.name != "Current") continue;
+            Require((bubble.anchorMin.x == 0) == (line.type == "player"), "说话人方向错误");
+            shown += body.text;
+        }
+        Require(shown == line.text, "台词不一致 " + shown + " / " + line.text);
+        Require(arrows == (canContinue ? 1 : 0), "继续箭头错误");
+    }
+
     internal static float ReadClockMinutes()
     {
         Transform clock = GameObject.Find("Clock").transform;

@@ -1,10 +1,9 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
+
 using UnityEngine.UI;
 
-// 只处理存根的显示和按压反馈。是否能继续仍由 DialogueUI 和原来的 Button 决定。
-public class DialogueTicket : MonoBehaviour, ITextPreprocessor, IPointerDownHandler, IPointerUpHandler
+// 保留检查窗与结算页共用的人物取景数据。
+public class DialogueTicket : MonoBehaviour
 {
     [System.Serializable]
     private class PortraitCrop
@@ -19,55 +18,7 @@ public class DialogueTicket : MonoBehaviour, ITextPreprocessor, IPointerDownHand
 
     [Header("读取窗口里的本人立绘，证件照有可能是假的")]
     [SerializeField] private Image visitorImage;
-    [SerializeField] private GameObject photoFrame;
-    [SerializeField] private Image photo;
     [SerializeField] private PortraitCrop[] crops = new PortraitCrop[0];
-
-    [Header("存根排版")]
-    [SerializeField] private RectTransform nameStamp;
-    [SerializeField] private RectTransform continueArrow;
-    [SerializeField] private float photoSpace = 120f;
-
-    private RectTransform words;
-    private Vector2 stampPosition;
-    private Vector2 textStart;
-
-    // 记录场景中设置的默认位置，切换说话人时始终从同一位置计算，避免偏移累积。
-    public void Initialize(TMP_Text line)
-    {
-        words = line.rectTransform;
-        stampPosition = nameStamp.anchoredPosition;
-        textStart = words.offsetMin;
-        line.textPreprocessor = this;
-    }
-
-    public void Show(bool isPlayer, bool canContinue)
-    {
-        // 检查员没有访客照。把印章和正文向左移，正文的右边界保持不变。
-        bool showPhoto = !isPlayer && visitorImage != null &&
-                         visitorImage.isActiveAndEnabled && visitorImage.sprite != null;
-        photoFrame.SetActive(showPhoto);
-        float shift = 0f;
-        if (showPhoto)
-        {
-            SetPortrait(visitorImage.sprite);
-        }
-        else
-        {
-            shift = photoSpace;
-        }
-
-        Vector2 offset = Vector2.left * shift;
-        nameStamp.anchoredPosition = stampPosition + offset;
-        words.offsetMin = textStart + offset;
-        continueArrow.gameObject.SetActive(canContinue);
-        continueArrow.localScale = Vector3.one;
-    }
-
-    private void SetPortrait(Sprite portrait)
-    {
-        FramePortrait(photo, portrait, 93f, 64f, 12f);
-    }
 
     // 左窗以头顶和脸部中心对齐。只在换人或换动作时计算，窗口遮罩负责裁掉下半身。
     public void FrameWindowPortrait(Sprite portrait)
@@ -79,7 +30,7 @@ public class DialogueTicket : MonoBehaviour, ITextPreprocessor, IPointerDownHand
         ApplyCrop(visitorImage, portrait, crop, faceWidth, window.rect.width * 0.5f, 36f);
     }
 
-    // 存根、结算和检查窗共用原图的头部位置，各自控制取景大小。
+    // 结算和检查窗共用原图的头部位置，各自控制取景大小。
     public void FramePortrait(Image target, Sprite portrait, float faceWidth, float center, float top)
     {
         ApplyCrop(target, portrait, FindCrop(portrait), faceWidth, center, top);
@@ -115,31 +66,4 @@ public class DialogueTicket : MonoBehaviour, ITextPreprocessor, IPointerDownHand
         rect.anchoredPosition = Vector2.zero;
     }
 
-    // TMP 只用返回值排版，优先在长句中间的标点处换行，保留原始台词。
-    public string PreprocessText(string text)
-    {
-        if (string.IsNullOrEmpty(text) || text.Length < 27 || text.Contains("\n")) return text;
-        int middle = text.Length / 2;
-        int best = -1;
-        for (int i = middle - 7; i < Mathf.Min(middle + 10, text.Length - 4); i++)
-        {
-            if ("，。！？；、：".IndexOf(text[i]) < 0) continue;
-            if (best < 0 || Mathf.Abs(i - middle) < Mathf.Abs(best - middle)) best = i;
-        }
-        if (best < 0) return text;
-        return text.Insert(best + 1, "\n");
-    }
-
-    public void OnPointerDown(PointerEventData eventData)
-    {
-        if (eventData.button == PointerEventData.InputButton.Left)
-        {
-            continueArrow.localScale = Vector3.one * 0.83f;
-        }
-    }
-
-    public void OnPointerUp(PointerEventData eventData)
-    {
-        continueArrow.localScale = Vector3.one;
-    }
 }

@@ -164,9 +164,7 @@ public static class StageSixPlayCheck
             var line = UnityEngine.Object.FindObjectOfType<DialogueController>().CurrentLine;
             if (line == null) return;
             if (WaitingForClock(line)) return;
-            var body = GameObject.Find("Line").GetComponent<TMP_Text>();
-            CheckTicket(line, body);
-            Require(body.text == line.text && !body.isTextOverflowing, "台词溢出 " + line.text);
+            PlayCheckTools.CheckBubbles(line);
             if (round == 0 && count == 0 && line.type == "player") Capture("ticket-inspector");
             if (round == 0 && count == 2 && line.text.Length > 36) Capture("ticket-long");
             if (pairVisit > 0 && count == pairVisit && line.reason >= 0)
@@ -248,34 +246,6 @@ public static class StageSixPlayCheck
         sampleMinutes = -1f;
         checkedPhase = phase;
         return false;
-    }
-
-    private static void CheckTicket(DialogueLine line, TMP_Text body)
-    {
-        var panel = GameObject.Find("DialoguePanel");
-        var button = panel.GetComponent<Button>();
-        bool canContinue = line.condition == DialogueCondition.Continue;
-        var arrow = panel.transform.Find("ContinueArrow");
-        Require(arrow.gameObject.activeSelf == canContinue, "存根继续提示与对白条件不符");
-        var frame = panel.transform.Find("PortraitFrame");
-        var visitor = GameObject.Find("VisitorPhoto").GetComponent<Image>();
-        bool showPhoto = line.type != "player" && visitor.isActiveAndEnabled && visitor.sprite != null;
-        Require(frame.gameObject.activeSelf == showPhoto, "存根照片未随说话人切换");
-        if (showPhoto)
-        {
-            var photo = frame.Find("Crop/Portrait").GetComponent<Image>();
-            Require(photo.sprite == visitor.sprite, "存根应显示窗口中的本人");
-        }
-
-        // 操作提示处也应能点击，核验和教学操作期间则必须让出鼠标。
-        Canvas.ForceUpdateCanvases();
-        var point = new PointerEventData(EventSystem.current);
-        point.position = RectTransformUtility.WorldToScreenPoint(null, panel.transform.Find("DialogueHint").position);
-        var hits = new System.Collections.Generic.List<RaycastResult>();
-        EventSystem.current.RaycastAll(point, hits);
-        bool hit = hits.Count > 0 && hits[0].gameObject.GetComponentInParent<Button>() == button;
-        Require(hit == canContinue, "存根右侧提示点击区域错误");
-        Require(body.textInfo.lineCount <= 2, "存根正文超过两行 " + body.text);
     }
 
     private static void Tutorial(DialogueLine line)

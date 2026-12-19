@@ -119,8 +119,7 @@ public static class StageFourPlayCheck
             Require(!leaving, "未经过空窗口就叫号");
             if (line.occasion == DialogueOccasion.Opening && run == 0 && count == 0)
                 Require(practiceCount == 1 && sawDrag, "首日跳过教学");
-            TMP_Text body = GameObject.Find("Line").GetComponent<TMP_Text>();
-            Require(body.text == line.text && !body.isTextOverflowing, "台词显示错误 " + line.text);
+            PlayCheckTools.CheckBubbles(line);
             Require(TextOf("ClockDate") == activeDay.rules.currentDate, "挂钟与核验日期不同步");
             if (run == 3 && line.reason == 2 && ReadClock() != "18:00") return;
             Require(ButtonNamed("ApproveButton").interactable == line.isPause, "放行按钮状态错误");

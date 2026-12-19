@@ -198,8 +198,7 @@ public static class StageEightPlayCheck
                 return;
             }
             Require(!leaving, "跳过离场");
-            var body = GameObject.Find("Line").GetComponent<TMP_Text>();
-            Require(body.text == line.text && !body.isTextOverflowing, "显示内容有误 " + line.text);
+            PlayCheckTools.CheckBubbles(line);
             if (line.occasion == DialogueOccasion.Audit) CheckAudit(line, scores, front);
             if (line.occasion == DialogueOccasion.Tutorial)
             {
@@ -294,12 +293,7 @@ public static class StageEightPlayCheck
             }
         }
         Require(front.sprite == pose, "动作不对应 " + phase);
-        if (line.type != "player")
-        {
-            var portrait = GameObject.Find("PortraitFrame/Crop/Portrait").GetComponent<Image>();
-            Require(portrait.sprite == pose, "对话照与当前动作不符");
-            if (visit.isImpostor) CheckLaughingCrop(portrait.rectTransform);
-        }
+        if (visit.isImpostor && line.type != "player") CheckLaughingCrop(front.rectTransform);
         Capture(visit.group + "-" + phase);
     }
 
