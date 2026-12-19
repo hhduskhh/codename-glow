@@ -74,6 +74,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a50fe5acb5d042b98cedca5fe864cf3d, type: 2}
   - {fileID: 11400000, guid: f47803e2f6d44caaa8b75a80af42e1ba, type: 2}
   - {fileID: 11400000, guid: addc278836f64dc8a3321bddf0fffe62, type: 2}
+  - {fileID: 11400000, guid: 2b896e23abf54a328286fb4488f25ec5, type: 2}
   outsideSettlement: "\u5317\u5CB8\u805A\u5C45\u5730"
-  wrongPhoto: {fileID: 21300000, guid: 6a50feced2ce9f147a73cc330d13ff7a, type: 3}
+  wrongPhoto: {fileID: 21300000, guid: 9554ec146a404147b76c59328d0b0795, type: 3}
   wrongStamp: {fileID: 21300000, guid: 6f16ffdb9af28ba4a90f92ea56824339, type: 3}

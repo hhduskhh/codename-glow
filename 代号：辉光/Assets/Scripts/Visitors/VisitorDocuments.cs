@@ -69,8 +69,7 @@ public static class VisitorDocuments
                 card.validUntil = expired;
                 break;
             case InspectionReason.Photo:
-                card.photo = library.wrongPhoto;
-                if (card.photo == visitor.appearance) card.photo = library.appearances[0].appearance;
+                card.photo = FindWrongPhoto(visitor, library);
                 break;
             case InspectionReason.MissingStamp:
                 card.stampId = "";
@@ -102,6 +101,21 @@ public static class VisitorDocuments
             default:
                 throw new ArgumentException("案例库中尚未支持的证件问题 " + issue);
         }
+    }
+
+    // 当天指定的错照也可能属于当前访客。改用另一人的证件照，避免生成看不出错误的案例。
+    private static Sprite FindWrongPhoto(VisitorData visitor, VisitorCaseLibrary library)
+    {
+        if (library.wrongPhoto != null && library.wrongPhoto != visitor.appearance)
+            return library.wrongPhoto;
+
+        foreach (VisitorData other in library.appearances)
+        {
+            if (other == null || other.appearance == null) continue;
+            if (other.appearance != visitor.appearance) return other.appearance;
+        }
+
+        throw new InvalidOperationException("错照案例缺少其他人的证件照，请检查案例库 " + library.name);
     }
 
     private static DocumentData NewDocument(VisitorData visitor, DateTime expiry)

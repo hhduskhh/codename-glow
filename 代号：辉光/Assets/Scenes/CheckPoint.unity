@@ -16101,6 +16101,16 @@ MonoBehaviour:
     headTop: 0.089
     headWidth: 0.148
     windowFaceWidth: 238
+  - portrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    headCenter: 0.512
+    headTop: 0.073
+    headWidth: 0.176
+    windowFaceWidth: 228
+  - portrait: {fileID: 21300000, guid: b4aa4235bd0f45ff9b268c1b0fb33b4d, type: 3}
+    headCenter: 0.512
+    headTop: 0.073
+    headWidth: 0.176
+    windowFaceWidth: 228
   nameStamp: {fileID: 423857353}
   continueArrow: {fileID: 1047994107}
   photoSpace: 120

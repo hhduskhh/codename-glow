@@ -1,6 +1,6 @@
 # 代号：辉光
 
-Unity 游戏课程项目，包含游戏源项目及策划文档。
+Unity 游戏课程项目。当前可从主菜单连续试玩四个工作日。
 
 ## 打开项目
 
@@ -19,12 +19,36 @@ Unity 游戏课程项目，包含游戏源项目及策划文档。
 
 工具不会改写访客名单、分数或工作日时长。普通播放默认关闭，构建游戏时不包含试玩窗口。
 
+## 四天试玩流程
+
+从主菜单开局，前三天结算后点「回家」，再点「开始下一天」。下表按完整接待顺序列出。督察教学和抽查不计入正式人数，普通访客的姓名、外貌和证件问题会随机组合。
+
+| 工作日 | 正式接待顺序 | 人数 | 当天要点 |
+|---|---|---:|---|
+| [6 月 1 日](代号：辉光/Assets/Data/Cases/DayOneCases.asset) | 普通访客 3 人 | 3 | 司寇丹先教学。查居民身份证，红外和上报尚未开放。 |
+| [6 月 2 日](代号：辉光/Assets/Data/Cases/DayTwoCases.asset) | 汀荟余 → 子晤日 → 安叙曦 → 普通访客 4 人 | 7 | 司寇丹讲解双证与红外，收班抽查一条记录。安叙曦应上报。 |
+| [6 月 3 日](代号：辉光/Assets/Data/Cases/DayThreeCases.asset) | 普通访客 1 人 → 子映月 → 李烟 → 普通访客 2 人 → 丁替 → 奶大蛙 | 7 | 丁替和奶大蛙应上报。奶大蛙还持有假章证件。 |
+| [6 月 4 日](代号：辉光/Assets/Data/Cases/DayFourCases.asset) | 普通访客 2 人 → 汀易 → 子晓星 | 4 | 汀易是真父亲，子晓星揭晓三胞胎身份。本日结算结束试玩。 |
+
+三姐妹分别在第二、三、四天出现，共用相貌，各持自己的有效身份证。部分特殊 NPC 暂时充当普通访客，跨天可能换名字或换面孔。核验时只对照本次窗口、证件和当日规则。
+
+第一天普通接待时长为 60 秒，其余三天各 120 秒。教学和剧情访客暂停计时。名单办完后可以点「等到下班」。自然到点时先办完当前访客，再保留尚未出场的剧情。勾选 `Keep Rank At Closing` 的剧情访客会连同排在其前面的人一起保留。
+
+第二天起，外地人还要出示入境许可证。普通访客也可能是伪人，证件齐全仍要留意监控中的紫红双热源。第三、四天已能连续游玩，策划案中的货运和检疫规则仍在计划中。
+
+## 访客图片与错照验收
+
+1. 在 `Data/Visitors/Looks` 核对角色的 `Front Portrait`（窗口立绘）、`Back Placeholder`（监控背影）和 `Appearance`（本人证件照）。同一个角色的不同姿势要分别检查。
+2. 在 [CheckPoint 场景](代号：辉光/Assets/Scenes/CheckPoint.unity) 的 `DialogueTicket → Crops` 中，为每张正面立绘设置头部中心、头顶和头宽占原图的比例。窗口、对话头像和结算共用取景数据。紫色短发女孩的常态和微笑图均使用 0.512、0.073、0.176，窗口头宽为 228。
+3. 在当天案例库的 `Wrong Photo` 指定一张正式证件照。抽到照片不符且指定图恰好是本人时，`VisitorDocuments.FindWrongPhoto` 从 `Appearances` 中找另一人的证件照。案例库要提供可替换的不同照片。
+4. 试玩时确认窗口是居中的半身像，对话头像能看清脸，背影与窗口人物对应。遇到错照时，身份证显示另一人，对话头像仍是本人。拒绝后可在结算核对照片不符的记录。
+
 ## 文件说明
 
 - `代号：辉光/Assets`：脚本、场景和游戏资源，保留对应的 `.meta` 文件。
 - `代号：辉光/Packages`：Unity 包依赖配置。
 - `代号：辉光/ProjectSettings`：项目设置。
-- `游戏策划文档 (2).doc`：游戏策划文档。
+- `游戏策划文档 (2).doc` 和阶段开发记录仅在本地保留。
 - `AGENTS.md`：项目开发协作规范。
 
 Unity 缓存、日志和本机配置由 `.gitignore` 排除，打开项目后会按需重新生成。
@@ -40,7 +64,7 @@ Story Visits 的 **After Regular** 填角色前面有几位普通访客。全天
 | 排班、倒计时、跨天进度 | Workdays | Data/Workdays 工作日，Data/Cases 案例库 |
 | 生成访客、递交证件、显示人物和人数 | Visitors | Data/Visitors/Looks 外貌，Supervisor 督察，DayOne 和 DayTwo 固定名单 |
 | 拖动证件、查看范本 | Documents | Data/Rules 核验标准，Data/Samples 范本与预览数据，Art/Documents 印章等图片 |
-| 放行、拒绝、上报、红外监控 | Inspection | UI/Checkpoint |
+| 放行、拒绝、上报、红外监控 | Inspection | UI/Checkpoint、Resources/Infrared.shader |
 | 对话、教学、存根 | Dialogue | Data/Dialogue 表格与导入结果，UI/DialogueTicket |
 | 记录处理结果、计算得分、显示结算 | Scoring | 结算界面在 Scenes/CheckPoint.unity |
 | 主菜单、回家 | Navigation | Scenes/MainMenu.unity、Scenes/Home.unity |
@@ -50,11 +74,11 @@ Story Visits 的 **After Regular** 填角色前面有几位普通访客。全天
 
 1. `WorkdayController` 选择工作日，配置核验规则并播放教学。教学结束后，`VisitorSpawner` 启动当天队列。
 2. `InspectionController` 接收玩家操作，`InspectionEvaluator` 判断证件和身份。工作日控制器收到处置事件后调用 `ScoreTracker`，把结果存成一条 `InspectionRecord`。
-3. `SettlementUI` 汇总本班记录。回家时 `WorkdayProgress` 保留第一天的台账，`HomeController` 读取它。两页都用 `WorkdaySummary` 统计人数、对错和总分。要改每人得几分，先看 `ScoreTracker.RecordDecision`。
+3. `SettlementUI` 汇总本班记录。回家时 `WorkdayProgress` 保留刚结束的那一天的台账，`HomeController` 读取它。两页都用 `WorkdaySummary` 统计人数、对错和总分。要改每人得几分，先看 `ScoreTracker.RecordDecision`。
 
 ### 新增和移动文件
 
 - 新目录和脚本用英文大驼峰，脚本名与主类名一致。按用途命名，例如 `DayThreeCases.asset`。第三天起通过前一天工作日的 Next Workday 字段连接。最后一天留空。
-- 第一天沿用 `CheckpointWorkday.asset` 和 `TestRules.asset`。两天的规则都引用 `Data/Samples/SampleIdentity.asset`，请保留这份范本。
-- 改对白请看[导表说明](阶段五开发与验收.md#怎样改对话)。编辑器共用路径在 `Scripts/Editor/ProjectPaths.cs`。只在编辑器使用的工具放入 Editor，场景挂载的组件放在外面。
+- 第一天沿用 `CheckpointWorkday.asset` 和 `TestRules.asset`。四天的规则都引用 `Data/Samples/SampleIdentity.asset`，请保留这份范本。
+- 改对白请看本地 `阶段五开发与验收.md` 的「怎样改对话」。编辑器共用路径在 `Scripts/Editor/ProjectPaths.cs`。只在编辑器使用的工具放入 Editor，场景挂载的组件放在外面。
 - 新字体放 UI/Fonts，保留 TextMesh Pro 自带目录。移动资源优先在 Unity 的 Project 窗口操作，提交时一起提交 .meta。移动后检查按路径加载的工具和文档链接。
