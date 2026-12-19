@@ -4,6 +4,10 @@ TicketSans.ttf (Noto Sans SC, subset, weight 485)
 TicketSerif.ttf (Noto Serif SC, subset, weight 710)
 © 2017-2023 Adobe (http://www.adobe.com/).
 
+TicketSerif Name Glyphs.ttf (Noto Serif SC 2.002 subset, weight 710)
+Copyright 2017-2023 Adobe (http://www.adobe.com/).
+Subset from https://github.com/notofonts/noto-cjk/tree/Serif2.002/Serif/Variable/TTF/Subset.
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://scripts.sil.org/OFL
