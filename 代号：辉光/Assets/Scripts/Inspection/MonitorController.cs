@@ -17,8 +17,43 @@ public class MonitorController : MonoBehaviour
     private bool infrared;
     public event System.Action InfraredEnabled;
 
-    private void Awake() { infraredButton.onClick.AddListener(ToggleInfrared); }
-    private void OnDestroy() { infraredButton.onClick.RemoveListener(ToggleInfrared); }
+    private Material windowInfrared;
+    private Material portraitInfrared;
+    private Material normalWindow;
+
+    private void Awake()
+    {
+        infraredButton.onClick.AddListener(ToggleInfrared);
+        normalWindow = windowImage.material;
+        Shader shader = Resources.Load<Shader>("Infrared");
+        if (shader == null || !shader.isSupported)
+        {
+            Debug.LogError("红外着色器不可用，保留文字线索。", this);
+            return;
+        }
+
+        // 窗口和人物共用调色逻辑，只有人物材质需要计算热源。
+        windowInfrared = new Material(shader);
+        portraitInfrared = new Material(shader);
+        portraitInfrared.SetFloat("_IsPortrait", 1f);
+        silhouette.material = portraitInfrared;
+        silhouette.color = Color.white;
+        silhouette.rectTransform.anchorMin = backPortrait.rectTransform.anchorMin;
+        silhouette.rectTransform.anchorMax = backPortrait.rectTransform.anchorMax;
+        silhouette.rectTransform.pivot = backPortrait.rectTransform.pivot;
+        silhouette.rectTransform.anchoredPosition = backPortrait.rectTransform.anchoredPosition;
+        silhouette.rectTransform.sizeDelta = new Vector2(285f, 232f);
+        screenLabel.rectTransform.anchoredPosition = new Vector2(0f, 108f);
+        screenLabel.fontSize = 19f;
+        screenLabel.color = new Color32(213, 204, 158, 255);
+    }
+
+    private void OnDestroy()
+    {
+        infraredButton.onClick.RemoveListener(ToggleInfrared);
+        Destroy(windowInfrared);
+        Destroy(portraitInfrared);
+    }
 
     public void Configure(bool enabledForDay)
     {
@@ -55,8 +90,8 @@ public class MonitorController : MonoBehaviour
             infraredLamp.color = lamp;
         }
 
-        // 普通画面居中显示背影，红外画面沿用左侧人像、右侧线索的布局。
-        windowImage.enabled = !infrared;
+        windowImage.material = normalWindow;
+        if (infrared && windowInfrared != null) windowImage.material = windowInfrared;
         backPortrait.enabled = hasVisitor && !infrared;
         silhouette.enabled = infrared;
         screenLabel.text = string.Empty;
@@ -72,10 +107,18 @@ public class MonitorController : MonoBehaviour
         if (backPortrait.sprite == null) backPortrait.sprite = defaultSilhouette;
         if (!infrared) return;
 
-        // 没有专用红外姿势时，用这位访客的背影，避免切换后变成其他人。
-        silhouette.sprite = visitor.infraredPlaceholder;
-        if (silhouette.sprite == null) silhouette.sprite = backPortrait.sprite;
-        screenLabel.text = "红外示意";
-        if (visitor.isImpostor) screenLabel.text += "\n胸腔有两处心脏热源";
+        // 专用姿势中有全身正面图，统一使用背影让胸口与热源的位置对应。
+        silhouette.sprite = backPortrait.sprite;
+        if (portraitInfrared != null && silhouette.sprite != null)
+        {
+            Vector4 bounds = UnityEngine.Sprites.DataUtility.GetOuterUV(silhouette.sprite);
+            portraitInfrared.SetVector("_SpriteUV", bounds);
+            float impostor = 0f;
+            if (visitor.isImpostor) impostor = 1f;
+            portraitInfrared.SetFloat("_IsImpostor", impostor);
+        }
+
+        screenLabel.text = "红外";
+        if (visitor.isImpostor) screenLabel.text += "   两处热源";
     }
 }
