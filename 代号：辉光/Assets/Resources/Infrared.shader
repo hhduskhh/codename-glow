@@ -80,8 +80,11 @@ Shader "Glow/Infrared"
                 float4 pixel = tex2D(_MainTex, input.uv);
                 // 项目使用线性空间。先按显示色调色，输出时再转回线性空间。
                 float value = dot(LinearToGammaSpace(pixel.rgb), float3(0.299, 0.587, 0.114));
-                float3 color = lerp(float3(0.04, 0.17, 0.18), float3(0.40, 0.65, 0.63), value);
-                color = lerp(color, float3(0.85, 0.81, 0.60), smoothstep(0.58, 1.0, value) * 0.66);
+                // 暗部保留冷绿，中间调增加黄绿，亮部逐渐靠近窗口外的雾色。
+                float3 shadow = float3(0.078, 0.18, 0.18);
+                float3 light = float3(0.48, 0.67, 0.61);
+                float3 color = lerp(shadow, light, value);
+                color = lerp(color, float3(0.85, 0.81, 0.58), smoothstep(0.58, 1.0, value) * 0.66);
                 if (_IsPortrait > 0.5)
                 {
                     // 图集中的每张背影都要单独换算到 0～1，否则热源会随切片偏移。
@@ -90,7 +93,8 @@ Shader "Glow/Infrared"
                 }
                 else
                 {
-                    color = color * float3(0.57, 0.86, 0.84);
+                    // 玻璃颗粒与暗角会叠加暖色，单独压暗窗口，避免人物和背景混在一起。
+                    color *= float3(0.767, 0.86, 0.824);
                 }
                 return float4(GammaToLinearSpace(saturate(color)), pixel.a * input.alpha);
             }
