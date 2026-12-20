@@ -32,6 +32,10 @@ public class StoryVisit
     [Tooltip("仅对需要上报的剧情伪人生效。未指定真身时直接用当前立绘袭击。")]
     public bool attacksOnMistake;
     public Sprite attackPortrait;
+    [Tooltip("脸部中心在袭击立绘中的比例位置，从左下角起算。")]
+    public Vector2 attackFaceCenter;
+    [Range(0, 1), Tooltip("贴脸时画面高度占原立绘高度的比例。为 0 时沿用检查站默认取景。")]
+    public float attackFaceHeight;
     public bool fromOutside;
     public LuggageType luggageType;
     public ItemVisibility itemVisibility;

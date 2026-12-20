@@ -53,6 +53,10 @@ MonoBehaviour:
   - afterRegular: 3
     keepRankAtClosing: 1
     group: Faker_Father
+    attacksOnMistake: 1
+    attackPortrait: {fileID: 21300000, guid: 2904b220200649b2959e615ad919aee0, type: 3}
+    attackFaceCenter: {x: 0.468, y: 0.848}
+    attackFaceHeight: 0.115
     displayName: 丁替
     appearance: {fileID: 11400000, guid: 55253a8184784a6a93a8bf9c5b55b5bb, type: 2}
     issue: 0
@@ -62,6 +66,10 @@ MonoBehaviour:
   - afterRegular: 3
     keepRankAtClosing: 1
     group: Frog
+    attacksOnMistake: 1
+    attackPortrait: {fileID: 58949993, guid: 19d4e728c4b045b893a89c655ceac563, type: 3}
+    attackFaceCenter: {x: 0.256, y: 0.784}
+    attackFaceHeight: 0.178
     fromOutside: 1
     luggageType: 2
     additionalIssue: 27

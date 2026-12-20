@@ -86,16 +86,18 @@ public class DialogueDatabase : ScriptableObject
         throw new ArgumentException("缺少递证回应 " + occasion);
     }
 
-    private static DialogueLine[] SelectAttackLines(DialogueLine[] lines)
+    public static DialogueLine[] SelectAttackLines(DialogueLine[] lines)
     {
         // 安叙曦的两条演出提示由画面表现。拒绝分支在异变提示后还有一句威胁，不能提前结束。
         List<DialogueLine> spoken = new List<DialogueLine>();
         foreach (DialogueLine line in lines)
         {
             if (line.text == "（异变突生）" || line.text == "（视线渐渐染上红色）") continue;
+            // 丁替和奶大蛙的演出说明不作为角色发言，保留包含动作的实际台词。
+            if (line.text == "（待检人的面部渐渐发生扭曲）" || line.text == "（你应该将其上报异常）") continue;
             spoken.Add(line);
         }
-        if (spoken.Count == 0) throw new ArgumentException("缺少安叙曦处置对白");
+        if (spoken.Count == 0) throw new ArgumentException("缺少袭击前的处置对白");
         int last = spoken.Count - 1;
         spoken[last] = spoken[last].AsEnding();
         return spoken.ToArray();
@@ -106,7 +108,6 @@ public class DialogueDatabase : ScriptableObject
     {
         DialogueLine[] lines = FindLines(group);
         if (lines == null) throw new ArgumentException("找不到对话组 " + group);
-        if (group == "LFJT" || group == "LFJF") return SelectAttackLines(lines);
         if (group != "PJF") return lines;
 
         List<DialogueLine> selected = new List<DialogueLine>();

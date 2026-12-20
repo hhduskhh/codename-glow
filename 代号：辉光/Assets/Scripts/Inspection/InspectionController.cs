@@ -190,7 +190,7 @@ public class InspectionController : MonoBehaviour
         state = InspectionState.Dead;
         Sprite attacker = currentVisitor.storyVisit.attackPortrait;
         Image portrait = visitorView.RevealAttacker(attacker);
-        AttackSequence.Play(attack, portrait, attacker != null, approveButton);
+        AttackSequence.Play(attack, portrait, currentVisitor.storyVisit, approveButton);
     }
 
     private void Leave()

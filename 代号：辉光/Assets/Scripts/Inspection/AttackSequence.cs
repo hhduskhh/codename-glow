@@ -67,10 +67,12 @@ public class AttackSequence : MonoBehaviour
     private RawImage interference;
     private RawImage ending;
     private Image face;
+    private Vector2 faceCenter;
+    private float faceHeight;
     private EventSystem input;
     private bool navigation;
 
-    public static void Play(AttackSettings settings, Image portrait, bool reveal, Button sample)
+    public static void Play(AttackSettings settings, Image portrait, StoryVisit visit, Button sample)
     {
         GameObject root = new GameObject("Attack", typeof(Canvas), typeof(GraphicRaycaster));
         Canvas canvas = root.GetComponent<Canvas>();
@@ -78,7 +80,15 @@ public class AttackSequence : MonoBehaviour
         canvas.sortingOrder = 30000;
         AttackSequence sequence = root.AddComponent<AttackSequence>();
         sequence.settings = settings;
-        sequence.StartCoroutine(sequence.Perform(portrait, reveal, sample));
+        // 每位访客的脸在图上的位置不同。只给本次演出取值，避免改动共用参数。
+        sequence.faceCenter = settings.faceCenter;
+        sequence.faceHeight = settings.faceHeight;
+        if (visit.attackFaceHeight > 0f)
+        {
+            sequence.faceCenter = visit.attackFaceCenter;
+            sequence.faceHeight = visit.attackFaceHeight;
+        }
+        sequence.StartCoroutine(sequence.Perform(portrait, visit.attackPortrait != null, sample));
     }
 
     private RawImage Layer(string name, Color color)
@@ -186,15 +196,15 @@ public class AttackSequence : MonoBehaviour
         Vector3[] corners = new Vector3[4];
         portrait.rectTransform.GetWorldCorners(corners);
         Vector2 size = corners[2] - corners[0];
-        Vector2 start = (Vector2)corners[0] + Vector2.Scale(size, settings.faceCenter);
+        Vector2 start = (Vector2)corners[0] + Vector2.Scale(size, faceCenter);
         face = new GameObject("Face", typeof(Image)).GetComponent<Image>();
         face.sprite = portrait.sprite;
         portrait.enabled = false;
         RectTransform rect = face.rectTransform;
         rect.SetParent(transform, false);
-        rect.pivot = settings.faceCenter;
+        rect.pivot = faceCenter;
         rect.sizeDelta = size;
-        float zoom = Screen.height / Mathf.Max(1f, size.y * settings.faceHeight);
+        float zoom = Screen.height / Mathf.Max(1f, size.y * faceHeight);
         Vector2 center = new Vector2(Screen.width, Screen.height) * 0.5f;
         float progress = 0f;
         while (true)

@@ -174,11 +174,12 @@ public class DialogueTrigger : MonoBehaviour
         dialogue.Play(lines.ToArray(), supervisor.visitorName, GroupEnded, "FinalAudit");
     }
 
-    private void PlayGroup(string group, string fallbackGroup = null, string explanation = null)
+    private void PlayGroup(string group, string fallbackGroup = null, string explanation = null, bool beforeAttack = false)
     {
         // 已排班的角色可以先复用核验对白，之后补同名组即可换成专属台词。
         if (fallbackGroup != null && database.FindLines(group) == null) group = fallbackGroup;
         DialogueLine[] lines = database.SelectLines(group, submittedDocuments, reason, UnityEngine.Random.value, explanation);
+        if (beforeAttack) lines = DialogueDatabase.SelectAttackLines(lines);
         dialogue.Play(lines, visitorName, GroupEnded, group);
     }
 
@@ -210,11 +211,11 @@ public class DialogueTrigger : MonoBehaviour
     {
         // 用袭击替换正常离场回调，最后一次点击仍由对话系统处理。
         finished = attack;
-        PlayResponse(decision, false, InspectionReason.None);
+        PlayResponse(decision, false, InspectionReason.None, beforeAttack: true);
     }
 
     public void PlayResponse(InspectionDecision decision, bool isPractice, InspectionReason reasonCode,
-        string explanation = null)
+        string explanation = null, bool beforeAttack = false)
     {
         toolGroup = null;
         // 假父亲在母亲当天出现，尚未结算，直接看本班的选择。
@@ -237,7 +238,7 @@ public class DialogueTrigger : MonoBehaviour
         if (isPractice) group = "D1S";
         else if (string.IsNullOrEmpty(group)) group = "P";
         reason = reasonCode;
-        if (decision == InspectionDecision.Approve) PlayGroup(group + "JT", "PJT");
-        else PlayGroup(group + "JF", "PJF", explanation);
+        if (decision == InspectionDecision.Approve) PlayGroup(group + "JT", "PJT", beforeAttack: beforeAttack);
+        else PlayGroup(group + "JF", "PJF", explanation, beforeAttack);
     }
 }
