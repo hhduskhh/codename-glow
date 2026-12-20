@@ -129,7 +129,12 @@ public class AttackSequence : MonoBehaviour
         interference.enabled = false;
         shade.color = Color.black;
         effects.Stop();
-        PlaySound(settings.fall);
+        // 倒地声的尾音可能长于黑屏，单独播放，避免切换白噪声时被 Stop 截断。
+        if (settings.fall.clip != null)
+        {
+            AudioSource fallSource = gameObject.AddComponent<AudioSource>();
+            fallSource.PlayOneShot(settings.fall.clip, settings.fall.volume);
+        }
         yield return new WaitForSeconds(settings.blackSeconds);
         yield return FadeEnding(end);
         ShowRestart(sample);

@@ -206,6 +206,13 @@ public class DialogueTrigger : MonoBehaviour
         PlayGroup(line.nextGroup);
     }
 
+    public void PlayAttackResponse(InspectionDecision decision, Action attack)
+    {
+        // 用袭击替换正常离场回调，最后一次点击仍由对话系统处理。
+        finished = attack;
+        PlayResponse(decision, false, InspectionReason.None);
+    }
+
     public void PlayResponse(InspectionDecision decision, bool isPractice, InspectionReason reasonCode,
         string explanation = null)
     {

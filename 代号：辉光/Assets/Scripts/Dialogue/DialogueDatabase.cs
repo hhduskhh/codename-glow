@@ -33,6 +33,14 @@ public class DialogueLine
     public bool isBranch;
     public DialogueCondition condition;
 
+    public DialogueLine AsEnding()
+    {
+        // 对话数据会跨局复用，不能直接改表中的跳转目标。
+        DialogueLine copy = (DialogueLine)MemberwiseClone();
+        copy.nextGroup = "END";
+        return copy;
+    }
+
     // 每次只替换本次抽查的显示文字，不把姓名和判定写回共用表。
     public DialogueLine ForRecord(InspectionRecord record)
     {
@@ -78,11 +86,27 @@ public class DialogueDatabase : ScriptableObject
         throw new ArgumentException("缺少递证回应 " + occasion);
     }
 
+    private static DialogueLine[] SelectAttackLines(DialogueLine[] lines)
+    {
+        // 安叙曦的两条演出提示由画面表现。拒绝分支在异变提示后还有一句威胁，不能提前结束。
+        List<DialogueLine> spoken = new List<DialogueLine>();
+        foreach (DialogueLine line in lines)
+        {
+            if (line.text == "（异变突生）" || line.text == "（视线渐渐染上红色）") continue;
+            spoken.Add(line);
+        }
+        if (spoken.Count == 0) throw new ArgumentException("缺少安叙曦处置对白");
+        int last = spoken.Count - 1;
+        spoken[last] = spoken[last].AsEnding();
+        return spoken.ToArray();
+    }
+
     public DialogueLine[] SelectLines(string group, bool hasDocuments, InspectionReason reason, float roll,
         string explanation = null)
     {
         DialogueLine[] lines = FindLines(group);
         if (lines == null) throw new ArgumentException("找不到对话组 " + group);
+        if (group == "LFJT" || group == "LFJF") return SelectAttackLines(lines);
         if (group != "PJF") return lines;
 
         List<DialogueLine> selected = new List<DialogueLine>();

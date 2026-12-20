@@ -157,22 +157,21 @@ public class InspectionController : MonoBehaviour
     private void SubmitDecision(InspectionDecision decision)
     {
         if (state != InspectionState.Inspecting) return;
-        // 死亡不走普通判定、记账和离场流程，避免下一位访客在演出中进场。
-        StoryVisit visit = currentVisitor.storyVisit;
-        if (supervisorFinished == null && visit != null && visit.attacksOnMistake &&
-            standardResult.shouldReport && decision != InspectionDecision.Report)
-        {
-            state = InspectionState.Dead;
-            Image portrait = visitorView.RevealAttacker(visit.attackPortrait);
-            AttackSequence.Play(attack, portrait, visit.attackPortrait != null, approveButton);
-            return;
-        }
         GameAudio.PlayDecision(decision);
 
         // 先锁定，再写记录。同一位访客离场前，任何额外点击都会被忽略。
         state = InspectionState.ResultDialogue;
         SetButtons(false);
         bool isPractice = supervisorFinished != null;
+        // 误判仍要听完处置对白。等待期间沿用对话状态，不记账、不离场。
+        StoryVisit visit = currentVisitor.storyVisit;
+        if (!isPractice && visit != null && visit.attacksOnMistake &&
+            standardResult.shouldReport && decision != InspectionDecision.Report)
+        {
+            conversations.PlayAttackResponse(decision, BeginAttack);
+            return;
+        }
+
         InspectionReason reason = InspectionReason.None;
         string explanation = null;
         if (!isPractice)
@@ -184,6 +183,14 @@ public class InspectionController : MonoBehaviour
         if (currentVisitor.storyVisit != null)
             visitorView.ChangePose(currentVisitor.storyVisit.responsePortrait);
         conversations.PlayResponse(decision, isPractice, reason, explanation);
+    }
+
+    private void BeginAttack()
+    {
+        state = InspectionState.Dead;
+        Sprite attacker = currentVisitor.storyVisit.attackPortrait;
+        Image portrait = visitorView.RevealAttacker(attacker);
+        AttackSequence.Play(attack, portrait, attacker != null, approveButton);
     }
 
     private void Leave()
