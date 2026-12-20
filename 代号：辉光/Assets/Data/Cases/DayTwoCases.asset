@@ -52,6 +52,8 @@ MonoBehaviour:
   - afterRegular: 0
     keepRankAtClosing: 1
     group: LoliFaker
+    attacksOnMistake: 1
+    attackPortrait: {fileID: 21300000, guid: 71399f16657e4300baeb2f644600a923, type: 3}
     displayName: 安叙曦
     appearance: {fileID: 11400000, guid: 8bdd531bb1da4ecaa806080f14113d76, type: 2}
     issue: 0

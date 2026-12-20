@@ -167,6 +167,14 @@ public class VisitorView : MonoBehaviour
         else visitorImage.sprite = portrait;
     }
 
+    // 停止眨眼和旧图淡出，保证真身不会被未结束的表情协程换回去。
+    public Image RevealAttacker(Sprite portrait)
+    {
+        StopPose();
+        if (portrait != null) SetPortrait(portrait);
+        return visitorImage;
+    }
+
     public void HideVisitor()
     {
         StopPose();

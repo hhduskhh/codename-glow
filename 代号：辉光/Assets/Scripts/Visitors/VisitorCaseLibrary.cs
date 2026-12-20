@@ -29,6 +29,9 @@ public class StoryVisit
     public InspectionReason issue;
     public InspectionReason additionalIssue;
     public bool isImpostor;
+    [Tooltip("仅对需要上报的剧情伪人生效。未指定真身时直接用当前立绘袭击。")]
+    public bool attacksOnMistake;
+    public Sprite attackPortrait;
     public bool fromOutside;
     public LuggageType luggageType;
     public ItemVisibility itemVisibility;

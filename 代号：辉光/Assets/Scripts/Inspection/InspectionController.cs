@@ -5,7 +5,10 @@ using UnityEngine.UI;
 
 public class InspectionController : MonoBehaviour
 {
-    private enum InspectionState { Idle, OpeningDialogue, Inspecting, ResultDialogue, Leaving }
+    private enum InspectionState { Idle, OpeningDialogue, Inspecting, ResultDialogue, Leaving, Dead }
+
+    [SerializeField] private AttackSettings attack = new AttackSettings();
+    public bool IsDead => state == InspectionState.Dead;
 
     [SerializeField] private DocumentDesk documentDesk;
     [SerializeField] private VisitorView visitorView;
@@ -154,6 +157,16 @@ public class InspectionController : MonoBehaviour
     private void SubmitDecision(InspectionDecision decision)
     {
         if (state != InspectionState.Inspecting) return;
+        // 死亡不走普通判定、记账和离场流程，避免下一位访客在演出中进场。
+        StoryVisit visit = currentVisitor.storyVisit;
+        if (supervisorFinished == null && visit != null && visit.attacksOnMistake &&
+            standardResult.shouldReport && decision != InspectionDecision.Report)
+        {
+            state = InspectionState.Dead;
+            Image portrait = visitorView.RevealAttacker(visit.attackPortrait);
+            AttackSequence.Play(attack, portrait, visit.attackPortrait != null, approveButton);
+            return;
+        }
         GameAudio.PlayDecision(decision);
 
         // 先锁定，再写记录。同一位访客离场前，任何额外点击都会被忽略。

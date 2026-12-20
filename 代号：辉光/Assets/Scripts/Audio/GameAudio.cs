@@ -65,6 +65,11 @@ public class GameAudio : MonoBehaviour
         reportClip = Resources.Load<AudioClip>("Audio/Report");
     }
 
+    public void SetMusicLevel(float fraction)
+    {
+        musicSource.volume = BackgroundVolume * Mathf.Clamp01(fraction);
+    }
+
     private void OnDestroy()
     {
         if (Instance == this) Instance = null;

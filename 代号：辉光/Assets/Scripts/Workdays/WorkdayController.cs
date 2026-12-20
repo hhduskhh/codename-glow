@@ -118,7 +118,7 @@ public class WorkdayController : MonoBehaviour
 
     private void Update()
     {
-        if (state != WorkdayState.Working) return;
+        if (inspection.IsDead || state != WorkdayState.Working) return;
         float remaining = endTime - Time.unscaledTime;
         if (remaining <= 0f)
         {
