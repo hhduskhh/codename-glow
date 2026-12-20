@@ -76,11 +76,7 @@ public static class StageNinePlayCheck
                 if (scene == "Home" && Time.time - visibleSince < 10f) return;
                 if (scene == "Home")
                 {
-                    if (purchases == 0) StageFiveEvidence.Capture("before" + day, "Logs/Nine", "NextDayButton");
-                    var text = GameObject.Find("HomeSummary").GetComponent<TMPro.TMP_Text>();
-                    text.ForceMeshUpdate();
-                    Require(!text.isTextOverflowing && text.textInfo.lineCount == 4, "账单被折行 " + text.text);
-                    Debug.Log("BILL " + text.text.Replace("\n", " "));
+                    CheckHome(day);
                     int target = 0;
                     if (day == 1) target = 1;
                     if (day == 3) target = 2;
@@ -133,7 +129,12 @@ public static class StageNinePlayCheck
                 StageFiveEvidence.Capture("day" + day, "Logs/Nine", "ApproveButton");
                 Require(summary.TotalScore == counts[day] && records.Count == counts[day], "人数或分数错误");
                 Require((GameObject.Find("GoHomeButton") != null) == (day < 4), "回家按钮错误");
-                if (day < 4) Click("GoHomeButton");
+                if (day < 4)
+                {
+                    var next = ButtonNamed("GoHomeButton").GetComponentInChildren<TMPro.TMP_Text>();
+                    Require(next.text == "下一步" && !next.isTextOverflowing, "结算入口不正确");
+                    Click("GoHomeButton");
+                }
                 else
                 {
                     var preview = WorkdayProgress.Preview(records);
@@ -207,5 +208,42 @@ public static class StageNinePlayCheck
             Debug.LogException(error);
             EditorApplication.Exit(1);
         }
+    }
+
+    private static void CheckHome(int day)
+    {
+        Require(!GameObject.Find("SettlementPanel"), "家中仍显示工作结算");
+        var background = GameObject.Find("HomeBackground").GetComponent<UnityEngine.UI.Image>();
+        Rect source = background.sprite.rect;
+        Rect shown = background.rectTransform.rect;
+        Rect canvas = ((RectTransform)background.transform.parent).rect;
+        Require(Mathf.Abs(shown.width / shown.height - source.width / source.height) < 0.002f &&
+            shown.width >= canvas.width - 1 && shown.height >= canvas.height - 1, "家中背景拉伸或未铺满");
+        var summary = GameObject.Find("HomeSummary").GetComponent<TMPro.TMP_Text>();
+        var balance = GameObject.Find("Balance").GetComponent<TMPro.TMP_Text>();
+        int money = WorkdayProgress.Balance;
+        int stock = WorkdayProgress.Supplies;
+        Require(balance.text.Contains(">" + money + "</size>"), "余额没有跟随购买刷新");
+        Require(ButtonNamed("BuySupplyButton").IsInteractable() == (money >= WorkdaySummary.SupplyPrice), "购买按钮状态错误");
+        Require(!summary.text.Contains("得分") && !summary.text.Contains("家人"), "家庭详情未收起");
+        if (purchases == 0) StageFiveEvidence.Capture("before" + day, "Logs/Nine", "NextDayButton");
+        Click("FamilyButton");
+        string health = WorkdayProgress.IsHealthy ? "家人健康" : "家人欠佳";
+        string need = stock == 0 ? "缺 1 份" : "库存 " + stock + " 份";
+        Require(summary.text.Contains(health) && summary.text.Contains(need), "家庭详情错误");
+        foreach (var label in UnityEngine.Object.FindObjectsOfType<TMPro.TMP_Text>())
+        {
+            label.ForceMeshUpdate();
+            Require(!label.isTextOverflowing && !label.isTextTruncated, "家中文字溢出 " + label.text);
+        }
+        var buyLabel = ButtonNamed("BuySupplyButton").GetComponentInChildren<TMPro.TMP_Text>();
+        Require(buyLabel.textInfo.lineCount == 1 && balance.textInfo.lineCount == 1, "价格、差额或余额换行");
+        if (money < WorkdaySummary.SupplyPrice)
+            Require(buyLabel.text.Contains($"还差{WorkdaySummary.SupplyPrice - money}元"), "购买差额错误");
+        Require(summary.textInfo.lineCount == 2, "家庭详情换行错误");
+        StageFiveEvidence.Capture($"family{day}-{purchases}", "Logs/Nine", "NextDayButton");
+        Click("FamilyButton");
+        Require(!summary.text.Contains("家人") && money == WorkdayProgress.Balance &&
+            stock == WorkdayProgress.Supplies, "查看家庭影响账目或库存");
     }
 }

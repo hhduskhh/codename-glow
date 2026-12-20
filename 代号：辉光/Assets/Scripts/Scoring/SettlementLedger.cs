@@ -39,10 +39,10 @@ public class SettlementLedger : MonoBehaviour
         totals.rectTransform.sizeDelta = new Vector2(470, 112);
         score.rectTransform.anchoredPosition = new Vector2(362, -330);
         totals.rectTransform.anchoredPosition = new Vector2(368, -478);
-        totals.fontSize = 23;
-        totals.text = $"正确 {summary.Correct}    错误 {summary.Incorrect}    累计 {cumulative} 分\n"
-            + $"昨日 {summary.OpeningBalance} 元    收入 {summary.Income} 元\n"
-            + $"支出 {summary.Spending} 元    余额 {summary.Balance} 元";
+        // 这里只说明当天得分换来的工资，余额和采购留到家中再看。
+        totals.fontSize = 24;
+        totals.text = $"<size=35>今日工资  {summary.Income} 元</size>\n"
+            + $"正确 {summary.Correct}    错误 {summary.Incorrect}    累计 {cumulative} 分";
         emptyMessage.SetActive(records.Count == 0);
         while (rows.Count < records.Count)
         {

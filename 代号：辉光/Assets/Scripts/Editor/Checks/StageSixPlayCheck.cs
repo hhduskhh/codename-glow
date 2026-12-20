@@ -116,14 +116,11 @@ public static class StageSixPlayCheck
             if (scene == "Home")
             {
                 Require(round == 2 && WorkdayProgress.CompletedDay.Count == 6, "回家缺少台账");
-                Require(Label("HomeDate").Contains("2745.06.01") && Label("HomeSummary").Contains("正确 3"), "家中汇总错误");
+                Require(Label("HomeDate").Contains("2745.06.01") && WorkdayProgress.BillFor(1).Correct == 3, "家中汇总错误");
                 if (++homeFrames < 15) return;
                 var background = GameObject.Find("HomeBackground").GetComponent<Image>();
                 Require(background.isActiveAndEnabled && background.sprite != null, "回家后显示了空背景");
-                // 临时借用墙画下方的纹理时，不能把上半部透明的两个窗口也露出来。
-                if (background.sprite.name == "CheckpointWall")
-                    Require(background.rectTransform.localScale.y >= 3 && background.rectTransform.pivot.y == 0,
-                        "家中底图露出检查站的透明窗口");
+                Require(background.sprite.name == "HomeBackground", "主角家背景错误");
                 Require(!GameObject.Find("HomeSummary").GetComponent<TMP_Text>().isTextOverflowing, "家中统计显示不全");
                 StageFiveEvidence.Capture("07-home","Logs/StageSix","NextDayButton");
                 Debug.Log("GLOW SIX HOME " + Label("HomeSummary").Replace("\n"," "));
