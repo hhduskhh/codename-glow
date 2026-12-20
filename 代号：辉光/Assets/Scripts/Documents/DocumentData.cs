@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum DocumentType { IdentityCard, EntryPermit }
+public enum DocumentType { IdentityCard, EntryPermit, CargoPermit, QuarantineCertificate, ArmsPermit }
 
 // 数据卡片只保存内容，操作和显示交给其他组件。
 [CreateAssetMenu(fileName = "IdentityCard", menuName = "辉光/身份证数据")]
@@ -17,4 +17,11 @@ public class DocumentData : ScriptableObject
     public string validUntil;
     public string stampId;
     public Sprite stamp;
+
+    public string cargoPermitNumber;
+    public string cargoName;
+    public int cargoQuantity;
+    public string quarantineStatus;
+    public string controlledItem;
+    public string useRestriction;
 }

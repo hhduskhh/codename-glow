@@ -56,16 +56,26 @@ public sealed class VisitorQueue : IDisposable
         }
         // 先抽整班的基础案例，再从合适的人中随机选一位。这样不会总是第一个有问题的人中选。
         InspectionReason[] issues = new InspectionReason[slots.Length];
+        bool[] impostors = new bool[slots.Length];
         List<int> candidates = new List<int>();
         for (int i = 0; i < slots.Length; i++)
         {
             VisitorCase slot = slots[i];
-            if (slot.possibilities.Length == 0 || (slot.isImpostor && !rules.enableReporting) ||
+            if (slot.possibilities.Length == 0 || ((slot.isImpostor || slot.impostorChance > 0) && !rules.enableReporting) ||
                 (slot.fromOutside && !rules.inspectEntryPermits))
                 throw new ArgumentException("案例与本关规则不符 " + slot.label);
 
-            issues[i] = slot.possibilities[random.Next(slot.possibilities.Length)];
-            if (!slot.isImpostor && CanAddIssue(issues[i])) candidates.Add(i);
+            InspectionReason[] choices = slot.possibilities;
+            impostors[i] = slot.isImpostor;
+            if (slot.impostorChance > 0f && random.NextDouble() < slot.impostorChance)
+            {
+                impostors[i] = true;
+                choices = slot.impostorPossibilities;
+            }
+            if (choices == null || choices.Length == 0)
+                throw new ArgumentException("伪人案例缺少证件配置 " + slot.label);
+            issues[i] = choices[random.Next(choices.Length)];
+            if (!impostors[i] && CanAddIssue(issues[i])) candidates.Add(i);
         }
         int selected = -1;
         if (candidates.Count > 0) selected = candidates[random.Next(candidates.Count)];
@@ -79,8 +89,9 @@ public sealed class VisitorQueue : IDisposable
             VisitorCase slot = slots[i];
             AddStoryVisits(i);
             VisitorData visitor = NewVisitor(regularLooks[i % regularLooks.Length], names[i]);
-            visitor.isImpostor = slot.isImpostor;
+            visitor.isImpostor = impostors[i];
             if (slot.fromOutside) visitor.settlement = library.outsideSettlement;
+            SetBelongings(visitor, slot.luggageType, slot.itemVisibility);
             InspectionReason extra = InspectionReason.None;
             if (i == selected) extra = PickExtraIssue(issues[i]);
             visitor.testDescription = slot.label + " " + issues[i];
@@ -146,8 +157,23 @@ public sealed class VisitorQueue : IDisposable
             person.storyGroup = visit.group;
             person.visitorId = visit.group;
             person.isImpostor = visit.isImpostor;
-            VisitorDocuments.Issue(person, library, rules, visit.issue, random);
+            if (visit.fromOutside) person.settlement = library.outsideSettlement;
+            SetBelongings(person, visit.luggageType, visit.itemVisibility);
+            VisitorDocuments.Issue(person, library, rules, visit.issue, random, visit.additionalIssue);
         }
+    }
+
+    private void SetBelongings(VisitorData visitor, LuggageType luggageType, ItemVisibility visibility)
+    {
+        visitor.luggageType = luggageType;
+        visitor.itemVisibility = visibility;
+        if (luggageType == LuggageType.BulkCargo)
+        {
+            visitor.cargoName = random.Next(2) == 0 ? "净水滤芯" : "密封口粮";
+            visitor.cargoQuantity = random.Next(3, 9);
+        }
+        if (visibility != ItemVisibility.None)
+            visitor.controlledItem = random.Next(2) == 0 ? "管制短棍" : "管制刀具";
     }
 
     private bool CanAddIssue(InspectionReason issue)
@@ -205,6 +231,9 @@ public sealed class VisitorQueue : IDisposable
             if (visitor == null) continue;
             Release(visitor.identityCard);
             Release(visitor.entryPermit);
+            Release(visitor.cargoPermit);
+            Release(visitor.quarantineCertificate);
+            Release(visitor.armsPermit);
             Release(visitor);
         }
         created.Clear();

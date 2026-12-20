@@ -253,6 +253,11 @@ internal static class QuickPlay
         if (inspection == null) inspection = UnityEngine.Object.FindObjectOfType<InspectionController>();
         InspectionResult result = inspection.QuickPlayResult;
         if (result == null) throw new InvalidOperationException("处置按钮和核验状态不同步");
+        if (result.needsInfraredScan && !inspection.QuickPlayHasScanned)
+        {
+            Click("InfraredButton", "检查夹层");
+            return;
+        }
         // 用正常处置按钮，包括上报前的红外观察，保留回应、离场和记账流程。
         if (result.ExpectedDecision == InspectionDecision.Report)
         {

@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0891566771c4cb41a7c4fdcf961415c, type: 3}
+  m_Name: DayFiveCases
+  m_EditorClassIdentifier:
+  slots:
+  - label: 普通旅客
+    fromOutside: 0
+    isImpostor: 0
+    luggageType: 1
+    itemVisibility: 0
+    possibilities: 00000000
+  - label: 五证齐全
+    fromOutside: 1
+    isImpostor: 0
+    luggageType: 2
+    itemVisibility: 2
+    possibilities: 00000000
+  - label: 外露无证
+    fromOutside: 0
+    isImpostor: 0
+    luggageType: 0
+    itemVisibility: 1
+    possibilities: 22000000
+  - label: 夹层藏物无证
+    fromOutside: 1
+    isImpostor: 0
+    luggageType: 0
+    itemVisibility: 2
+    possibilities: 22000000
+  - label: 许可与器械不符
+    fromOutside: 0
+    isImpostor: 0
+    luggageType: 0
+    itemVisibility: 1
+    possibilities: 240000002500000026000000
+  - label: 藏物的伪人
+    fromOutside: 1
+    isImpostor: 1
+    luggageType: 0
+    itemVisibility: 2
+    possibilities: 2200000026000000
+  storyVisits: []
+  additionalCardIssues: 020000000a0000000400000009000000
+  temporaryNames:
+  - "\u6797\u6668"
+  - "\u675C\u5DDD"
+  - "\u8BB8\u5B81"
+  - "\u5468\u5C9A"
+  - "\u6C88\u9752"
+  - "\u9646\u9065"
+  - 韩薇
+  - 陈迹
+  appearances:
+  - {fileID: 11400000, guid: a50fe5acb5d042b98cedca5fe864cf3d, type: 2}
+  - {fileID: 11400000, guid: f47803e2f6d44caaa8b75a80af42e1ba, type: 2}
+  - {fileID: 11400000, guid: addc278836f64dc8a3321bddf0fffe62, type: 2}
+  - {fileID: 11400000, guid: 2b896e23abf54a328286fb4488f25ec5, type: 2}
+  outsideSettlement: "\u5317\u5CB8\u805A\u5C45\u5730"
+  wrongPhoto: {fileID: 21300000, guid: 35014afd1dd84f5598c9f49d63a37353, type: 3}
+  wrongStamp: {fileID: 21300000, guid: 6f16ffdb9af28ba4a90f92ea56824339, type: 3}

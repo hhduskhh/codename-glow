@@ -49,6 +49,11 @@ public class DocumentView : MonoBehaviour
             ShowPermit(data);
             return;
         }
+        if (data.documentType != DocumentType.IdentityCard)
+        {
+            ShowSpecialPermit(data);
+            return;
+        }
         SetPrintStyle(false);
         SetText(typeText, "居民身份证");
         SetText(nameText, "姓名：" + data.personName);
@@ -58,6 +63,77 @@ public class DocumentView : MonoBehaviour
         SetText(stampIdText, data.stampId);
         SetImage(photoImage, data.photo);
         SetImage(stampImage, data.stamp);
+    }
+
+    private void ShowSpecialPermit(DocumentData data)
+    {
+        ClearDisplay();
+        SetSpecialStyle(data.documentType);
+        SetText(nameText, "持有人：" + data.personName);
+        switch (data.documentType)
+        {
+            case DocumentType.CargoPermit:
+                SetText(typeText, "运货许可证");
+                SetText(numberText, "证号：" + data.cargoPermitNumber);
+                SetText(settlementText, "货物：" + data.cargoName + " ×" + data.cargoQuantity + " 箱");
+                SetText(validUntilText, "通行至：" + data.validUntil);
+                break;
+            case DocumentType.QuarantineCertificate:
+                SetText(typeText, "检疫认证");
+                SetText(numberText, "货运证号：" + data.cargoPermitNumber);
+                SetText(settlementText, "结果：" + data.quarantineStatus);
+                SetText(validUntilText, "有效至：" + data.validUntil);
+                break;
+            case DocumentType.ArmsPermit:
+                SetText(typeText, "持械许可证");
+                SetText(numberText, "器械：" + data.controlledItem);
+                SetText(settlementText, "限制：" + data.useRestriction);
+                break;
+        }
+        SetText(stampIdText, data.stampId);
+        SetImage(photoImage, data.photo);
+        SetImage(stampImage, data.stamp);
+    }
+
+    public void ShowSpecialSample(DocumentType type, DocumentRules rules)
+    {
+        // 范本使用临时资料，同一版式也用于桌上的实物。
+        DocumentData sample = ScriptableObject.CreateInstance<DocumentData>();
+        sample.documentType = type;
+        sample.personName = "示例姓名";
+        sample.cargoPermitNumber = "HY-0000";
+        sample.cargoName = "示例货品";
+        sample.cargoQuantity = 4;
+        sample.validUntil = "2746-12-31";
+        sample.quarantineStatus = DocumentRules.PassedQuarantine;
+        sample.controlledItem = "示例器械";
+        sample.useRestriction = DocumentRules.TransitOnly;
+        sample.stampId = rules.SealIdFor(type);
+        sample.stamp = rules.permitStamp;
+        if (rules.sampleDocument != null) sample.photo = rules.sampleDocument.photo;
+        ShowSpecialPermit(sample);
+        Destroy(sample);
+    }
+
+    private void SetSpecialStyle(DocumentType type)
+    {
+        SetPrintStyle(true);
+        if (paper == null || strip == null) return;
+        switch (type)
+        {
+            case DocumentType.CargoPermit:
+                paper.color = new Color32(245, 237, 208, 255);
+                strip.color = new Color32(104, 81, 41, 255);
+                break;
+            case DocumentType.QuarantineCertificate:
+                paper.color = new Color32(227, 242, 255, 255);
+                strip.color = new Color32(37, 76, 108, 255);
+                break;
+            case DocumentType.ArmsPermit:
+                paper.color = new Color32(237, 226, 246, 255);
+                strip.color = new Color32(81, 52, 95, 255);
+                break;
+        }
     }
 
     // 范本只说明字段和格式，不把某个人的姓名或居住地当成正确答案。

@@ -15,6 +15,8 @@ public class MonitorController : MonoBehaviour
     private VisitorData visitor;
     private bool infraredEnabled;
     private bool infrared;
+    private bool showArmsClues;
+    public bool HasScannedVisitor { get; private set; }
     public event System.Action InfraredEnabled;
 
     private Material windowInfrared;
@@ -55,9 +57,10 @@ public class MonitorController : MonoBehaviour
         Destroy(portraitInfrared);
     }
 
-    public void Configure(bool enabledForDay)
+    public void Configure(bool enabledForDay, bool showArmsClues = false)
     {
         infraredEnabled = enabledForDay;
+        this.showArmsClues = showArmsClues;
         ShowVisitor(null);
     }
 
@@ -66,6 +69,7 @@ public class MonitorController : MonoBehaviour
         // 即使连续两位都是伪人，也要让玩家重新观察这一位。
         visitor = nextVisitor;
         infrared = false;
+        HasScannedVisitor = false;
         Refresh();
     }
 
@@ -74,7 +78,11 @@ public class MonitorController : MonoBehaviour
         if (!infraredEnabled || visitor == null) return;
         infrared = !infrared;
         Refresh();
-        if (infrared) InfraredEnabled?.Invoke();
+        if (infrared)
+        {
+            HasScannedVisitor = true;
+            InfraredEnabled?.Invoke();
+        }
     }
 
     private void Refresh()
@@ -105,7 +113,11 @@ public class MonitorController : MonoBehaviour
 
         backPortrait.sprite = visitor.backPlaceholder;
         if (backPortrait.sprite == null) backPortrait.sprite = defaultSilhouette;
-        if (!infrared) return;
+        if (!infrared)
+        {
+            ShowBelongings();
+            return;
+        }
 
         // 专用姿势中有全身正面图，统一使用背影让胸口与热源的位置对应。
         silhouette.sprite = backPortrait.sprite;
@@ -120,5 +132,28 @@ public class MonitorController : MonoBehaviour
 
         screenLabel.text = "红外";
         if (visitor.isImpostor) screenLabel.text += "   两处热源";
+        if (showArmsClues && visitor.itemVisibility == ItemVisibility.Hidden)
+            screenLabel.text += "\n夹层：" + visitor.controlledItem;
+        else ShowBelongings();
+    }
+
+    private void ShowBelongings()
+    {
+        string cargo = "";
+        if (visitor.luggageType == LuggageType.BulkCargo)
+            cargo = "货箱：" + visitor.cargoName + " ×" + visitor.cargoQuantity;
+        else if (visitor.luggageType == LuggageType.Personal) cargo = "随身小包";
+        string item = "";
+        if (visitor.itemVisibility == ItemVisibility.Visible)
+            item = "外露：" + visitor.controlledItem;
+        string belongings = cargo;
+        if (item.Length > 0)
+        {
+            if (belongings.Length > 0) belongings += "　";
+            belongings += item;
+        }
+        if (belongings.Length == 0) return;
+        if (screenLabel.text.Length > 0) screenLabel.text += "\n";
+        screenLabel.text += belongings;
     }
 }

@@ -20,3 +20,8 @@ MonoBehaviour:
   durationSeconds: 120
   startHour: 8
   endHour: 18
+  briefing:
+  - 今天开始查检疫认证。只有运大宗货的人需要，普通旅客照常办理。
+  - 先看认证的持有人和货运证号。再看检疫是否合格、有没有过期和检疫机构章。
+  - 证件齐全也要观察访客。伪人会伪造整套证件。
+  nextWorkday: {fileID: 11400000, guid: ac0bf968dbd44813a2d75dd3b91d72c6, type: 2}

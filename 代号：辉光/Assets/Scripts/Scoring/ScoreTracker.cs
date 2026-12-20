@@ -11,7 +11,8 @@ public class ScoreTracker : MonoBehaviour
         records.Clear();
     }
 
-    public void RecordDecision(string workdayId, VisitorData visitor, InspectionDecision decision, InspectionResult standard)
+    public void RecordDecision(string workdayId, VisitorData visitor, InspectionDecision decision,
+        InspectionResult standard, bool hasScanned = false)
     {
         // 同一班的访客编号唯一。即使重复收到处置事件，也以第一笔为准。
         foreach (InspectionRecord previous in records)
@@ -32,8 +33,14 @@ public class ScoreTracker : MonoBehaviour
         record.documentsValid = standard.documentsValid;
         record.shouldReport = standard.shouldReport;
         record.reasons = FormatReasons(standard);
-        record.isCorrect = decision == record.expectedDecision;
+        record.missedInfrared = standard.needsInfraredScan && !hasScanned && decision == InspectionDecision.Approve;
+        record.isCorrect = decision == record.expectedDecision && !record.missedInfrared;
         record.scoreChange = record.isCorrect ? 1 : 0;
+        if (record.missedInfrared)
+        {
+            record.scoreChange = -1;
+            record.reasons = record.reasons.TrimEnd('。') + "；未用红外扫描夹层就放行。";
+        }
         records.Add(record);
     }
 

@@ -7,7 +7,7 @@ public class WorkdaySummary
     public const int PayPerPoint = 1;
     public const int SupplyPrice = 3;
     public int OpeningBalance { get; }
-    public int Income => TotalScore * PayPerPoint;
+    public int Income => System.Math.Max(0, TotalScore) * PayPerPoint;
     public int Spending { get; private set; }
     public int Balance => OpeningBalance + Income - Spending;
 
@@ -22,6 +22,7 @@ public class WorkdaySummary
     public int Correct { get; }
     public int Incorrect => Count - Correct;
     public int TotalScore { get; }
+    public int AuditPenalty { get; }
 
     public WorkdaySummary(IReadOnlyList<InspectionRecord> records, int openingBalance = 0)
     {
@@ -31,6 +32,8 @@ public class WorkdaySummary
         {
             if (record.isCorrect) Correct++;
             TotalScore += record.scoreChange;
+            AuditPenalty += record.AuditPenalty;
         }
+        TotalScore -= AuditPenalty;
     }
 }

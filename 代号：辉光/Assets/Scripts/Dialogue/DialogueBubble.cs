@@ -63,11 +63,22 @@ public class DialogueBubble
         label.text = text;
         float right = 22;
         if (canContinue) right = 39;
-        float width = Mathf.Min(306 - 22 - right, Mathf.Ceil(label.GetPreferredValues(text).x) + 2);
+        float width = FitTextWidth(label.GetPreferredValues(text).x, right);
         float height = label.GetPreferredValues(text, width, 1000).y;
         rect.sizeDelta = new Vector2(width + 22 + right, Mathf.Max(62, Mathf.Ceil(height) + 24));
         label.rectTransform.offsetMin = new Vector2(22, 4);
         label.rectTransform.offsetMax = new Vector2(-right, -4);
+    }
+
+    public static float FitTextWidth(float textWidth, float rightPadding)
+    {
+        const float bubbleWidth = 306f;
+        const float glyphWidth = 28f;
+        float textLimit = bubbleWidth - 22f - rightPadding;
+        float wanted = Mathf.Ceil(textWidth) + 2f;
+        // 短句只差一个汉字就能排成一行时，让气泡多留一格。长句仍按原来宽度换行。
+        if (wanted <= textLimit + glyphWidth) return wanted;
+        return textLimit;
     }
 
     public void Place(float y, bool current)

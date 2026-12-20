@@ -78,7 +78,8 @@ public class DialogueDatabase : ScriptableObject
         throw new ArgumentException("缺少递证回应 " + occasion);
     }
 
-    public DialogueLine[] SelectLines(string group, bool hasDocuments, InspectionReason reason, float roll)
+    public DialogueLine[] SelectLines(string group, bool hasDocuments, InspectionReason reason, float roll,
+        string explanation = null)
     {
         DialogueLine[] lines = FindLines(group);
         if (lines == null) throw new ArgumentException("找不到对话组 " + group);
@@ -114,6 +115,16 @@ public class DialogueDatabase : ScriptableObject
             }
             selected.Add(line);
             chooseReaction = line.isBranch;
+            if (line.sequence == 1 && reason >= InspectionReason.MissingCargo && !string.IsNullOrEmpty(explanation))
+            {
+                // 新证件的解释来自本次核验，沿用原有的离场和求情回应。
+                selected.Add(new DialogueLine
+                {
+                    speaker = "Player", type = "player", sequence = 2, occasion = DialogueOccasion.Reject,
+                    reason = (int)reason, text = explanation
+                });
+                chooseReaction = true;
+            }
             if (line.nextGroup == "END") break;
         }
         return selected.ToArray();

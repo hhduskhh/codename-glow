@@ -106,8 +106,31 @@ public class DialogueTrigger : MonoBehaviour
         }
     }
 
-    public void PlayAudit(InspectionRecord record, Action completed)
+    public void PlayBriefing(string[] instructions, Action completed)
     {
+        DialogueLine[] lines = new DialogueLine[instructions.Length];
+        for (int i = 0; i < instructions.Length; i++)
+            lines[i] = SupervisorLine(instructions[i], i + 1, DialogueOccasion.Tutorial);
+        lines[lines.Length - 1].nextGroup = "END";
+        finished = completed;
+        dialogue.Play(lines, supervisor.visitorName, GroupEnded, "Briefing");
+    }
+
+    private static DialogueLine SupervisorLine(string text, int number, int occasion)
+    {
+        return new DialogueLine
+        {
+            speaker = "Superior", type = "special", sequence = number, occasion = occasion, text = text
+        };
+    }
+
+    public void PlayAudit(InspectionRecord record, bool isFinalAudit, Action completed)
+    {
+        if (isFinalAudit)
+        {
+            PlayFinalAudit(record, completed);
+            return;
+        }
         string group = "AuditCorrect";
         if (!record.isCorrect) group = "AuditWrong";
         DialogueLine[] templates = database.FindLines(group);
@@ -133,11 +156,29 @@ public class DialogueTrigger : MonoBehaviour
         dialogue.Play(lines, supervisor.visitorName, GroupEnded, group);
     }
 
-    private void PlayGroup(string group, string fallbackGroup = null)
+    private void PlayFinalAudit(InspectionRecord record, Action completed)
+    {
+        var lines = new System.Collections.Generic.List<DialogueLine>();
+        lines.Add(SupervisorLine("抽查" + record.visitorName + "的记录。" + record.DecisionSummary(),
+            1, DialogueOccasion.Audit));
+        foreach (string reasonText in record.reasons.TrimEnd('。').Split('；'))
+        {
+            lines.Add(SupervisorLine(reasonText + "。", lines.Count + 1, DialogueOccasion.Audit));
+        }
+        string verdict = "这笔处理正确，分数照常。";
+        if (!record.isCorrect) verdict = "这笔处理有误，抽查额外扣 " + record.AuditPenalty + " 分。";
+        DialogueLine last = SupervisorLine(verdict, lines.Count + 1, DialogueOccasion.Audit);
+        last.nextGroup = "END";
+        lines.Add(last);
+        finished = completed;
+        dialogue.Play(lines.ToArray(), supervisor.visitorName, GroupEnded, "FinalAudit");
+    }
+
+    private void PlayGroup(string group, string fallbackGroup = null, string explanation = null)
     {
         // 已排班的角色可以先复用核验对白，之后补同名组即可换成专属台词。
         if (fallbackGroup != null && database.FindLines(group) == null) group = fallbackGroup;
-        DialogueLine[] lines = database.SelectLines(group, submittedDocuments, reason, UnityEngine.Random.value);
+        DialogueLine[] lines = database.SelectLines(group, submittedDocuments, reason, UnityEngine.Random.value, explanation);
         dialogue.Play(lines, visitorName, GroupEnded, group);
     }
 
@@ -165,7 +206,8 @@ public class DialogueTrigger : MonoBehaviour
         PlayGroup(line.nextGroup);
     }
 
-    public void PlayResponse(InspectionDecision decision, bool isPractice, InspectionReason reasonCode)
+    public void PlayResponse(InspectionDecision decision, bool isPractice, InspectionReason reasonCode,
+        string explanation = null)
     {
         toolGroup = null;
         // 假父亲在母亲当天出现，尚未结算，直接看本班的选择。
@@ -189,6 +231,6 @@ public class DialogueTrigger : MonoBehaviour
         else if (string.IsNullOrEmpty(group)) group = "P";
         reason = reasonCode;
         if (decision == InspectionDecision.Approve) PlayGroup(group + "JT", "PJT");
-        else PlayGroup(group + "JF", "PJF");
+        else PlayGroup(group + "JF", "PJF", explanation);
     }
 }

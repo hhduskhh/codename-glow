@@ -7,14 +7,17 @@ public static class VisitorDocuments
     // 保留合规、缺证案例。追加的问题只改身份证上能通过日期、范本或本人核实的内容。
     public static bool CanCombine(InspectionReason issue, InspectionReason extra)
     {
+        // 新条例的教学案例保留专项证件作为首个问题，不能总被额外的身份证问题抢先。
         if (issue == InspectionReason.None || issue == InspectionReason.MissingCard ||
-            issue == InspectionReason.MissingPermit || issue == extra) return false;
+            issue == InspectionReason.MissingPermit || issue >= InspectionReason.MissingCargo ||
+            issue == extra) return false;
 
         switch (extra)
         {
             case InspectionReason.Expired:
             case InspectionReason.WrongNumber:
             case InspectionReason.Photo:
+            case InspectionReason.CargoStamp:
                 return true;
             case InspectionReason.MissingStamp:
             case InspectionReason.WrongStamp:
@@ -34,6 +37,9 @@ public static class VisitorDocuments
         DateTime today = DateTime.ParseExact(rules.currentDate, "yyyy-MM-dd", CultureInfo.InvariantCulture);
         visitor.identityCard = null;
         visitor.entryPermit = null;
+        visitor.cargoPermit = null;
+        visitor.quarantineCertificate = null;
+        visitor.armsPermit = null;
         if (issue == InspectionReason.MissingCard) return;
 
         DocumentData card = NewDocument(visitor, today.AddDays(random.Next(1, 731)));
@@ -50,10 +56,51 @@ public static class VisitorDocuments
             permit.stampId = rules.permitStampId;
             permit.stamp = rules.permitStamp;
         }
+        IssueSpecialPermits(visitor, rules, issue, today.AddDays(20));
 
         string expired = today.AddDays(-random.Next(1, 61)).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         ApplyIssue(visitor, library, issue, expired);
         if (extra != InspectionReason.None) ApplyIssue(visitor, library, extra, expired);
+    }
+
+    private static void IssueSpecialPermits(VisitorData visitor, DocumentRules rules,
+        InspectionReason issue, DateTime expiry)
+    {
+        string cargoNumber = "HY-" + visitor.personNumber.Substring(rules.numberPrefix.Length);
+        if (visitor.luggageType == LuggageType.BulkCargo)
+        {
+            if (rules.inspectCargo && issue != InspectionReason.MissingCargo)
+            {
+                DocumentData cargo = NewPermit(visitor, rules, DocumentType.CargoPermit, expiry);
+                cargo.cargoPermitNumber = cargoNumber;
+                cargo.cargoName = visitor.cargoName;
+                cargo.cargoQuantity = visitor.cargoQuantity;
+                visitor.cargoPermit = cargo;
+            }
+            if (rules.inspectQuarantine && issue != InspectionReason.MissingQuarantine)
+            {
+                DocumentData certificate = NewPermit(visitor, rules, DocumentType.QuarantineCertificate, expiry);
+                certificate.cargoPermitNumber = cargoNumber;
+                certificate.quarantineStatus = DocumentRules.PassedQuarantine;
+                visitor.quarantineCertificate = certificate;
+            }
+        }
+        if (rules.inspectArms && visitor.itemVisibility != ItemVisibility.None && issue != InspectionReason.MissingArms)
+        {
+            DocumentData permit = NewPermit(visitor, rules, DocumentType.ArmsPermit, expiry);
+            permit.controlledItem = visitor.controlledItem;
+            permit.useRestriction = DocumentRules.TransitOnly;
+            visitor.armsPermit = permit;
+        }
+    }
+
+    private static DocumentData NewPermit(VisitorData visitor, DocumentRules rules, DocumentType type, DateTime expiry)
+    {
+        DocumentData document = NewDocument(visitor, expiry);
+        document.documentType = type;
+        document.stampId = rules.SealIdFor(type);
+        document.stamp = rules.permitStamp;
+        return document;
     }
 
     private static void ApplyIssue(VisitorData visitor, VisitorCaseLibrary library,
@@ -64,6 +111,9 @@ public static class VisitorDocuments
         {
             case InspectionReason.None:
             case InspectionReason.MissingPermit:
+            case InspectionReason.MissingCargo:
+            case InspectionReason.MissingQuarantine:
+            case InspectionReason.MissingArms:
                 break;
             case InspectionReason.Expired:
                 card.validUntil = expired;
@@ -97,6 +147,46 @@ public static class VisitorDocuments
             case InspectionReason.PermitStamp:
                 visitor.entryPermit.stamp = null;
                 visitor.entryPermit.stampId = "";
+                break;
+            case InspectionReason.CargoContents:
+                visitor.cargoPermit.cargoName = "工具零件";
+                break;
+            case InspectionReason.CargoQuantity:
+                visitor.cargoPermit.cargoQuantity++;
+                break;
+            case InspectionReason.CargoDate:
+                visitor.cargoPermit.validUntil = expired;
+                break;
+            case InspectionReason.CargoStamp:
+                visitor.cargoPermit.stamp = null;
+                visitor.cargoPermit.stampId = "";
+                break;
+            case InspectionReason.QuarantineNumber:
+                visitor.quarantineCertificate.cargoPermitNumber = "HY-0000";
+                break;
+            case InspectionReason.QuarantineDate:
+                visitor.quarantineCertificate.validUntil = expired;
+                break;
+            case InspectionReason.QuarantineStamp:
+                visitor.quarantineCertificate.stamp = null;
+                visitor.quarantineCertificate.stampId = "";
+                break;
+            case InspectionReason.QuarantineStatus:
+                visitor.quarantineCertificate.quarantineStatus = "不合格";
+                break;
+            case InspectionReason.ArmsItem:
+                visitor.armsPermit.controlledItem = "管制弩具";
+                break;
+            case InspectionReason.ArmsRestriction:
+                visitor.armsPermit.useRestriction = "允许现场使用";
+                break;
+            case InspectionReason.ArmsStamp:
+                visitor.armsPermit.stamp = library.wrongStamp;
+                visitor.armsPermit.stampId = "旧审批章";
+                break;
+            case InspectionReason.ForgedFreightSet:
+                visitor.cargoPermit.stamp = library.wrongStamp;
+                visitor.quarantineCertificate.stamp = library.wrongStamp;
                 break;
             default:
                 throw new ArgumentException("案例库中尚未支持的证件问题 " + issue);

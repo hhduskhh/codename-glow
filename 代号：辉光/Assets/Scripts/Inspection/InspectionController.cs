@@ -18,14 +18,14 @@ public class InspectionController : MonoBehaviour
 
     private DialogueTrigger conversations;
     private Action supervisorFinished;
-    private bool inspectPermits;
+    private DocumentRules dayRules;
 
     public void Configure(DocumentRules rules, DialogueTrigger trigger)
     {
         conversations = trigger;
-        inspectPermits = rules.inspectEntryPermits;
+        dayRules = rules;
         reportingEnabled = rules.enableReporting;
-        visitorView.ConfigureMonitor(reportingEnabled);
+        visitorView.ConfigureMonitor(reportingEnabled, rules.inspectArms);
         if (reportButton != null) reportButton.interactable = false;
     }
 
@@ -34,6 +34,8 @@ public class InspectionController : MonoBehaviour
     private InspectionResult standardResult;
 
 #if UNITY_EDITOR
+    public bool QuickPlayHasScanned => visitorView.HasScannedVisitor;
+
     // 试玩工具只能在正式核验时读取当前答案，教学和离场时不沿用上一人的结果。
     public InspectionResult QuickPlayResult
     {
@@ -46,7 +48,7 @@ public class InspectionController : MonoBehaviour
 #endif
 
     public bool HasVisitor => state != InspectionState.Idle;
-    public event Action<VisitorData, InspectionDecision, InspectionResult> DecisionSubmitted;
+    public event Action<VisitorData, InspectionDecision, InspectionResult, bool> DecisionSubmitted;
     public event Action VisitorLeft;
 
     private void Awake()
@@ -79,13 +81,23 @@ public class InspectionController : MonoBehaviour
         state = InspectionState.OpeningDialogue;
         visitorView.ShowVisitor(currentVisitor);
         string group = "D1S";
-        if (inspectPermits) group = "D2S";
+        if (dayRules.inspectEntryPermits) group = "D2S";
         else PresentDocuments();
         conversations.PlayOpening(currentVisitor, group, true, PresentDocuments, EnableDecision, Leave);
     }
 
+    public void PlayBriefing(string[] instructions, Action finished)
+    {
+        supervisorFinished = finished;
+        currentVisitor = conversations.Supervisor;
+        state = InspectionState.OpeningDialogue;
+        visitorView.ConfigureMonitor(false);
+        visitorView.ShowVisitor(currentVisitor);
+        conversations.PlayBriefing(instructions, Leave);
+    }
+
     // 抽查与教学共用督察的离场流程。全程不发证、不开放处置按钮、不占下一位访客的名额。
-    public void PlayAudit(InspectionRecord record, Action finished)
+    public void PlayAudit(InspectionRecord record, bool isFinalAudit, Action finished)
     {
         if (state != InspectionState.Idle) throw new InvalidOperationException("当前访客尚未离场");
         supervisorFinished = finished;
@@ -95,7 +107,7 @@ public class InspectionController : MonoBehaviour
         // 已收班，显示督察的背影，但不能再把他当来客核验。重开时 Configure 会按当天规则恢复红外。
         visitorView.ConfigureMonitor(false);
         visitorView.ShowVisitor(currentVisitor);
-        conversations.PlayAudit(record, Leave);
+        conversations.PlayAudit(record, isFinalAudit, Leave);
     }
 
     public bool BeginInspection(VisitorData visitor, DocumentRules rules)
@@ -105,7 +117,13 @@ public class InspectionController : MonoBehaviour
         currentVisitor = visitor;
         state = InspectionState.OpeningDialogue;
         visitorView.ShowVisitor(visitor);
-        bool hasDocuments = visitor.identityCard != null || (inspectPermits && visitor.entryPermit != null);
+        bool hasDocuments = false;
+        foreach (DocumentData document in visitor.GetPresentedDocuments(rules))
+        {
+            if (document == null) continue;
+            hasDocuments = true;
+            break;
+        }
         string opening = visitor.storyGroup;
         if (string.IsNullOrEmpty(opening)) opening = "P";
         conversations.PlayOpening(visitor, opening, hasDocuments, PresentDocuments, EnableDecision, Leave);
@@ -116,10 +134,7 @@ public class InspectionController : MonoBehaviour
     {
         if (currentVisitor.storyVisit != null)
             visitorView.ChangePose(currentVisitor.storyVisit.offeringPortrait);
-        if (inspectPermits)
-            documentDesk.ShowDocuments(new[] { currentVisitor.identityCard, currentVisitor.entryPermit });
-        else
-            documentDesk.ShowDocument(currentVisitor.identityCard);
+        documentDesk.ShowDocuments(currentVisitor.GetPresentedDocuments(dayRules));
     }
 
     private void EnableDecision()
@@ -146,14 +161,16 @@ public class InspectionController : MonoBehaviour
         SetButtons(false);
         bool isPractice = supervisorFinished != null;
         InspectionReason reason = InspectionReason.None;
+        string explanation = null;
         if (!isPractice)
         {
             reason = standardResult.firstReason;
-            DecisionSubmitted?.Invoke(currentVisitor, decision, standardResult);
+            if (reason >= InspectionReason.MissingCargo) explanation = standardResult.reasons[0];
+            DecisionSubmitted?.Invoke(currentVisitor, decision, standardResult, visitorView.HasScannedVisitor);
         }
         if (currentVisitor.storyVisit != null)
             visitorView.ChangePose(currentVisitor.storyVisit.responsePortrait);
-        conversations.PlayResponse(decision, isPractice, reason);
+        conversations.PlayResponse(decision, isPractice, reason, explanation);
     }
 
     private void Leave()

@@ -168,7 +168,8 @@ public static class DialogueImporter
 
     private static void ValidateRejection(List<DialogueLine> lines)
     {
-        int[] reasons = new int[Enum.GetValues(typeof(InspectionReason)).Length];
+        // 新证件直接使用核验时的理由，补充表只需校验原有证件的台词。
+        int[] reasons = new int[(int)InspectionReason.PermitType + 1];
         float total = 0;
         int replies = 0;
         HashSet<int> regular = new HashSet<int>();

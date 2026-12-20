@@ -9,7 +9,10 @@ public enum InspectionReason
     MissingNumber = 5, MissingName = 6, MissingSettlement = 7, MissingPermit = 8,
     WrongStamp = 9, WrongNumber = 10, WrongName = 11, WrongSettlement = 12,
     NonLocal = 13, DifferentHolder = 14, Altered = 15, District = 16, PermitDate = 17,
-    PermitStamp = 18, CardType = 19, CardDate = 20, PermitType = 21
+    PermitStamp = 18, CardType = 19, CardDate = 20, PermitType = 21,
+    MissingCargo = 22, CargoHolder, CargoContents, CargoQuantity, CargoDate, CargoStamp,
+    MissingQuarantine, QuarantineHolder, QuarantineNumber, QuarantineStatus, QuarantineDate, QuarantineStamp,
+    MissingArms, ArmsHolder, ArmsItem, ArmsRestriction, ArmsStamp, SpecialPermitType, ForgedFreightSet
 }
 
 // 只保存本次标准答案，不操作场景和按钮。
@@ -26,6 +29,7 @@ public class InspectionResult
     }
 
     public bool shouldReport;
+    public bool needsInfraredScan;
     public InspectionDecision ExpectedDecision
     {
         get
@@ -51,13 +55,29 @@ public static class InspectionEvaluator
 
         InspectionResult result = new InspectionResult();
         result.shouldReport = rules.enableReporting && visitor.isImpostor;
+        result.needsInfraredScan = rules.inspectArms && visitor.itemVisibility == ItemVisibility.Hidden;
         DocumentData card = visitor.identityCard;
         if (card == null)
         {
             result.AddReason(InspectionReason.MissingCard, "未提交身份证。");
+            // 过去的固定案例遇到无身份证时只记这一项。新增证件仍逐项检查。
+            CheckSpecialPermits(visitor, rules, currentDate, result);
             return result;
         }
 
+        CheckIdentity(visitor, card, rules, currentDate, result);
+        if (rules.inspectEntryPermits)
+            CheckPermit(visitor, card, rules, currentDate, result);
+        else if (!string.IsNullOrEmpty(rules.localSettlement) && visitor.settlement != rules.localSettlement)
+            result.AddReason(InspectionReason.NonLocal, "今天仅限本地居民通行。");
+        CheckSpecialPermits(visitor, rules, currentDate, result);
+        result.documentsValid = result.reasons.Count == 0;
+        return result;
+    }
+
+    private static void CheckIdentity(VisitorData visitor, DocumentData card, DocumentRules rules,
+        DateTime currentDate, InspectionResult result)
+    {
         if (card.documentType != DocumentType.IdentityCard) result.AddReason(InspectionReason.CardType, "未提交正确类型的身份证。");
         if (string.IsNullOrWhiteSpace(card.personName))
             result.AddReason(InspectionReason.MissingName, "身份证缺少姓名。");
@@ -91,12 +111,110 @@ public static class InspectionEvaluator
         else if (card.stampId != rules.validStampId || card.stamp != rules.validStamp)
             result.AddReason(InspectionReason.WrongStamp, "身份证核验印章无效。");
 
-        if (rules.inspectEntryPermits)
-            CheckPermit(visitor, card, rules, currentDate, result);
-        else if (!string.IsNullOrEmpty(rules.localSettlement) && visitor.settlement != rules.localSettlement)
-            result.AddReason(InspectionReason.NonLocal, "今天仅限本地居民通行。");
-        result.documentsValid = result.reasons.Count == 0;
-        return result;
+    }
+
+    private static void CheckSpecialPermits(VisitorData visitor, DocumentRules rules, DateTime today,
+        InspectionResult result)
+    {
+        if (visitor.luggageType == LuggageType.BulkCargo)
+        {
+            if (rules.inspectCargo) CheckCargo(visitor, rules, today, result);
+            if (rules.inspectQuarantine) CheckQuarantine(visitor, rules, today, result);
+        }
+        if (rules.inspectArms && visitor.itemVisibility != ItemVisibility.None)
+            CheckArms(visitor, rules, result);
+    }
+
+    private static void CheckCargo(VisitorData visitor, DocumentRules rules, DateTime today, InspectionResult result)
+    {
+        DocumentData cargo = visitor.cargoPermit;
+        if (cargo == null)
+        {
+            result.AddReason(InspectionReason.MissingCargo, "大宗货物缺运货许可证。");
+            return;
+        }
+
+        if (!CheckType(cargo, DocumentType.CargoPermit, "运货许可证", result)) return;
+        if (!MatchesHolder(cargo, visitor))
+            result.AddReason(InspectionReason.CargoHolder, "运货许可证持有人与身份证不符。");
+        if (cargo.cargoName != visitor.cargoName)
+            result.AddReason(InspectionReason.CargoContents, "运货许可证货物与实物不符。");
+        if (cargo.cargoQuantity != visitor.cargoQuantity)
+            result.AddReason(InspectionReason.CargoQuantity, "运货许可证数量与实物不符。");
+        if (!IsInDate(cargo, rules, today))
+            result.AddReason(InspectionReason.CargoDate, "运货许可证通行时限无效。");
+        if (!HasSeal(cargo, rules))
+            result.AddReason(InspectionReason.CargoStamp, "运货许可证审批章无效。");
+    }
+
+    private static void CheckQuarantine(VisitorData visitor, DocumentRules rules, DateTime today, InspectionResult result)
+    {
+        DocumentData certificate = visitor.quarantineCertificate;
+        if (certificate == null)
+        {
+            result.AddReason(InspectionReason.MissingQuarantine, "大宗货物缺检疫认证。");
+            return;
+        }
+
+        if (!CheckType(certificate, DocumentType.QuarantineCertificate, "检疫认证", result)) return;
+        if (!MatchesHolder(certificate, visitor))
+            result.AddReason(InspectionReason.QuarantineHolder, "检疫认证持有人与身份证不符。");
+        // 没有运货证时已经记录缺证，只有拿得到两份材料时才判号码不一致。
+        if (visitor.cargoPermit != null && (string.IsNullOrWhiteSpace(certificate.cargoPermitNumber) ||
+            certificate.cargoPermitNumber != visitor.cargoPermit.cargoPermitNumber))
+            result.AddReason(InspectionReason.QuarantineNumber, "检疫认证与运货许可证编号不符。");
+        if (certificate.quarantineStatus != DocumentRules.PassedQuarantine)
+            result.AddReason(InspectionReason.QuarantineStatus, "货物检疫结果不合格。");
+        if (!IsInDate(certificate, rules, today))
+            result.AddReason(InspectionReason.QuarantineDate, "检疫认证有效期无效。");
+        if (!HasSeal(certificate, rules))
+            result.AddReason(InspectionReason.QuarantineStamp, "检疫认证公章无效。");
+    }
+
+    private static void CheckArms(VisitorData visitor, DocumentRules rules, InspectionResult result)
+    {
+        DocumentData arms = visitor.armsPermit;
+        if (arms == null)
+        {
+            result.AddReason(InspectionReason.MissingArms, "携带管制物品但未提交持械许可证。");
+            return;
+        }
+
+        if (!CheckType(arms, DocumentType.ArmsPermit, "持械许可证", result)) return;
+        if (!MatchesHolder(arms, visitor))
+            result.AddReason(InspectionReason.ArmsHolder, "持械许可证持有人与身份证不符。");
+        if (arms.controlledItem != visitor.controlledItem)
+            result.AddReason(InspectionReason.ArmsItem, "持械许可证器械类型与实物不符。");
+        if (arms.useRestriction != DocumentRules.TransitOnly)
+            result.AddReason(InspectionReason.ArmsRestriction, "持械许可证使用限制无效。");
+        if (!HasSeal(arms, rules))
+            result.AddReason(InspectionReason.ArmsStamp, "持械许可证审批章无效。");
+    }
+
+    private static bool CheckType(DocumentData document, DocumentType type, string title, InspectionResult result)
+    {
+        if (document.documentType == type) return true;
+        result.AddReason(InspectionReason.SpecialPermitType, title + "类型不符。");
+        return false;
+    }
+
+    private static bool MatchesHolder(DocumentData document, VisitorData visitor)
+    {
+        if (visitor.identityCard != null) return document.personName == visitor.identityCard.personName;
+        return document.personName == visitor.visitorName;
+    }
+
+    private static bool IsInDate(DocumentData document, DocumentRules rules, DateTime today)
+    {
+        if (!DateTime.TryParseExact(document.validUntil, "yyyy-MM-dd", CultureInfo.InvariantCulture,
+            DateTimeStyles.None, out DateTime end)) return false;
+        return end > today || (rules.expiryDateInclusive && end == today);
+    }
+
+    private static bool HasSeal(DocumentData document, DocumentRules rules)
+    {
+        return document.stamp != null && document.stamp == rules.permitStamp &&
+            document.stampId == rules.SealIdFor(document.documentType);
     }
 
     private static void CheckPermit(VisitorData visitor, DocumentData card, DocumentRules rules,

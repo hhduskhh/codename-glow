@@ -39,7 +39,7 @@ public class VisitorSpawner : MonoBehaviour
     }
 
     // 有固定名次的剧情需要保留前面的叫号，避免到点后跳过普通访客导致剧情提前出场。
-    public int KeepRemainingStories()
+    public void KeepRemainingStories()
     {
         int write = nextIndex;
         for (int i = visitors.Length - 1; i >= nextIndex; i--)
@@ -55,7 +55,6 @@ public class VisitorSpawner : MonoBehaviour
             write++;
         }
         System.Array.Resize(ref visitors, write);
-        return write - nextIndex;
     }
 
     public bool TryGetNextVisitor(out VisitorData visitor)

@@ -90,6 +90,10 @@ public static class StageEightPlayCheck
             {
                 day = StageSixProperties.CreateFixture(day, false);
                 reference.objectReferenceValue = day;
+                // 这套检查核对旧名单的固定动作。正式场景后来增加了逐句表情，旧副本继续用它自己的姿势。
+                var view = new SerializedObject(Object.FindObjectOfType<VisitorView>());
+                view.FindProperty("expressions").ClearArray();
+                view.ApplyModifiedPropertiesWithoutUndo();
                 if (round == 3)
                 {
                     day.durationSeconds = 1f;

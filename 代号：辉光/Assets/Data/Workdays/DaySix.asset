@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aff36911e0bd2034bab80373b55e9895, type: 3}
+  m_Name: DaySix
+  m_EditorClassIdentifier:
+  workdayId: 第 6 关
+  rules: {fileID: 11400000, guid: 13eb784ebcec44eab131c2825ef377bd, type: 2}
+  caseLibrary: {fileID: 11400000, guid: 57ccc23edd7f47d2a7caf1c2acb989a5, type: 2}
+  visitors: []
+  hasSupervisorTutorial: 0
+  durationSeconds: 300
+  startHour: 8
+  endHour: 18
+  briefing:
+  - 今天是综合考核。身份证、入境、货运、检疫和持械条例全部照常执行。
+  - 今天伪造材料的人更多。外露物品看监控，夹层要用红外；发现身体异常就上报。
+  - 收班时我可能抽查一笔。抽到误判会额外扣分。
+  finalAuditChance: 0.5
+  finalAuditPenalty: 1

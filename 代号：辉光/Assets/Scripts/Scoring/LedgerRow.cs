@@ -28,7 +28,8 @@ public class LedgerRow : MonoBehaviour
         verdict.rectTransform.anchoredPosition = new Vector2(958, -36.5f);
         verdict.rectTransform.sizeDelta = new Vector2(255, 43);
         verdict.alignment = TextAlignmentOptions.Left;
-        verdict.text = record.Outcome() + "  " + record.scoreChange + " 分";
+        verdict.text = record.Outcome() + "  " + (record.scoreChange - record.AuditPenalty) + " 分";
+        if (record.AuditPenalty > 0) reasons.text += " 抽查另扣 " + record.AuditPenalty + " 分。";
         if (record.isCorrect)
         {
             verdict.color = new Color32(146, 204, 180, 255);

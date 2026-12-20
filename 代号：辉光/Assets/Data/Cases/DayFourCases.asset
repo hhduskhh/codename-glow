@@ -13,14 +13,20 @@ MonoBehaviour:
   m_Name: DayFourCases
   m_EditorClassIdentifier:
   slots:
-  - label: "\u5916\u5730\u53CC\u8BC1"
+  - label: 普通旅客免检
     fromOutside: 1
     isImpostor: 0
+    luggageType: 1
+    itemVisibility: 1
     possibilities: 00000000
-  - label: "\u8EAB\u4EFD\u8BC1\u95EE\u9898"
-    fromOutside: 0
+  - label: 货运检疫
+    fromOutside: 1
     isImpostor: 0
-    possibilities: 020000000a00000003000000
+    luggageType: 2
+    itemVisibility: 0
+    possibilities: 000000001c0000001e0000001f0000002000000021000000
+    impostorChance: 0.25
+    impostorPossibilities: 0000000028000000
   storyVisits:
   - afterRegular: 2
     keepRankAtClosing: 1

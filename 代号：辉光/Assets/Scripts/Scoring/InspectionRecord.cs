@@ -16,9 +16,18 @@ public class InspectionRecord
     public string reasons;
     public bool isCorrect;
     public int scoreChange;
+    public bool missedInfrared;
+    public int AuditPenalty { get; private set; }
+
+    // 抽查只改当天这一笔的扣分，反复打开结算也不会再次扣除。
+    public void ApplyAuditPenalty(int points)
+    {
+        if (!isCorrect && AuditPenalty == 0 && points > 0) AuditPenalty = points;
+    }
 
     public string Outcome()
     {
+        if (missedInfrared) return "漏扫放行";
         if (decision == expectedDecision) return "正确" + DecisionText(decision);
         if (expectedDecision == InspectionDecision.Report)
         {
@@ -33,7 +42,9 @@ public class InspectionRecord
     // 抽查和收班引用同一行记录，避免两处显示不同的判定。
     public string DecisionSummary()
     {
-        return "你选择" + DecisionText(decision) + "，应" + DecisionText(expectedDecision) + "。";
+        string expected = DecisionText(expectedDecision);
+        if (missedInfrared && expectedDecision == InspectionDecision.Approve) expected = "红外查验后放行";
+        return "你选择" + DecisionText(decision) + "，应" + expected + "。";
     }
 
     public static string DecisionText(InspectionDecision decision)

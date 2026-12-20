@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -11,7 +13,8 @@ public class RulebookUI : MonoBehaviour
     [SerializeField] private DocumentRules rules;
     private bool isOpen;
     [SerializeField] private Button nextPageButton;
-    private bool showingPermit;
+    private readonly List<DocumentType> pages = new List<DocumentType>();
+    private int page;
     // 翻回身份证页再关闭时，仍然算本次已查看许可证。
     private bool hasViewedPermit;
     public event System.Action<bool> PageClosed;
@@ -19,6 +22,12 @@ public class RulebookUI : MonoBehaviour
     public void Configure(DocumentRules dayRules)
     {
         rules = dayRules;
+        pages.Clear();
+        pages.Add(DocumentType.IdentityCard);
+        if (rules.inspectEntryPermits) pages.Add(DocumentType.EntryPermit);
+        if (rules.inspectCargo) pages.Add(DocumentType.CargoPermit);
+        if (rules.inspectQuarantine) pages.Add(DocumentType.QuarantineCertificate);
+        if (rules.inspectArms) pages.Add(DocumentType.ArmsPermit);
         // 第一天只有一页，把关闭按钮移到书页中央。
         RectTransform close = closeButton.GetComponent<RectTransform>();
         float center = 355f;
@@ -29,11 +38,27 @@ public class RulebookUI : MonoBehaviour
 
     public void TogglePage()
     {
-        if (!isOpen || !rules.inspectEntryPermits) return;
-        showingPermit = !showingPermit;
-        if (showingPermit) hasViewedPermit = true;
-        if (showingPermit) sampleView.ShowPermitSample(rules);
-        else sampleView.ShowFormatSample(rules);
+        if (!isOpen || pages.Count < 2) return;
+        page = (page + 1) % pages.Count;
+        ShowPage();
+    }
+
+    private void ShowPage()
+    {
+        DocumentType type = pages[page];
+        if (type == DocumentType.IdentityCard) sampleView.ShowFormatSample(rules);
+        else if (type == DocumentType.EntryPermit)
+        {
+            hasViewedPermit = true;
+            sampleView.ShowPermitSample(rules);
+        }
+        else sampleView.ShowSpecialSample(type, rules);
+
+        if (nextPageButton != null && pages.Count > 1)
+        {
+            TMP_Text label = nextPageButton.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.text = $"翻页  {page + 1}/{pages.Count}";
+        }
     }
 
     private void Awake()
@@ -54,12 +79,9 @@ public class RulebookUI : MonoBehaviour
     public void Open()
     {
         if (rulebookPanel == null || isOpen) return;
-        if (rules != null)
-        {
-            if (sampleView != null) sampleView.ShowFormatSample(rules);
-        }
-        showingPermit = false;
         hasViewedPermit = false;
+        page = 0;
+        if (sampleView != null && pages.Count > 0) ShowPage();
         isOpen = true;
         // 范本只供对照。处置按钮的可用状态始终由 InspectionController 管理。
         rulebookPanel.SetActive(true);

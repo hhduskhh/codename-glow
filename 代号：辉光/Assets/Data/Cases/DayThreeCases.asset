@@ -13,18 +13,24 @@ MonoBehaviour:
   m_Name: DayThreeCases
   m_EditorClassIdentifier:
   slots:
-  - label: "\u5916\u5730\u53CC\u8BC1"
+  - label: 外地货运齐证
     fromOutside: 1
     isImpostor: 0
+    luggageType: 2
+    itemVisibility: 0
     possibilities: 00000000
-  - label: "\u8EAB\u4EFD\u8BC1\u95EE\u9898"
+  - label: 随身小件免证
     fromOutside: 0
     isImpostor: 0
-    possibilities: 020000000a00000003000000
-  - label: 许可问题
+    luggageType: 1
+    itemVisibility: 1
+    possibilities: 00000000
+  - label: 货运材料异常
     fromOutside: 1
     isImpostor: 0
-    possibilities: 08000000110000000e0000000f00000012000000
+    luggageType: 2
+    itemVisibility: 0
+    possibilities: 1600000018000000190000001a0000001b000000
   storyVisits:
   - afterRegular: 1
     keepRankAtClosing: 1
@@ -56,6 +62,9 @@ MonoBehaviour:
   - afterRegular: 3
     keepRankAtClosing: 1
     group: Frog
+    fromOutside: 1
+    luggageType: 2
+    additionalIssue: 27
     displayName: 奶大蛙
     appearance: {fileID: 11400000, guid: 3f807927912d4d90985454e71a037b4b, type: 2}
     issue: 9

@@ -8,7 +8,11 @@ public class VisitorCase
     public string label;
     public bool fromOutside;
     public bool isImpostor;
+    public LuggageType luggageType;
+    public ItemVisibility itemVisibility;
     public InspectionReason[] possibilities;
+    [Range(0, 1)] public float impostorChance;
+    public InspectionReason[] impostorPossibilities;
 }
 
 // 固定出场只绑定到某一天的案例库，姓名和普通访客的随机顺序不参与剧情判定。
@@ -23,7 +27,11 @@ public class StoryVisit
     public string displayName;
     public VisitorData appearance;
     public InspectionReason issue;
+    public InspectionReason additionalIssue;
     public bool isImpostor;
+    public bool fromOutside;
+    public LuggageType luggageType;
+    public ItemVisibility itemVisibility;
     [Tooltip("没有单独动作时留空，沿用当前姿势。")]
     public Sprite offeringPortrait;
     public Sprite responsePortrait;

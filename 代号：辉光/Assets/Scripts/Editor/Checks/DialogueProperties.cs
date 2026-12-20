@@ -19,7 +19,38 @@ public static class DialogueProperties
         CheckDateBoundary(second);
         CheckReasonText();
         CheckDialogue(db);
+        CheckFatherDialogue(db);
         CheckRules(first, second);
+    }
+
+    private static void CheckFatherDialogue(DialogueDatabase db)
+    {
+        // 女儿没进城时，即使玩家批准母亲通行，她也会回头去找女儿。
+        foreach (InspectionDecision decision in Enum.GetValues(typeof(InspectionDecision)))
+        {
+            WorkdayProgress.NewGame();
+            WorkdayProgress.GoHome("one", Array.Empty<InspectionRecord>());
+            WorkdayProgress.StartNextDay();
+            WorkdayProgress.GoHome("two", new[]
+            {
+                new InspectionRecord { storyGroup = "Girl", decision = InspectionDecision.Reject }
+            });
+            WorkdayProgress.StartNextDay();
+            WorkdayProgress.GoHome("three", new[]
+            {
+                new InspectionRecord { storyGroup = "Family_Mother", decision = decision }
+            });
+            bool mentionsMother = false;
+            foreach (DialogueLine line in db.FindLines("FfN"))
+            {
+                if (!line.text.Contains("她也来过")) continue;
+                mentionsMother = true;
+                Check(!WorkdayProgress.MotherEntered && line.text.Contains("她没进城") &&
+                    !line.text.Contains("证件") && !line.text.Contains("审核"), "误称已获放行的母亲没通过审核");
+            }
+            Check(mentionsMother, "父亲对白丢了母亲的去向");
+        }
+        WorkdayProgress.NewGame();
     }
 
     private static void Check(bool ok, string message)
@@ -95,7 +126,10 @@ public static class DialogueProperties
             float roll = i / 1000f;
             foreach (InspectionReason reason in Enum.GetValues(typeof(InspectionReason)))
             {
-                DialogueLine[] reply = db.SelectLines("PJF", true, reason, roll);
+                if (reason == InspectionReason.ForgedFreightSet) continue; // 生成案例时拆成两张证各自的问题。
+                string explanation = null;
+                if (reason >= InspectionReason.MissingCargo) explanation = "本次核验依据 " + (int)reason;
+                DialogueLine[] reply = db.SelectLines("PJF", true, reason, roll, explanation);
                 Check(reply[0].sequence == 1 && reply[reply.Length - 1].nextGroup == "END", "拒绝没有正常结束");
                 if (reason == InspectionReason.None)
                 {
@@ -105,11 +139,13 @@ public static class DialogueProperties
                 }
                 Check(reply[1].reason == (int)reason && reply[2].occasion == DialogueOccasion.Reaction,
                     "拒绝原因串线 " + reason);
+                if (explanation != null)
+                    Check(reply[1].type == "player" && reply[1].text == explanation, "新证件没有说出实际拒绝依据");
                 if (roll < 0.5f) Check(reply.Length == 3, "直接离场后仍有台词");
                 else Check(reply.Length == 4 && reply[3].sequence == 4, "求情没有答复 " + roll);
             }
         }
-        Debug.Log("GLOW PROPERTY PASS rolls=1001 reasons=22 missing/partial/wrong-rejection/plea/approval");
+        Debug.Log("GLOW PROPERTY PASS rolls=1001 reasons=40 missing/partial/wrong-rejection/plea/approval");
     }
 
     private static void CheckRules(WorkdayData first, WorkdayData second)

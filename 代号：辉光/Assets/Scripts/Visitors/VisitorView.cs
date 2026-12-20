@@ -46,9 +46,11 @@ public class VisitorView : MonoBehaviour
         StopPose();
     }
 
-    public void ConfigureMonitor(bool enableInfrared)
+    public bool HasScannedVisitor => monitor != null && monitor.HasScannedVisitor;
+
+    public void ConfigureMonitor(bool enableInfrared, bool showArmsClues = false)
     {
-        if (monitor != null) monitor.Configure(enableInfrared);
+        if (monitor != null) monitor.Configure(enableInfrared, showArmsClues);
     }
 
     public void ShowVisitor(VisitorData visitor)

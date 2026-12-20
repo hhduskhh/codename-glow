@@ -59,6 +59,8 @@ public class WorkdayController : MonoBehaviour
 
         visitorCounter.TurnOff();
         if (workday.hasSupervisorTutorial) inspection.PlayTutorial(StartWorkday);
+        else if (workday.briefing != null && workday.briefing.Length > 0)
+            inspection.PlayBriefing(workday.briefing, StartWorkday);
         else StartWorkday();
     }
 
@@ -90,6 +92,7 @@ public class WorkdayController : MonoBehaviour
     private void StartWorkday()
     {
         if (state != WorkdayState.Tutorial) return;
+        inspection.Configure(workday.rules, tutorial);
         scoreTracker.ClearRecords();
         spawner.StartDay(workday);
         visitorCounter.ShowRemaining(spawner.Count);
@@ -179,8 +182,8 @@ public class WorkdayController : MonoBehaviour
     {
         state = WorkdayState.Closing;
         UpdateClock(1f);
-        if (spawner.KeepRemainingStories() > 0)
-            visitorCounter.ShowRemaining(spawner.Count - scoreTracker.Records.Count);
+        spawner.KeepRemainingStories();
+        visitorCounter.ShowRemaining(spawner.Count - scoreTracker.Records.Count);
         FinishScheduledVisits();
     }
 
@@ -192,9 +195,10 @@ public class WorkdayController : MonoBehaviour
         else SettleWorkday();
     }
 
-    private void RecordDecision(VisitorData visitor, InspectionDecision decision, InspectionResult standard)
+    private void RecordDecision(VisitorData visitor, InspectionDecision decision, InspectionResult standard,
+        bool hasScanned)
     {
-        scoreTracker.RecordDecision(workday.workdayId, visitor, decision, standard);
+        scoreTracker.RecordDecision(workday.workdayId, visitor, decision, standard, hasScanned);
         // 叫号时仍算待办，只有正式记账后才扣除当前访客。
         visitorCounter.ShowRemaining(spawner.Count - scoreTracker.Records.Count);
     }
@@ -206,12 +210,17 @@ public class WorkdayController : MonoBehaviour
         if (rulebook != null) rulebook.FinishDay();
 
         // 从已办记录中抽一次。即使到点时仍有访客，也先等他离场，再让督察进场。
-        if (workday.auditAtClosing && scoreTracker.Records.Count > 0)
+        if (scoreTracker.Records.Count > 0 && (workday.auditAtClosing || workday.HasFinalAudit))
         {
-            state = WorkdayState.Auditing;
             int index = UnityEngine.Random.Range(0, scoreTracker.Records.Count);
-            inspection.PlayAudit(scoreTracker.Records[index], ShowSettlement);
-            return;
+            InspectionRecord record = workday.DrawAudit(scoreTracker.Records, UnityEngine.Random.value, index);
+            if (record != null)
+            {
+                state = WorkdayState.Auditing;
+                if (workday.HasFinalAudit) record.ApplyAuditPenalty(workday.finalAuditPenalty);
+                inspection.PlayAudit(record, workday.HasFinalAudit, ShowSettlement);
+                return;
+            }
         }
         ShowSettlement();
     }

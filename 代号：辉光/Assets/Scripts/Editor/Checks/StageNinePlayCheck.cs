@@ -128,7 +128,8 @@ public static class StageNinePlayCheck
                 }
                 StageFiveEvidence.Capture("day" + day, "Logs/Nine", "ApproveButton");
                 Require(summary.TotalScore == counts[day] && records.Count == counts[day], "人数或分数错误");
-                Require((GameObject.Find("GoHomeButton") != null) == (day < 4), "回家按钮错误");
+                // 正式版已接通第五天。这套旧检查仍在第四天返回主菜单，复查前四天的账目。
+                Require(GameObject.Find("GoHomeButton") != null, "前四天应当可以回家");
                 if (day < 4)
                 {
                     var next = ButtonNamed("GoHomeButton").GetComponentInChildren<TMPro.TMP_Text>();
