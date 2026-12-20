@@ -701,7 +701,7 @@ MonoBehaviour:
       occasion: 10
       reason: -1
       weight: 0
-      text: "\u5982\u679C\u5F85\u68C0\u4EBA\u4E0D\u79BB\u5F00\uFF0C\u5C31\u6309\u4E0B\u53F3\u624B\u8FB9\u7684\u4E0A\u62A5\u6309\u94AE"
+      text: "\u660E\u5929\u8D77\uFF0C\u5982\u679C\u5F85\u68C0\u4EBA\u4E0D\u79BB\u5F00\uFF0C\u5C31\u6309\u53F3\u624B\u8FB9\u7684\u4E0A\u62A5\u6309\u94AE"
       nextGroup:
       isPause: 0
       isBranch: 0

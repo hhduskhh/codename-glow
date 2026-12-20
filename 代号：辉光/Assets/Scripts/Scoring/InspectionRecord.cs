@@ -17,6 +17,19 @@ public class InspectionRecord
     public bool isCorrect;
     public int scoreChange;
 
+    public string Outcome()
+    {
+        if (decision == expectedDecision) return "正确" + DecisionText(decision);
+        if (expectedDecision == InspectionDecision.Report)
+        {
+            if (decision == InspectionDecision.Reject) return "拦下但漏报";
+            return "放走伪人";
+        }
+        if (decision == InspectionDecision.Report) return "误报";
+        if (decision == InspectionDecision.Reject) return "误拒";
+        return "误放";
+    }
+
     // 抽查和收班引用同一行记录，避免两处显示不同的判定。
     public string DecisionSummary()
     {

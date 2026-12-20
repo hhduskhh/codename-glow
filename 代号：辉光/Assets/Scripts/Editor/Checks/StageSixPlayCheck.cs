@@ -116,7 +116,7 @@ public static class StageSixPlayCheck
             if (scene == "Home")
             {
                 Require(round == 2 && WorkdayProgress.CompletedDay.Count == 6, "回家缺少台账");
-                Require(Label("HomeDate").Contains("2745.06.01") && Label("HomeSummary").Contains("正确判断　　3"), "家中汇总错误");
+                Require(Label("HomeDate").Contains("2745.06.01") && Label("HomeSummary").Contains("正确 3"), "家中汇总错误");
                 if (++homeFrames < 15) return;
                 var background = GameObject.Find("HomeBackground").GetComponent<Image>();
                 Require(background.isActiveAndEnabled && background.sprite != null, "回家后显示了空背景");
@@ -176,15 +176,14 @@ public static class StageSixPlayCheck
             }
             if (line.occasion == DialogueOccasion.Audit)
             {
-                Require(Second && count == 6 && Label("Speaker") == "司寇丹" && line.sequence == ++auditLines,
+                Require(Second && count == 6 && line.speaker == "Superior" && line.sequence == ++auditLines,
                     "抽查日期、时机或顺序不对");
                 Require(!GameObject.Find("InfraredButton").GetComponent<Button>().IsInteractable(), "抽查仍能对督察使用红外");
             }
             if (line.occasion == DialogueOccasion.Tutorial)
             {
-                string speaker = "司寇丹";
-                if (line.type == "player") speaker = "检查员";
-                Require(Label("Speaker") == speaker, "教学说话人错误 " + line.text);
+                // 窗口已改成左右气泡，CheckBubbles 检查方向，这里检查对白角色。
+                Require(line.speaker == "Superior" || line.speaker == "Player", "教学角色错误 " + line.text);
                 Tutorial(line);
                 return;
             }
@@ -297,13 +296,17 @@ public static class StageSixPlayCheck
         }
     }
 
+    internal static string OpeningGroup(string role)
+    {
+        if (role == "Girl") return "Fd";
+        if (role == "Frog") return "MF";
+        return role;
+    }
+
     private static void CheckStory(VisitorData visitor, DialogueLine line)
     {
         Require(lastClock == "08:00", "剧情提前计时");
         string[] today = Second ? dayTwoGroups : groups;
-        string speaker = visitor.visitorName;
-        if (line.type == "player") speaker = "检查员";
-        Require(Label("Speaker") == speaker, "剧情对话说话人错误 " + line.text);
         if (pendingReply != null)
         {
             DialogueLine[] replies = table.FindLines(pendingReply);
@@ -316,7 +319,7 @@ public static class StageSixPlayCheck
             return;
         }
         Require(count < today.Length && visitor.storyGroup == today[count], "剧情跳人或串日");
-        Require(line == table.FindLines(today[count])[line.sequence - 1], "播放了其他人的台词");
+        Require(line == table.FindLines(OpeningGroup(today[count]))[line.sequence - 1], "播放了其他人的台词");
         Require((GameObject.Find("IdentityCard") != null) == (line.sequence >= 2), "剧情递证时机错误");
         if (round == 0 && line.sequence == (count == 2 ? 9 : 3))
             Capture("0" + (count + 1) + "-" + groups[count]);
@@ -391,7 +394,8 @@ public static class StageSixPlayCheck
             string suffix = "JT";
             if (choice == InspectionDecision.Reject) suffix = "JF";
             if (choice == InspectionDecision.Report) suffix = "Report";
-            pendingReply = v.storyGroup + suffix;
+            pendingReply = OpeningGroup(v.storyGroup) + suffix;
+            if (choice == InspectionDecision.Report) pendingReply = v.storyGroup + suffix;
             replyIndex = 0;
         }
         if (v.entryPermit)

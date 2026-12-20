@@ -35,13 +35,20 @@ public class SettlementLedger : MonoBehaviour
     {
         date.text = clockDate.text.Replace("-", " . ");
         score.text = summary.TotalScore.ToString();
-        totals.text = $"正确  {summary.Correct}     错误  {summary.Incorrect}";
+        int cumulative = WorkdayProgress.ConfirmedScore + summary.TotalScore;
+        totals.rectTransform.sizeDelta = new Vector2(470, 112);
+        score.rectTransform.anchoredPosition = new Vector2(362, -330);
+        totals.rectTransform.anchoredPosition = new Vector2(368, -478);
+        totals.fontSize = 23;
+        totals.text = $"正确 {summary.Correct}    错误 {summary.Incorrect}    累计 {cumulative} 分\n"
+            + $"昨日 {summary.OpeningBalance} 元    收入 {summary.Income} 元\n"
+            + $"支出 {summary.Spending} 元    余额 {summary.Balance} 元";
         emptyMessage.SetActive(records.Count == 0);
         while (rows.Count < records.Count)
         {
             rows.Add(Instantiate(template, template.transform.parent));
         }
-        // 当前每天最多六人。增加人数时等比缩小行，避免覆盖下方按钮。
+        // 样板预留六行，超过六人时等比缩小行，避免覆盖下方按钮。
         float scale = 6f / Mathf.Max(6, records.Count);
         for (int i = 0; i < rows.Count; i++)
         {

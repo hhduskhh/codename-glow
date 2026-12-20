@@ -138,6 +138,11 @@ internal static class QuickPlay
         if (scene == "Home")
         {
             Status = "在家中，点击「开始下一天」。";
+            if (automatic && WorkdayProgress.Supplies == 0 && PlayCheckTools.ButtonNamed("BuySupplyButton").IsInteractable())
+            {
+                Click("BuySupplyButton", "买今晚的物资");
+                return;
+            }
             if (automatic) Click("NextDayButton", "开始第 " + (WorkdayProgress.DayNumber + 1) + " 天");
             return;
         }

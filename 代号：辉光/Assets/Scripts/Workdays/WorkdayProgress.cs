@@ -4,9 +4,29 @@ using UnityEngine;
 // 场景切换时只保存这一局已经办完的记录，不保留游戏物体或临时证件。
 public static class WorkdayProgress
 {
-    private static readonly List<InspectionRecord> completedDay = new List<InspectionRecord>();
+    // 每天只在回家时保存一次。当天预览随检查站场景一起销毁。
+    private static readonly Dictionary<int, InspectionRecord[]> history = new Dictionary<int, InspectionRecord[]>();
+    private static readonly Dictionary<int, WorkdaySummary> bills = new Dictionary<int, WorkdaySummary>();
+    public static int ConfirmedScore { get; private set; }
+    public static int Balance { get; private set; }
+    public static int Supplies { get; private set; }
+    public static bool IsHealthy { get; private set; }
+    public static bool HasLostHealth { get; private set; }
+    private static int lastCompleted;
+
+    public static IReadOnlyList<InspectionRecord> RecordsFor(int day)
+    {
+        if (history.TryGetValue(day, out InspectionRecord[] records)) return records;
+        return System.Array.Empty<InspectionRecord>();
+    }
+
+    public static WorkdaySummary BillFor(int day)
+    {
+        bills.TryGetValue(day, out WorkdaySummary bill);
+        return bill;
+    }
     private static readonly Dictionary<string, string> previousNames = new Dictionary<string, string>();
-    public static IReadOnlyList<InspectionRecord> CompletedDay => completedDay;
+    public static IReadOnlyList<InspectionRecord> CompletedDay => RecordsFor(lastCompleted);
     public static int DayNumber { get; private set; } = 1;
     public static string CompletedDate { get; private set; }
 
@@ -23,7 +43,11 @@ public static class WorkdayProgress
 
     public static void NewGame()
     {
-        completedDay.Clear();
+        history.Clear();
+        bills.Clear();
+        lastCompleted = ConfirmedScore = Balance = Supplies = 0;
+        IsHealthy = true;
+        HasLostHealth = false;
         CompletedDate = "";
         DayNumber = 1;
         DaughterEntered = false;
@@ -32,8 +56,15 @@ public static class WorkdayProgress
 
     public static void GoHome(string date, IReadOnlyList<InspectionRecord> records)
     {
-        completedDay.Clear();
-        completedDay.AddRange(records);
+        if (history.ContainsKey(DayNumber)) return;
+        var saved = new InspectionRecord[records.Count];
+        for (int i = 0; i < records.Count; i++) saved[i] = records[i];
+        history.Add(DayNumber, saved);
+        lastCompleted = DayNumber;
+        WorkdaySummary bill = Preview(saved);
+        bills.Add(DayNumber, bill);
+        Balance = bill.Balance;
+        ConfirmedScore += bill.TotalScore;
         foreach (InspectionRecord record in records)
         {
             bool approved = record.decision == InspectionDecision.Approve;
@@ -44,9 +75,33 @@ public static class WorkdayProgress
         CompletedDate = date;
     }
 
+    public static WorkdaySummary Preview(IReadOnlyList<InspectionRecord> records)
+    {
+        return new WorkdaySummary(records, Balance);
+    }
+
+    public static bool BuySupply()
+    {
+        WorkdaySummary bill = BillFor(DayNumber);
+        if (bill == null || !bill.TryBuySupply()) return false;
+        Balance = bill.Balance;
+        Supplies++;
+        return true;
+    }
+
     public static void StartNextDay()
     {
+        // 换日是唯一消耗时机，次日重开或连点不会重复扣除。
+        if (lastCompleted != DayNumber) return;
+        IsHealthy = Supplies > 0;
+        if (IsHealthy) Supplies--;
+        else HasLostHealth = true;
         DayNumber++;
+    }
+
+    public static void SkipToSecondDayForTesting()
+    {
+        if (DayNumber == 1 && lastCompleted == 0) DayNumber = 2;
     }
 
     // 最近的首位普通访客只用来避免马上重复，不影响任何局的得分。

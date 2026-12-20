@@ -41,13 +41,13 @@ public class SettlementUI : MonoBehaviour
 
     public void Show(string workdayId, IReadOnlyList<InspectionRecord> records)
     {
-        WorkdaySummary result = new WorkdaySummary(records);
+        WorkdaySummary result = WorkdayProgress.Preview(records);
         StringBuilder details = new StringBuilder();
         for (int i = 0; i < records.Count; i++)
         {
             InspectionRecord record = records[i];
             details.Append(i + 1).Append(". ").Append(record.visitorName)
-                .Append("  ").Append(record.isCorrect ? "正确" : "错误").AppendLine()
+                .Append("  ").Append(record.Outcome()).Append("  ").Append(record.scoreChange + " 分").AppendLine()
                 .Append(record.DecisionSummary()).AppendLine(record.reasons);
         }
 

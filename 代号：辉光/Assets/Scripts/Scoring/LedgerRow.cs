@@ -24,9 +24,13 @@ public class LedgerRow : MonoBehaviour
 
         correctMark.SetActive(record.isCorrect);
         wrongMark.SetActive(!record.isCorrect);
+        verdict.rectTransform.pivot = new Vector2(0, 0.5f);
+        verdict.rectTransform.anchoredPosition = new Vector2(958, -36.5f);
+        verdict.rectTransform.sizeDelta = new Vector2(255, 43);
+        verdict.alignment = TextAlignmentOptions.Left;
+        verdict.text = record.Outcome() + "  " + record.scoreChange + " 分";
         if (record.isCorrect)
         {
-            verdict.text = "正确";
             verdict.color = new Color32(146, 204, 180, 255);
             circle.color = new Color32(174, 157, 112, 255);
             stroke.color = new Color32(84, 116, 103, 6);
@@ -34,7 +38,6 @@ public class LedgerRow : MonoBehaviour
         }
         else
         {
-            verdict.text = "错误";
             verdict.color = new Color32(255, 112, 80, 255);
             circle.color = new Color32(211, 82, 48, 255);
             stroke.color = new Color32(191, 69, 38, 56);

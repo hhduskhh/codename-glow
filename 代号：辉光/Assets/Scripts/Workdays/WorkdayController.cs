@@ -66,7 +66,7 @@ public class WorkdayController : MonoBehaviour
     {
         // 第二天继续使用场景中的绑定，之后沿工作日配置找到本班和下一班。
         if (testSecondWorkday && WorkdayProgress.DayNumber == 1 && secondWorkday != null)
-            WorkdayProgress.StartNextDay();
+            WorkdayProgress.SkipToSecondDayForTesting();
 
         WorkdayData next = secondWorkday;
         for (int day = 1; day < WorkdayProgress.DayNumber && next != null; day++)

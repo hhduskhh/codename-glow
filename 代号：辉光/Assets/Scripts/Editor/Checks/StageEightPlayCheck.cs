@@ -241,7 +241,8 @@ public static class StageEightPlayCheck
             string suffix = "Report";
             if (choice == InspectionDecision.Approve) suffix = "JT";
             if (choice == InspectionDecision.Reject) suffix = "JF";
-            pending = visitor.storyGroup + suffix;
+            pending = StageSixPlayCheck.OpeningGroup(visitor.storyGroup) + suffix;
+            if (choice == InspectionDecision.Report) pending = visitor.storyGroup + suffix;
             Click("InfraredButton");
             if (frog && round == 0) Capture("infrared");
             Require(GameObject.Find("ScreenLabel").GetComponent<TMP_Text>().text.Contains("两处") == frog, "红外串人");
@@ -268,7 +269,7 @@ public static class StageEightPlayCheck
         var back = GameObject.Find("MonitorBack").GetComponent<Image>();
         Require(back.enabled && back.sprite == visit.appearance.backPlaceholder, "背影错误");
         Sprite pose = visit.appearance.frontPortrait;
-        if (line.isPause || pending != null)
+        if (line.sequence >= 2 || line.isPause || pending != null)
         {
             if (visit.offeringPortrait) pose = visit.offeringPortrait;
             var card = GameObject.Find("IdentityCard/PhotoImage").GetComponent<Image>();

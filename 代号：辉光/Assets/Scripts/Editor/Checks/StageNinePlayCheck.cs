@@ -1,0 +1,211 @@
+using System;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using static PlayCheckTools;
+
+// 从菜单开始，复用快速试玩的拖动、翻页、红外和按钮操作，使用正式工作日。
+[InitializeOnLoad]
+public static class StageNinePlayCheck
+{
+    private const string Active = "Glow.Nine";
+    private static readonly int[] counts = { 0, 3, 7, 7, 4 };
+    private static double deadline;
+    private static int frame;
+    private static float visibleSince = -1;
+    private static string previous;
+    private static int wrongRounds;
+    private static bool replayedThird;
+    private static bool replayedFourth;
+    private static bool returned;
+    private static bool sawFather;
+    private static float captureFatherAt;
+    private static DialogueLine lastLine;
+    private static int purchases;
+    private static int lines;
+
+    static StageNinePlayCheck()
+    {
+        EditorApplication.update += Tick;
+    }
+
+    public static void Run()
+    {
+        StageNineProperties.Run();
+        SessionState.SetBool(Active, true);
+        QuickPlay.StepSeconds = 0.04f;
+        QuickPlay.Start(QuickPlay.Mode.Automatic);
+    }
+
+    private static void Tick()
+    {
+        if (!SessionState.GetBool(Active, false) || !EditorApplication.isPlaying || frame == Time.frameCount) return;
+        frame = Time.frameCount;
+        try
+        {
+            if (deadline == 0) deadline = EditorApplication.timeSinceStartup + 240;
+            Require(EditorApplication.timeSinceStartup < deadline, "试玩超时 " + QuickPlay.Status);
+            Time.timeScale = 5;
+            string scene = SceneManager.GetActiveScene().name;
+            bool settled = GameObject.Find("SettlementPanel");
+            int day = WorkdayProgress.DayNumber;
+            string screen = scene + day + settled;
+            if (screen != previous)
+            {
+                previous = screen;
+                visibleSince = Time.time;
+                Debug.Log("NINE " + screen);
+            }
+            if (returned && scene == "MainMenu")
+            {
+                Click("StartButton");
+                return;
+            }
+            if (returned && scene == "CheckPoint" && day == 1)
+            {
+                Require(WorkdayProgress.ConfirmedScore == 0 && WorkdayProgress.Balance == 0 &&
+                    WorkdayProgress.Supplies == 0 && WorkdayProgress.IsHealthy && !WorkdayProgress.HasLostHealth &&
+                    !WorkdayProgress.MotherEntered && !WorkdayProgress.DaughterEntered && WorkdayProgress.RecordsFor(3).Count == 0, "开新局未清空");
+                Debug.Log("NINE PASS lines=" + lines);
+                EditorApplication.Exit(0);
+                return;
+            }
+            if (scene == "Home" || settled)
+            {
+                if (Time.time - visibleSince < 1f) return;
+                if (scene == "Home" && Time.time - visibleSince < 10f) return;
+                if (scene == "Home")
+                {
+                    if (purchases == 0) StageFiveEvidence.Capture("before" + day, "Logs/Nine", "NextDayButton");
+                    var text = GameObject.Find("HomeSummary").GetComponent<TMPro.TMP_Text>();
+                    text.ForceMeshUpdate();
+                    Require(!text.isTextOverflowing && text.textInfo.lineCount == 4, "账单被折行 " + text.text);
+                    Debug.Log("BILL " + text.text.Replace("\n", " "));
+                    int target = 0;
+                    if (day == 1) target = 1;
+                    if (day == 3) target = 2;
+                    if (purchases < target)
+                    {
+                        Click("BuySupplyButton");
+                        purchases++;
+                        return;
+                    }
+                    int[] balances = { 0, 0, 7, 8 };
+                    Require(WorkdayProgress.Balance == balances[day], "余额错误");
+                    purchases = 0;
+                    StageFiveEvidence.Capture("home" + day, "Logs/Nine", "NextDayButton");
+                    Click("NextDayButton");
+                    return;
+                }
+                foreach (LedgerRow row in UnityEngine.Object.FindObjectsOfType<LedgerRow>())
+                foreach (var label in row.GetComponentsInChildren<TMPro.TMP_Text>())
+                {
+                    label.ForceMeshUpdate();
+                    Require(!label.isTextOverflowing && !label.isTextTruncated, "台账显示不全 " + label.text);
+                }
+                var records = UnityEngine.Object.FindObjectOfType<ScoreTracker>().Records;
+                var summary = new WorkdaySummary(records);
+                foreach (var row in records)
+                    Debug.Log($"NINE {day} {row.visitorName} {row.storyGroup} {row.decision} {row.scoreChange} {row.reasons}");
+                Debug.Log("NINE SCORE " + summary.TotalScore);
+                if (day == 2 && wrongRounds < 2)
+                {
+                    Require(records.Count == 7 && summary.TotalScore == 0 && WorkdayProgress.Balance == 0 &&
+                        !WorkdayProgress.DaughterEntered, "第二天全错或重开记账异常");
+                    StageFiveEvidence.Capture("wrong" + wrongRounds, "Logs/Nine", "ApproveButton");
+                    wrongRounds++;
+                    Click("RestartDayButton");
+                    return;
+                }
+                if (day >= 3)
+                {
+                    Require(WorkdayProgress.RecordsFor(1).Count == 3 && WorkdayProgress.RecordsFor(2).Count == 7 &&
+                        WorkdayProgress.RecordsFor(2)[0].decision == InspectionDecision.Approve, "重开改写了前两天记录");
+                }
+                if (day == 3 && !replayedThird)
+                {
+                    Require(summary.TotalScore == 5 && WorkdayProgress.DaughterEntered && !WorkdayProgress.MotherEntered, "预览污染剧情");
+                    StageFiveEvidence.Capture("retry", "Logs/Nine", "ApproveButton");
+                    replayedThird = true;
+                    Click("RestartDayButton");
+                    return;
+                }
+                StageFiveEvidence.Capture("day" + day, "Logs/Nine", "ApproveButton");
+                Require(summary.TotalScore == counts[day] && records.Count == counts[day], "人数或分数错误");
+                Require((GameObject.Find("GoHomeButton") != null) == (day < 4), "回家按钮错误");
+                if (day < 4) Click("GoHomeButton");
+                else
+                {
+                    var preview = WorkdayProgress.Preview(records);
+                    Require(WorkdayProgress.ConfirmedScore + preview.TotalScore == 21 && preview.Balance == 12, "末日累计分数或余额错误");
+                    Require(sawFather && WorkdayProgress.ConfirmedScore == 17 && WorkdayProgress.Balance == 8 &&
+                        WorkdayProgress.Supplies == 1 && WorkdayProgress.IsHealthy && WorkdayProgress.HasLostHealth, "末日状态错误");
+                    if (!replayedFourth)
+                    {
+                        replayedFourth = true;
+                        sawFather = false;
+                        Click("RestartDayButton");
+                    }
+                    else
+                    {
+                        returned = true;
+                        Click("MenuButton");
+                    }
+                }
+                return;
+            }
+            if (scene == "CheckPoint")
+            {
+                // 等气泡的淡入动画结束，再保存同时能看清父亲和主角发言的画面。
+                if (captureFatherAt > 0)
+                {
+                    if (Time.unscaledTime < captureFatherAt) return;
+                    StageFiveEvidence.Capture("father", "Logs/Nine", "ApproveButton");
+                    captureFatherAt = 0;
+                }
+                var line = UnityEngine.Object.FindObjectOfType<DialogueController>().CurrentLine;
+                if (line != null && line != lastLine)
+                {
+                    lastLine = line;
+                    lines++;
+                    CheckBubbles(line);
+                    Debug.Log("BUBBLE " + day + " " + line.speaker + " " + line.text);
+                    if (day == 4 && line.text.Contains("两个人都在城里面"))
+                    {
+                        sawFather = true;
+                        captureFatherAt = Time.unscaledTime + 0.3f;
+                        return;
+                    }
+                    // 前两轮各选一个错误按钮，第三轮全对，合起来覆盖九种组合。
+                    if (day == 2 && wrongRounds < 2 && line.condition == DialogueCondition.Decide &&
+                        line.occasion != DialogueOccasion.Tutorial)
+                    {
+                        var answer = UnityEngine.Object.FindObjectOfType<InspectionController>().QuickPlayResult;
+                        if (answer.ExpectedDecision == InspectionDecision.Approve)
+                            Click(wrongRounds == 0 ? "RejectButton" : "ReportButton");
+                        else if (answer.ExpectedDecision == InspectionDecision.Reject)
+                            Click(wrongRounds == 0 ? "ReportButton" : "ApproveButton");
+                        else
+                            Click(wrongRounds == 0 ? "ApproveButton" : "RejectButton");
+                        return;
+                    }
+                    if (day == 3 && !replayedThird && line.condition == DialogueCondition.Decide)
+                    {
+                        var visitor = UnityEngine.Object.FindObjectOfType<VisitorSpawner>().Current;
+                        if (visitor.storyGroup == "Family_Mother" || visitor.storyGroup == "Frog")
+                        {
+                            Click("RejectButton");
+                            return;
+                        }
+                    }
+                }
+            }
+            QuickPlay.Tick();
+        }
+        catch (Exception error)
+        {
+            Debug.LogException(error);
+            EditorApplication.Exit(1);
+        }
+    }
+}

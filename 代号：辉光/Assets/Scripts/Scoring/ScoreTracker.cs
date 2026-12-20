@@ -13,6 +13,12 @@ public class ScoreTracker : MonoBehaviour
 
     public void RecordDecision(string workdayId, VisitorData visitor, InspectionDecision decision, InspectionResult standard)
     {
+        // 同一班的访客编号唯一。即使重复收到处置事件，也以第一笔为准。
+        foreach (InspectionRecord previous in records)
+        {
+            if (previous.visitorId == visitor.visitorId && !string.IsNullOrEmpty(visitor.visitorId)) return;
+        }
+
         // 记录当时的结论，结算时直接汇总，不重新核验已离场的访客。
         InspectionRecord record = new InspectionRecord();
         record.workdayId = workdayId;
