@@ -267,7 +267,7 @@ public class AttackSequence : MonoBehaviour
         label.rectTransform.sizeDelta = Vector2.zero;
         TMP_Text sampleText = sample.GetComponentInChildren<TMP_Text>(true);
         if (sampleText != null) label.font = sampleText.font;
-        label.text = "重新开始";
+        label.text = "重开当天";
         label.color = new Color(1f, 0.74f, 0.69f);
         label.alignment = TextAlignmentOptions.Center;
         label.enableAutoSizing = true;
@@ -283,7 +283,7 @@ public class AttackSequence : MonoBehaviour
 
     private void Restart()
     {
-        WorkdayProgress.NewGame();
+        // 只重建当天的检查站，保留已结算的工作日、物资和剧情选择。
         SceneManager.LoadScene("CheckPoint");
     }
 
