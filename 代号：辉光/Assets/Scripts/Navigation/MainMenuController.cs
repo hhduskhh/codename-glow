@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MainMenuController : MonoBehaviour
@@ -63,6 +62,7 @@ public class MainMenuController : MonoBehaviour
 
     private void Update()
     {
+        if (StoryTransition.Current != null) return;
         float time = Time.unscaledTime;
         Drift(time);
         if (optionsPanel.activeSelf)
@@ -97,7 +97,7 @@ public class MainMenuController : MonoBehaviour
     {
         GameAudio.PlayStart();
         WorkdayProgress.NewGame();
-        SceneManager.LoadScene(gameSceneName);
+        StoryTransition.Play(true, gameSceneName);
     }
 
     public void OpenOptions()

@@ -121,6 +121,12 @@ internal static class QuickPlay
 
     private static void Advance()
     {
+        if (StoryTransition.Current != null)
+        {
+            Status = "正在阅读过场剧情";
+            if (CurrentMode == Mode.Automatic) StoryTransition.Current.Advance();
+            return;
+        }
         string scene = SceneManager.GetActiveScene().name;
         if (scene == "MainMenu")
         {

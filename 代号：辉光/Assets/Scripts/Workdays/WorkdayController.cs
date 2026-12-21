@@ -262,6 +262,6 @@ public class WorkdayController : MonoBehaviour
     {
         if (isLastDay || !CanLeave()) return;
         WorkdayProgress.GoHome(workday.rules.currentDate, scoreTracker.Records);
-        SceneManager.LoadScene("Home");
+        StoryTransition.Play(false, "Home");
     }
 }

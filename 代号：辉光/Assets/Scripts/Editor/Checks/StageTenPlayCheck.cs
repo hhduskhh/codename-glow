@@ -70,6 +70,11 @@ public static class StageTenPlayCheck
         {
             if (deadline == 0) deadline = EditorApplication.timeSinceStartup + 420;
             Require(EditorApplication.timeSinceStartup < deadline, "试玩超时 " + QuickPlay.Status);
+            if (StoryTransition.Current != null)
+            {
+                StoryTransition.Current.Advance();
+                return;
+            }
             string scene = SceneManager.GetActiveScene().name;
             int day = WorkdayProgress.DayNumber;
             bool settled = GameObject.Find("SettlementPanel") != null;

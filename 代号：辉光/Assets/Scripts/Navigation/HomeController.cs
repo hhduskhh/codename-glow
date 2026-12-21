@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class HomeController : MonoBehaviour
@@ -68,7 +67,7 @@ public class HomeController : MonoBehaviour
         if (!nextDay.interactable) return;
         nextDay.interactable = false;
         WorkdayProgress.StartNextDay();
-        SceneManager.LoadScene("CheckPoint");
+        StoryTransition.Play(true, "CheckPoint");
     }
 
     private void OnDestroy()
