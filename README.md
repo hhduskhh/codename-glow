@@ -23,8 +23,8 @@ Unity 游戏课程项目。当前可从主菜单连续试玩六个工作日。
 
 用「手动核验」接待第 2 天的安叙曦，或第 3 天的丁替和奶大蛙。测试奶大蛙时，先上报丁替。放行或拒绝后，点击推进完最后一句专属对白才会触发突脸、震屏和红黑干扰，结尾点击「重开当天」会从死亡当天的开班重新开始，保留前几天的结算、物资和剧情选择。上报后照常接待下一位访客。演出含突然的尖叫和闪烁，试听时建议先调低音量。
 
-- 在 CheckPoint 场景的 InspectionController → Attack 中调节时间、震动、闪烁和音量。Face Center 从立绘左下角起算，Face Height 越小，贴脸放大倍数越高。默认取景按安叙曦调校。
-- 在 DayThreeCases → Story Visits 中，丁替使用无脸立绘，奶大蛙使用大笑立绘。两人分别设置了 Attack Face Center 和 Attack Face Height。高度为 0 时，中心和高度都使用检查站默认值。扩展到其他剧情访客时，先确认标准答案是上报，再勾选 Attacks On Mistake并指定 Attack Portrait。留空会跳过变脸和停顿，直接用当前立绘突进。
+- 在 CheckPoint 场景的 InspectionController → Attack 中调节时间、震动、闪烁和音量。Face Center 从立绘左下角起算，Face Height 越小，贴脸放大倍数越高。默认取景按安叙曦调校。Pull 和 Laugh 可分别调节丁替的收缩声与奶大蛙的笑声音量。
+- 在 DayThreeCases → Story Visits 中，丁替使用无脸立绘，奶大蛙使用大笑立绘。丁替的 Pull Screen Before Attack 会把包括按钮和证件的整屏画面向脸部收缩，持续 0.6 秒。奶大蛙的 Use Laugh Instead Of Scream 用第一轮原声大笑替代尖叫和嘶吼，黑屏后继续播放到自然结束。两人分别设置了 Attack Face Center 和 Attack Face Height。高度为 0 时，中心和高度都使用检查站默认值。扩展到其他剧情访客时，先确认标准答案是上报，再勾选 Attacks On Mistake并指定 Attack Portrait。留空会跳过变脸和停顿，直接用当前立绘突进。
 - 真身、证件照和红外素材分别配置。音效槽留空时会使用 Assets/Resources/Attack 下的音效，拖入 AudioClip 可单独替换。Fall 使用 [NeoSpica 的 Body falling](https://freesound.org/people/NeoSpica/sounds/504617/)（CC0，裁去试听留白）。Static 是干扰图，End 自带 GAME OVER 文字。
 
 ## 六天试玩流程

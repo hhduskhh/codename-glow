@@ -36,6 +36,8 @@ public class StoryVisit
     public Vector2 attackFaceCenter;
     [Range(0, 1), Tooltip("贴脸时画面高度占原立绘高度的比例。为 0 时沿用检查站默认取景。")]
     public float attackFaceHeight;
+    public bool pullScreenBeforeAttack;
+    public bool useLaughInsteadOfScream;
     public bool fromOutside;
     public LuggageType luggageType;
     public ItemVisibility itemVisibility;

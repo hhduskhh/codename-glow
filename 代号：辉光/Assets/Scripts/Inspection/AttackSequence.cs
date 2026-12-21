@@ -25,6 +25,8 @@ public class AttackSettings
     [Header("音效留空时使用 Resources/Attack 下的同名文件")]
     public Sound reveal = new Sound(0.32f);
     public Sound rush = new Sound(0.25f);
+    public Sound pull = new Sound(0.85f);
+    public Sound laugh = new Sound(0.45f);
     public Sound cry = new Sound(0.41f);
     public Sound hit = new Sound(0.40f);
     public Sound growl = new Sound(0.29f);
@@ -88,7 +90,7 @@ public class AttackSequence : MonoBehaviour
             sequence.faceCenter = visit.attackFaceCenter;
             sequence.faceHeight = visit.attackFaceHeight;
         }
-        sequence.StartCoroutine(sequence.Perform(portrait, visit.attackPortrait != null, sample));
+        sequence.StartCoroutine(sequence.Perform(portrait, visit, sample));
     }
 
     private RawImage Layer(string name, Color color)
@@ -108,7 +110,7 @@ public class AttackSequence : MonoBehaviour
         if (sound.clip != null) effects.PlayOneShot(sound.clip, sound.volume);
     }
 
-    private IEnumerator Perform(Image portrait, bool reveal, Button sample)
+    private IEnumerator Perform(Image portrait, StoryVisit visit, Button sample)
     {
         // 透明遮罩拦截鼠标，关闭键盘导航，原按钮保持原来的颜色。
         input = EventSystem.current;
@@ -124,13 +126,23 @@ public class AttackSequence : MonoBehaviour
         Texture noise = Resources.Load<Texture2D>("Attack/Static");
         Texture end = Resources.Load<Texture2D>("Attack/End");
 
-        if (reveal) yield return Reveal();
+        if (visit.useLaughInsteadOfScream) settings.laugh.Load("FrogLaugh");
+        if (visit.pullScreenBeforeAttack) yield return PullScreen(portrait);
+        else if (visit.attackPortrait != null) yield return Reveal();
         if (GameAudio.Instance != null) GameAudio.Instance.SetMusicLevel(0f);
-        PlaySound(settings.cry);
+        // 笑声单独播放，黑屏时停止撞击声和干扰声不会截断第一轮笑声。
+        bool laugh = visit.useLaughInsteadOfScream && settings.laugh.clip != null;
+        if (laugh)
+        {
+            AudioSource voice = gameObject.AddComponent<AudioSource>();
+            voice.PlayOneShot(settings.laugh.clip, settings.laugh.volume);
+        }
+        else PlaySound(settings.cry);
         PlaySound(settings.rush);
         yield return Rush(portrait);
+        ReleaseScreen();
         PlaySound(settings.hit);
-        PlaySound(settings.growl);
+        if (!laugh) PlaySound(settings.growl);
         interference = Layer("Interference", Color.clear);
         interference.texture = noise;
         yield return Shake();
@@ -148,6 +160,60 @@ public class AttackSequence : MonoBehaviour
         yield return new WaitForSeconds(settings.blackSeconds);
         yield return FadeEnding(end);
         ShowRestart(sample);
+    }
+
+    private RawImage pullLayer;
+    private Texture2D screenFrame;
+    private Material pullMaterial;
+
+    private IEnumerator PullScreen(Image portrait)
+    {
+        settings.pull.Load("DingPull");
+        Shader shader = Resources.Load<Shader>("Attack/FacePull");
+        if (shader == null || !shader.isSupported)
+        {
+            yield return Reveal();
+            yield break;
+        }
+
+        // 等对白气泡消失后再截取整屏，连同证件和监控一起收缩。
+        yield return new WaitForEndOfFrame();
+        screenFrame = ScreenCapture.CaptureScreenshotAsTexture();
+        RectTransform rect = portrait.rectTransform;
+        Vector2 local = rect.rect.min + Vector2.Scale(rect.rect.size, faceCenter);
+        Vector2 center = rect.TransformPoint(local);
+        pullMaterial = new Material(shader);
+        pullMaterial.SetVector("_Center", new Vector4(center.x / Screen.width, center.y / Screen.height, 0, 0));
+        pullLayer = Layer("FacePull", Color.white);
+        // 保持扭曲背景直到突进遮住画面，避免闪回正常场景。
+        shade.transform.SetAsLastSibling();
+        pullLayer.texture = screenFrame;
+        pullLayer.material = pullMaterial;
+
+        float elapsed = 0f;
+        while (elapsed < 0.2f)
+        {
+            if (GameAudio.Instance != null)
+                GameAudio.Instance.SetMusicLevel(Mathf.Lerp(1f, 0.1f, elapsed / 0.2f));
+            yield return null;
+            elapsed += Time.deltaTime;
+        }
+        PlaySound(settings.pull);
+        elapsed = 0f;
+        while (elapsed < 0.6f)
+        {
+            float progress = elapsed / 0.6f;
+            pullMaterial.SetFloat("_Pull", 1.25f * progress * progress);
+            yield return null;
+            elapsed += Time.deltaTime;
+        }
+    }
+
+    private void ReleaseScreen()
+    {
+        if (pullLayer != null) Destroy(pullLayer.gameObject);
+        if (pullMaterial != null) Destroy(pullMaterial);
+        if (screenFrame != null) Destroy(screenFrame);
     }
 
     private IEnumerator Reveal()
@@ -289,6 +355,7 @@ public class AttackSequence : MonoBehaviour
 
     private void OnDestroy()
     {
+        ReleaseScreen();
         if (input != null) input.sendNavigationEvents = navigation;
         if (GameAudio.Instance != null) GameAudio.Instance.SetMusicLevel(1f);
     }
