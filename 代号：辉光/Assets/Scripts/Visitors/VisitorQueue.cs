@@ -7,6 +7,7 @@ public sealed class VisitorQueue : IDisposable
 {
     private readonly List<VisitorData> created = new List<VisitorData>();
     private readonly System.Random random;
+    private readonly System.Random residenceRandom;
     private readonly VisitorCaseLibrary library;
     private readonly DocumentRules rules;
     private readonly int firstNumber;
@@ -17,6 +18,8 @@ public sealed class VisitorQueue : IDisposable
         library = day.caseLibrary;
         rules = day.rules;
         random = new System.Random(seed);
+        // 单独抽居住地，避免改变同一随机种子下的货物、证件错误和日期。
+        residenceRandom = new System.Random(seed ^ 0x51A7B3);
         int maxNumber = (int)Math.Pow(10, rules.numberDigitCount);
         int total = library.slots.Length + library.storyVisits.Length;
         if (library.tripletAppearance != null) total += Stories.Length;
@@ -90,7 +93,7 @@ public sealed class VisitorQueue : IDisposable
             AddStoryVisits(i);
             VisitorData visitor = NewVisitor(regularLooks[i % regularLooks.Length], names[i]);
             visitor.isImpostor = impostors[i];
-            if (slot.fromOutside) visitor.settlement = library.outsideSettlement;
+            if (slot.fromOutside) visitor.settlement = PickOutsideResidence(OutsideResidence.Random);
             SetBelongings(visitor, slot.luggageType, slot.itemVisibility);
             InspectionReason extra = InspectionReason.None;
             if (i == selected) extra = PickExtraIssue(issues[i]);
@@ -157,10 +160,22 @@ public sealed class VisitorQueue : IDisposable
             person.storyGroup = visit.group;
             person.visitorId = visit.group;
             person.isImpostor = visit.isImpostor;
-            if (visit.fromOutside) person.settlement = library.outsideSettlement;
+            if (visit.fromOutside) person.settlement = PickOutsideResidence(visit.outsideResidence);
             SetBelongings(person, visit.luggageType, visit.itemVisibility);
             VisitorDocuments.Issue(person, library, rules, visit.issue, random, visit.additionalIssue);
         }
+    }
+
+    private string PickOutsideResidence(OutsideResidence choice)
+    {
+        if (!rules.inspectEntryPermits)
+            throw new ArgumentException("未启用入境许可证的工作日不能安排外地访客");
+
+        if (choice == OutsideResidence.WestMine) return VisitorCaseLibrary.WestMine;
+        if (choice == OutsideResidence.Random && residenceRandom.Next(2) == 1)
+            return VisitorCaseLibrary.WestMine;
+
+        return library.outsideSettlement;
     }
 
     private void SetBelongings(VisitorData visitor, LuggageType luggageType, ItemVisibility visibility)

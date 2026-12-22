@@ -220,6 +220,10 @@ public static class StageTenPlayCheck
             if (data != null) expected++;
         Require(cards.Length == expected, "桌上证件数量与实际递交数量不一致");
 
+        if (mode == 1 && visitor.settlement == VisitorCaseLibrary.WestMine &&
+            visitor.entryPermit != null && InspectionEvaluator.Evaluate(visitor, boundDay.rules).firstReason == InspectionReason.None)
+            CheckCards(cards, "west-mine");
+
         if (mode == 1 && day == 2 && visitor.isImpostor)
         {
             Click("InfraredButton");
@@ -306,7 +310,12 @@ public static class StageTenPlayCheck
                 description += label.text + " ";
             }
             string title = evidence == "freight" ? "运货许可证" : evidence == "quarantine" ? "检疫认证" : "持械许可证";
-            if (description.Contains(title)) Capture(evidence + "-close");
+            if (evidence == "west-mine")
+            {
+                if (description.Contains("居民身份证")) Capture("west-mine-id");
+                if (description.Contains("入境许可证")) Capture("west-mine-entry");
+            }
+            else if (description.Contains(title)) Capture(evidence + "-close");
             float scale = card.transform.localScale.x;
             pointer.scrollDelta = Vector2.up;
             card.OnScroll(pointer);

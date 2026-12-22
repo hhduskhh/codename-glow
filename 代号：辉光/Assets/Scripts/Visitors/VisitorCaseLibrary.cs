@@ -15,6 +15,14 @@ public class VisitorCase
     public InspectionReason[] impostorPossibilities;
 }
 
+// 旧剧情没有填写这个选项，默认保留原来的北岸居住地。
+public enum OutsideResidence
+{
+    [InspectorName("北岸聚居地")] NorthBank = 0,
+    [InspectorName("西水矿坊")] WestMine = 1,
+    [InspectorName("随机外地")] Random = 2
+}
+
 // 固定出场只绑定到某一天的案例库，姓名和普通访客的随机顺序不参与剧情判定。
 [Serializable]
 public class StoryVisit
@@ -39,6 +47,8 @@ public class StoryVisit
     public bool pullScreenBeforeAttack;
     public bool useLaughInsteadOfScream;
     public bool fromOutside;
+    [Tooltip("仅勾选 From Outside 时生效。对白提到具体地名时请选择固定居住地。")]
+    public OutsideResidence outsideResidence;
     public LuggageType luggageType;
     public ItemVisibility itemVisibility;
     [Tooltip("没有单独动作时留空，沿用当前姿势。")]
@@ -55,7 +65,9 @@ public class VisitorCaseLibrary : ScriptableObject
     public InspectionReason[] additionalCardIssues;
     public string[] temporaryNames;
     public VisitorData[] appearances;
+    [Tooltip("原有外地居住地，默认北岸聚居地。")]
     public string outsideSettlement;
+    public const string WestMine = "西水矿坊";
     public Sprite wrongPhoto;
     public Sprite wrongStamp;
     [Tooltip("有三胞胎剧情的工作日才填写。三人共用外貌，各有独立的证件。")]

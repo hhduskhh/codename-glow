@@ -15,6 +15,7 @@ public static class StageTenProperties
         StageNineProperties.Run();
         WorkdayData second = AssetDatabase.LoadAssetAtPath<WorkdayData>(ProjectPaths.DayTwo);
         WorkdayData last = CheckRosters(second);
+        CheckStoryResidence(second);
         CheckFields(last);
         CheckScanAndAudit(last);
         CheckBubbleWidths();
@@ -49,6 +50,8 @@ public static class StageTenProperties
             var rules = day.rules;
             Require(rules.inspectCargo == (number >= 3) && rules.inspectQuarantine == (number >= 4)
                 && rules.inspectArms == (number >= 5), "新证件提前打开或没有打开");
+            int north = 0;
+            int west = 0;
             for (int seed = 0; seed < 128; seed++)
             using (var queue = new VisitorQueue(day, seed))
             {
@@ -60,6 +63,28 @@ public static class StageTenProperties
                 foreach (VisitorData visitor in roster)
                 {
                     visitors++;
+                    bool local = visitor.settlement == rules.localSettlement;
+                    if (number == 1) Require(local, "第一天出现外地人");
+                    if (visitor.identityCard != null)
+                        Require(visitor.identityCard.settlement == visitor.settlement, "身份证居住地与本人不一致");
+                    if (local) Require(visitor.entryPermit == null, "本地居民多发了入境许可证");
+                    else if (visitor.entryPermit == null)
+                        Require(visitor.identityCard == null || (!string.IsNullOrEmpty(visitor.testDescription) && visitor.testDescription.Contains("MissingPermit")),
+                            "普通外地证件漏发许可证");
+
+                    if (!string.IsNullOrEmpty(visitor.storyGroup))
+                    {
+                        // 当前六天只有奶大蛙是外地剧情角色。
+                        string home = rules.localSettlement;
+                        if (visitor.storyGroup == "Frog") home = day.caseLibrary.outsideSettlement;
+                        Require(visitor.settlement == home, "已有剧情角色居住地变化 " + visitor.storyGroup);
+                    }
+                    else if (!local)
+                    {
+                        if (visitor.settlement == VisitorCaseLibrary.WestMine) west++;
+                        else if (visitor.settlement == day.caseLibrary.outsideSettlement) north++;
+                        else Require(false, "未知外地居住地");
+                    }
                     Require(ids.Add(visitor.personNumber), "同日重复证件编号");
                     InspectionResult answer = InspectionEvaluator.Evaluate(visitor, rules);
                     Require(answer.shouldReport == visitor.isImpostor, "伪人处置受证件状态影响");
@@ -88,6 +113,8 @@ public static class StageTenProperties
                 if (number == 4)
                     Require(roster[4].storyGroup == "Family_Father" && roster[5].storyGroup == "Tc", "第四天剧情顺序改变");
             }
+            if (number >= 2) Require(north > 0 && west > 0, "普通外地访客未覆盖两个聚居地");
+            Debug.Log("RESIDENCE day=" + number + " north=" + north + " west=" + west);
             last = day;
             day = number == 1 ? second : day.nextWorkday;
         }
@@ -100,6 +127,50 @@ public static class StageTenProperties
             Require(allIssues.Contains(issue), "随机名单没有覆盖 " + issue);
         Debug.Log("TEN PROPERTY roster=768 visitors=" + visitors + " days=6");
         return last;
+    }
+
+    // 只在临时副本上切换居住地，不修改正式剧情资源。
+    private static void CheckStoryResidence(WorkdayData second)
+    {
+        WorkdayData day = Object.Instantiate(second);
+        day.caseLibrary = Object.Instantiate(second.caseLibrary);
+        try
+        {
+            StoryVisit story = day.caseLibrary.storyVisits[0];
+            story.fromOutside = true;
+            bool gotNorth = false;
+            bool gotWest = false;
+            for (int seed = 0; seed < 34; seed++)
+            {
+                story.outsideResidence = OutsideResidence.Random;
+                if (seed == 0) story.outsideResidence = OutsideResidence.NorthBank;
+                if (seed == 1) story.outsideResidence = OutsideResidence.WestMine;
+                using (var queue = new VisitorQueue(day, seed))
+                {
+                    foreach (VisitorData visitor in queue.Create(null))
+                    {
+                        if (visitor.storyVisit != story) continue;
+                        bool west = visitor.settlement == VisitorCaseLibrary.WestMine;
+                        bool north = visitor.settlement == day.caseLibrary.outsideSettlement;
+                        if (seed == 0) Require(north, "指定北岸失败");
+                        else if (seed == 1) Require(west, "指定西水失败");
+                        else
+                        {
+                            gotNorth |= north;
+                            gotWest |= west;
+                        }
+                        Require(visitor.entryPermit != null && visitor.entryPermit.personName == visitor.visitorName &&
+                            visitor.entryPermit.permittedDistrict == day.rules.checkpointDistrict, "剧情外地双证不匹配");
+                    }
+                }
+            }
+            Require(gotNorth && gotWest, "随机剧情居住地未覆盖两个聚居地");
+        }
+        finally
+        {
+            Object.DestroyImmediate(day.caseLibrary);
+            Object.DestroyImmediate(day);
+        }
     }
 
     private static void CheckFields(WorkdayData last)
