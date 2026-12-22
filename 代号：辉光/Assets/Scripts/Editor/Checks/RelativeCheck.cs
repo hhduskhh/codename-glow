@@ -123,8 +123,8 @@ public static class RelativeCheck
             {
                 var records = Object.FindObjectOfType<ScoreTracker>().Records;
                 Require(records.Count == 7 && records[4].attacksAfterHome == (route == 0), "结算记录错误");
-                Require(records[4].reasons.Contains("包裹里的肉仍有余温") &&
-                    !records[4].reasons.Contains("身体异常"), "上报依据与红外线索矛盾");
+                Require(records[4].reasons == "大宗货物缺运货许可证；大宗货物缺检疫认证。",
+                    "秋巳结算应只显示两条缺证原因");
                 settled = true;
                 wait = Time.unscaledTime + 0.5f;
                 return;

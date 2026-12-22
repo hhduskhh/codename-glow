@@ -54,7 +54,8 @@ public class ScoreTracker : MonoBehaviour
             parts.Add(reason.TrimEnd('。'));
         }
         if (parts.Count == 0) parts.Add("证件符合通行要求");
-        if (result.shouldReport) parts.Add(result.reportReason);
+        if (result.shouldReport && !string.IsNullOrEmpty(result.reportReason))
+            parts.Add(result.reportReason);
         return string.Join("；", parts) + "。";
     }
 }
