@@ -57,6 +57,11 @@ public class DialogueTrigger : MonoBehaviour
     private void InfraredEnabled()
     {
         dialogue.NotifyAction(DialogueCondition.UseInfrared);
+        ShowToolHint();
+    }
+
+    private void ShowToolHint()
+    {
         if (toolGroup == null || dialogue.CurrentLine == null || !dialogue.CurrentLine.isPause) return;
 
         // 已在等待处置，只替换当前提示，不能再次触发递证或开启处置按钮。
@@ -88,6 +93,9 @@ public class DialogueTrigger : MonoBehaviour
         {
             case "Girl": return "Fd";
             case "Frog": return "MF";
+            case "Faker_Relative":
+                toolGroup = "FREID";
+                return "FR";
             case "LoliFaker":
                 toolGroup = "LFEID";
                 return "LF";
@@ -188,6 +196,8 @@ public class DialogueTrigger : MonoBehaviour
         if (line.isPause)
         {
             readyToDecide();
+            // 玩家可能在认亲过程中提前打开红外，等对话暂停再补上包裹线索。
+            if (storyGroup == "FR" && monitor.HasScannedVisitor) ShowToolHint();
             return;
         }
         if (line.nextGroup == "END")

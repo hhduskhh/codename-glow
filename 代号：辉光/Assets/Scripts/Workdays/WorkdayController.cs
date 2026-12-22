@@ -214,7 +214,7 @@ public class WorkdayController : MonoBehaviour
         {
             int index = UnityEngine.Random.Range(0, scoreTracker.Records.Count);
             InspectionRecord record = workday.DrawAudit(scoreTracker.Records, UnityEngine.Random.value, index);
-            if (record != null)
+            if (record != null && !record.attacksAfterHome)
             {
                 state = WorkdayState.Auditing;
                 if (workday.HasFinalAudit) record.ApplyAuditPenalty(workday.finalAuditPenalty);
@@ -228,7 +228,7 @@ public class WorkdayController : MonoBehaviour
     private void ShowSettlement()
     {
         state = WorkdayState.Settled;
-        settlement.Show(workday.workdayId, scoreTracker.Records);
+        settlement.Show(workday.workdayId, WorkdayProgress.SettlementRecords(scoreTracker.Records));
     }
 
     private void WaitForClosing()

@@ -16016,6 +16016,31 @@ MonoBehaviour:
   photoFrame: {fileID: 687101084}
   photo: {fileID: 1631717017}
   crops:
+  - portrait: {fileID: 21300000, guid: e2992ad684f0414b8ee6007884402415, type: 3}
+    headCenter: 0.478
+    headTop: 0.138
+    headWidth: 0.13
+    windowFaceWidth: 162
+  - portrait: {fileID: 21300000, guid: f4389c61065044289e4e2b9267671cf7, type: 3}
+    headCenter: 0.478
+    headTop: 0.138
+    headWidth: 0.13
+    windowFaceWidth: 162
+  - portrait: {fileID: 21300000, guid: b747e414207a4cdd9304d074f52d0a4a, type: 3}
+    headCenter: 0.478
+    headTop: 0.138
+    headWidth: 0.13
+    windowFaceWidth: 162
+  - portrait: {fileID: 21300000, guid: 8507610f254f469a8274520f13704767, type: 3}
+    headCenter: 0.478
+    headTop: 0.138
+    headWidth: 0.13
+    windowFaceWidth: 162
+  - portrait: {fileID: 21300000, guid: 6dd2c5807b944aa5a38e4f52f93a036e, type: 3}
+    headCenter: 0.478
+    headTop: 0.138
+    headWidth: 0.13
+    windowFaceWidth: 162
   - portrait: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
     headCenter: 0.503
     headTop: 0.001
@@ -18699,6 +18724,83 @@ MonoBehaviour:
   dialogue: {fileID: 1232774487}
   fadeSeconds: 0.12
   expressions:
+  - group: FR
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: e2992ad684f0414b8ee6007884402415, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: FR
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: f4389c61065044289e4e2b9267671cf7, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: FR
+    sequence: 8
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: b747e414207a4cdd9304d074f52d0a4a, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: FR
+    sequence: 10
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: e2992ad684f0414b8ee6007884402415, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: FR
+    sequence: 12
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: f4389c61065044289e4e2b9267671cf7, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: FR
+    sequence: 14
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: b747e414207a4cdd9304d074f52d0a4a, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: FR
+    sequence: 16
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: f4389c61065044289e4e2b9267671cf7, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: FRJT
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8507610f254f469a8274520f13704767, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: FRJF
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: b747e414207a4cdd9304d074f52d0a4a, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: FRJF
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: e2992ad684f0414b8ee6007884402415, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
+  - group: FRJF
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 6dd2c5807b944aa5a38e4f52f93a036e, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.8
   - group: Ta
     sequence: 0
     defaultPortrait: {fileID: 0}

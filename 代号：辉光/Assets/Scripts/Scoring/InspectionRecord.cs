@@ -15,9 +15,23 @@ public class InspectionRecord
     public bool shouldReport;
     public string reasons;
     public bool isCorrect;
+    public bool attacksAfterHome;
     public int scoreChange;
     public bool missedInfrared;
     public int AuditPenalty { get; private set; }
+
+    // 只给结算界面一份临时回执，真实判定留在当天台账，不提前揭穿伪人。
+    public InspectionRecord SettlementPreview()
+    {
+        if (!attacksAfterHome) return this;
+        InspectionRecord preview = (InspectionRecord)MemberwiseClone();
+        preview.expectedDecision = decision;
+        preview.isCorrect = true;
+        preview.scoreChange = 1;
+        preview.missedInfrared = false;
+        preview.reasons = "已登记。";
+        return preview;
+    }
 
     // 抽查只改当天这一笔的扣分，反复打开结算也不会再次扣除。
     public void ApplyAuditPenalty(int points)
@@ -27,6 +41,7 @@ public class InspectionRecord
 
     public string Outcome()
     {
+        if (attacksAfterHome) return "已" + DecisionText(decision);
         if (missedInfrared) return "漏扫放行";
         if (decision == expectedDecision) return "正确" + DecisionText(decision);
         if (expectedDecision == InspectionDecision.Report)
@@ -42,6 +57,7 @@ public class InspectionRecord
     // 抽查和收班引用同一行记录，避免两处显示不同的判定。
     public string DecisionSummary()
     {
+        if (attacksAfterHome) return "你选择" + DecisionText(decision) + "。";
         string expected = DecisionText(expectedDecision);
         if (missedInfrared && expectedDecision == InspectionDecision.Approve) expected = "红外查验后放行";
         return "你选择" + DecisionText(decision) + "，应" + expected + "。";

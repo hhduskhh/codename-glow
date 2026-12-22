@@ -26,6 +26,7 @@ public class ScoreTracker : MonoBehaviour
         record.visitorId = visitor.visitorId;
         record.visitorName = visitor.visitorName;
         record.storyGroup = visitor.storyGroup;
+        record.attacksAfterHome = standard.shouldReport && visitor.storyVisit?.AttacksAtHome(decision) == true;
         record.portrait = visitor.frontPortrait;
         if (record.portrait == null) record.portrait = visitor.appearance;
         record.decision = decision;
@@ -53,7 +54,7 @@ public class ScoreTracker : MonoBehaviour
             parts.Add(reason.TrimEnd('。'));
         }
         if (parts.Count == 0) parts.Add("证件符合通行要求");
-        if (result.shouldReport) parts.Add("红外下可见身体异常");
+        if (result.shouldReport) parts.Add(result.reportReason);
         return string.Join("；", parts) + "。";
     }
 }

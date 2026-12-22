@@ -412,9 +412,10 @@ public static class StageTenPlayCheck
         if (mode == 2)
         {
             Require(ReadClock() == "18:00", "到点后没有停在 18:00");
-            // 提前收班只保留到最后一名固定剧情访客，第四天第 5 至 7 位不用补办。
+            // 提前收班只保留到最后一名固定剧情访客，第四天第 6、7 位不用补办。
             int count = 1;
-            if (day == 2 || day == 4) count = 4;
+            if (day == 2) count = 4;
+            if (day == 4) count = 5;
             if (day == 3) count = Counts[day];
             Require(result.Count == count, "到点后漏办固定剧情或多叫了普通访客");
             Require(ZeroOnCounter(), "到点收班后仍显示有人待办");

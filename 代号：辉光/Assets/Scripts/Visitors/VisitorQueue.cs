@@ -162,6 +162,11 @@ public sealed class VisitorQueue : IDisposable
             person.isImpostor = visit.isImpostor;
             if (visit.fromOutside) person.settlement = PickOutsideResidence(visit.outsideResidence);
             SetBelongings(person, visit.luggageType, visit.itemVisibility);
+            if (!string.IsNullOrEmpty(visit.cargoDescription))
+            {
+                person.cargoName = visit.cargoDescription;
+                person.cargoQuantity = 1;
+            }
             VisitorDocuments.Issue(person, library, rules, visit.issue, random, visit.additionalIssue);
         }
     }

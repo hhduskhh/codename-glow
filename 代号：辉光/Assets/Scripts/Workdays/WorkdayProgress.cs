@@ -14,6 +14,24 @@ public static class WorkdayProgress
     public static bool HasLostHealth { get; private set; }
     private static int lastCompleted;
 
+    // 出事当晚只显示临时结算，不写入历史、余额或下一天进度。
+    public static string AttackNightDate { get; private set; }
+    public static int AttackNightBalance { get; private set; }
+
+    public static void ClearAttackNight()
+    {
+        AttackNightDate = null;
+        AttackNightBalance = 0;
+    }
+
+    public static InspectionRecord[] SettlementRecords(IReadOnlyList<InspectionRecord> records)
+    {
+        var preview = new InspectionRecord[records.Count];
+        for (int i = 0; i < records.Count; i++)
+            preview[i] = records[i].SettlementPreview();
+        return preview;
+    }
+
     public static IReadOnlyList<InspectionRecord> RecordsFor(int day)
     {
         if (history.TryGetValue(day, out InspectionRecord[] records)) return records;
@@ -43,6 +61,7 @@ public static class WorkdayProgress
 
     public static void NewGame()
     {
+        ClearAttackNight();
         history.Clear();
         bills.Clear();
         lastCompleted = ConfirmedScore = Balance = Supplies = 0;
@@ -59,6 +78,13 @@ public static class WorkdayProgress
         if (history.ContainsKey(DayNumber)) return;
         var saved = new InspectionRecord[records.Count];
         for (int i = 0; i < records.Count; i++) saved[i] = records[i];
+        foreach (InspectionRecord record in saved)
+        {
+            if (!record.attacksAfterHome) continue;
+            AttackNightDate = date;
+            AttackNightBalance = Preview(SettlementRecords(saved)).Balance;
+            return;
+        }
         history.Add(DayNumber, saved);
         lastCompleted = DayNumber;
         WorkdaySummary bill = Preview(saved);

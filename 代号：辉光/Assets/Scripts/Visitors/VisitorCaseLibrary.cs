@@ -23,6 +23,8 @@ public enum OutsideResidence
     [InspectorName("随机外地")] Random = 2
 }
 
+public enum AttackTiming { Immediate, AfterHome }
+
 // 固定出场只绑定到某一天的案例库，姓名和普通访客的随机顺序不参与剧情判定。
 [Serializable]
 public class StoryVisit
@@ -39,6 +41,20 @@ public class StoryVisit
     public bool isImpostor;
     [Tooltip("仅对需要上报的剧情伪人生效。未指定真身时直接用当前立绘袭击。")]
     public bool attacksOnMistake;
+    public AttackTiming approvalAttack;
+    public AttackTiming rejectionAttack;
+    [Tooltip("隐藏典型热源，实际身份和上报判定不变。")]
+    public bool hidesHeatSignature;
+    public string cargoDescription;
+
+    public bool AttacksAtHome(InspectionDecision decision)
+    {
+        if (!attacksOnMistake || !isImpostor) return false;
+        if (decision == InspectionDecision.Approve) return approvalAttack == AttackTiming.AfterHome;
+        if (decision == InspectionDecision.Reject) return rejectionAttack == AttackTiming.AfterHome;
+        return false;
+    }
+
     public Sprite attackPortrait;
     [Tooltip("脸部中心在袭击立绘中的比例位置，从左下角起算。")]
     public Vector2 attackFaceCenter;

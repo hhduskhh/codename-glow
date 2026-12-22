@@ -74,7 +74,7 @@ public class AttackSequence : MonoBehaviour
     private EventSystem input;
     private bool navigation;
 
-    public static void Play(AttackSettings settings, Image portrait, StoryVisit visit, Button sample)
+    private static AttackSequence Create(AttackSettings settings)
     {
         GameObject root = new GameObject("Attack", typeof(Canvas), typeof(GraphicRaycaster));
         Canvas canvas = root.GetComponent<Canvas>();
@@ -82,6 +82,18 @@ public class AttackSequence : MonoBehaviour
         canvas.sortingOrder = 30000;
         AttackSequence sequence = root.AddComponent<AttackSequence>();
         sequence.settings = settings;
+        return sequence;
+    }
+
+    public static void PlayAtHome(Button sample)
+    {
+        AttackSequence sequence = Create(new AttackSettings());
+        sequence.StartCoroutine(sequence.Perform(null, null, sample));
+    }
+
+    public static void Play(AttackSettings settings, Image portrait, StoryVisit visit, Button sample)
+    {
+        AttackSequence sequence = Create(settings);
         // 每位访客的脸在图上的位置不同。只给本次演出取值，避免改动共用参数。
         sequence.faceCenter = settings.faceCenter;
         sequence.faceHeight = settings.faceHeight;
@@ -125,6 +137,18 @@ public class AttackSequence : MonoBehaviour
         settings.LoadSounds();
         Texture noise = Resources.Load<Texture2D>("Attack/Static");
         Texture end = Resources.Load<Texture2D>("Attack/End");
+
+        // 家中没有检查窗，直接切黑，复用死亡画面和重开当天按钮。
+        if (portrait == null)
+        {
+            shade.color = Color.black;
+            if (GameAudio.Instance != null) GameAudio.Instance.SetMusicLevel(0f);
+            PlaySound(settings.hit);
+            yield return new WaitForSecondsRealtime(settings.blackSeconds);
+            yield return FadeEnding(end);
+            ShowRestart(sample);
+            yield break;
+        }
 
         if (visit.useLaughInsteadOfScream) settings.laugh.Load("FrogLaugh");
         if (visit.pullScreenBeforeAttack) yield return PullScreen(portrait);

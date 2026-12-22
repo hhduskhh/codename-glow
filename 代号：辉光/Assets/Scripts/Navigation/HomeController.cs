@@ -11,10 +11,20 @@ public class HomeController : MonoBehaviour
     [SerializeField] private Button buy;
     [SerializeField] private Button nextDay;
 
+    [SerializeField, Range(1f, 2f)] private float homeSecondsBeforeAttack = 1.5f;
     private bool isFamilyOpen;
 
     private void Start()
     {
+        if (WorkdayProgress.AttackNightDate != null)
+        {
+            dateLabel.text = WorkdayProgress.AttackNightDate.Replace("-", ".") + "  夜";
+            Refresh();
+            WorkdayProgress.ClearAttackNight();
+            // 保持按钮原来的外观，但不注册购买或换日操作。
+            StartCoroutine(PlayAttackAfterArrival());
+            return;
+        }
         dateLabel.text = WorkdayProgress.CompletedDate.Replace("-", ".") + "  夜";
         family.onClick.AddListener(ToggleFamily);
         buy.onClick.AddListener(Buy);
@@ -39,6 +49,7 @@ public class HomeController : MonoBehaviour
     private void Refresh()
     {
         int money = WorkdayProgress.Balance;
+        if (WorkdayProgress.AttackNightDate != null) money = WorkdayProgress.AttackNightBalance;
         int price = WorkdaySummary.SupplyPrice;
         balance.text = $"余额 <size=140%>{money}</size> 元";
         buy.interactable = money >= price;
@@ -60,6 +71,14 @@ public class HomeController : MonoBehaviour
             if (!WorkdayProgress.IsHealthy) health = "欠佳";
             summary.text = $"家人{health}    每晚消耗 1 份\n{need}";
         }
+    }
+
+    private System.Collections.IEnumerator PlayAttackAfterArrival()
+    {
+        // 过场黑幕完全退去之后才开始计时，快进不会缩短家中画面。
+        while (StoryTransition.Current != null) yield return null;
+        yield return new WaitForSecondsRealtime(homeSecondsBeforeAttack);
+        AttackSequence.PlayAtHome(nextDay);
     }
 
     private void Continue()

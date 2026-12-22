@@ -74,9 +74,9 @@ public static class StageTenProperties
 
                     if (!string.IsNullOrEmpty(visitor.storyGroup))
                     {
-                        // 当前六天只有奶大蛙是外地剧情角色。
+                        // 奶大蛙和秋巳来自北岸。
                         string home = rules.localSettlement;
-                        if (visitor.storyGroup == "Frog") home = day.caseLibrary.outsideSettlement;
+                        if (visitor.storyGroup == "Frog" || visitor.storyGroup == "Faker_Relative") home = day.caseLibrary.outsideSettlement;
                         Require(visitor.settlement == home, "已有剧情角色居住地变化 " + visitor.storyGroup);
                     }
                     else if (!local)
@@ -111,7 +111,10 @@ public static class StageTenProperties
                     Require(roster[1].storyGroup == "Tb" && roster[2].storyGroup == "Family_Mother" &&
                         roster[5].storyGroup == "Faker_Father" && roster[6].storyGroup == "Frog", "第三天剧情顺序改变");
                 if (number == 4)
-                    Require(roster[2].storyGroup == "Family_Father" && roster[3].storyGroup == "Tc", "第四天剧情顺序改变");
+                    Require(roster[2].storyGroup == "Family_Father" && roster[3].storyGroup == "Tc" &&
+                            roster[4].storyGroup == "Faker_Relative" && roster[4].cargoPermit == null &&
+                            roster[4].quarantineCertificate == null && roster[4].isImpostor &&
+                            string.IsNullOrEmpty(roster[5].storyGroup) && string.IsNullOrEmpty(roster[6].storyGroup), "第四天剧情顺序改变");
             }
             if (number >= 2) Require(north > 0 && west > 0, "普通外地访客未覆盖两个聚居地");
             Debug.Log("RESIDENCE day=" + number + " north=" + north + " west=" + west);

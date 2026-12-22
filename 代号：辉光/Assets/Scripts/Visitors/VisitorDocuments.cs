@@ -8,6 +8,8 @@ public static class VisitorDocuments
     public static bool CanCombine(InspectionReason issue, InspectionReason extra)
     {
         // 新条例的教学案例保留专项证件作为首个问题，不能总被额外的身份证问题抢先。
+        // 同一批货物可以同时缺少运货证和检疫证。
+        if (issue == InspectionReason.MissingCargo && extra == InspectionReason.MissingQuarantine) return true;
         if (issue == InspectionReason.None || issue == InspectionReason.MissingCard ||
             issue == InspectionReason.MissingPermit || issue >= InspectionReason.MissingCargo ||
             issue == extra) return false;
@@ -56,7 +58,7 @@ public static class VisitorDocuments
             permit.stampId = rules.permitStampId;
             permit.stamp = rules.permitStamp;
         }
-        IssueSpecialPermits(visitor, rules, issue, today.AddDays(20));
+        IssueSpecialPermits(visitor, rules, issue, extra, today.AddDays(20));
 
         string expired = today.AddDays(-random.Next(1, 61)).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         ApplyIssue(visitor, library, issue, expired);
@@ -64,7 +66,7 @@ public static class VisitorDocuments
     }
 
     private static void IssueSpecialPermits(VisitorData visitor, DocumentRules rules,
-        InspectionReason issue, DateTime expiry)
+        InspectionReason issue, InspectionReason extra, DateTime expiry)
     {
         string cargoNumber = "HY-" + visitor.personNumber.Substring(rules.numberPrefix.Length);
         if (visitor.luggageType == LuggageType.BulkCargo)
@@ -77,7 +79,7 @@ public static class VisitorDocuments
                 cargo.cargoQuantity = visitor.cargoQuantity;
                 visitor.cargoPermit = cargo;
             }
-            if (rules.inspectQuarantine && issue != InspectionReason.MissingQuarantine)
+            if (rules.inspectQuarantine && issue != InspectionReason.MissingQuarantine && extra != InspectionReason.MissingQuarantine)
             {
                 DocumentData certificate = NewPermit(visitor, rules, DocumentType.QuarantineCertificate, expiry);
                 certificate.cargoPermitNumber = cargoNumber;

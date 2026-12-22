@@ -166,7 +166,7 @@ public class InspectionController : MonoBehaviour
         // 误判仍要听完处置对白。等待期间沿用对话状态，不记账、不离场。
         StoryVisit visit = currentVisitor.storyVisit;
         if (!isPractice && visit != null && visit.attacksOnMistake &&
-            standardResult.shouldReport && decision != InspectionDecision.Report)
+            standardResult.shouldReport && decision != InspectionDecision.Report && !visit.AttacksAtHome(decision))
         {
             conversations.PlayAttackResponse(decision, BeginAttack);
             return;

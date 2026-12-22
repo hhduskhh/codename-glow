@@ -122,18 +122,19 @@ public class MonitorController : MonoBehaviour
         }
 
         // 专用姿势中有全身正面图，统一使用背影让胸口与热源的位置对应。
+        bool showsTwoSources = visitor.isImpostor && visitor.storyVisit?.hidesHeatSignature != true;
         silhouette.sprite = backPortrait.sprite;
         if (portraitInfrared != null && silhouette.sprite != null)
         {
             Vector4 bounds = UnityEngine.Sprites.DataUtility.GetOuterUV(silhouette.sprite);
             portraitInfrared.SetVector("_SpriteUV", bounds);
             float impostor = 0f;
-            if (visitor.isImpostor) impostor = 1f;
+            if (showsTwoSources) impostor = 1f;
             portraitInfrared.SetFloat("_IsImpostor", impostor);
         }
 
         screenLabel.text = "红外";
-        if (visitor.isImpostor) screenLabel.text += "   两处热源";
+        if (showsTwoSources) screenLabel.text += "   两处热源";
         if (showArmsClues && visitor.itemVisibility == ItemVisibility.Hidden)
             screenLabel.text += "\n夹层：" + visitor.controlledItem;
         else ShowBelongings();
@@ -143,7 +144,11 @@ public class MonitorController : MonoBehaviour
     {
         string cargo = "";
         if (showCargo && visitor.luggageType == LuggageType.BulkCargo)
-            cargo = "货箱：" + visitor.cargoName + " ×" + visitor.cargoQuantity;
+        {
+            string container = "货箱：";
+            if (!string.IsNullOrEmpty(visitor.storyVisit?.cargoDescription)) container = "包裹：";
+            cargo = container + visitor.cargoName + " ×" + visitor.cargoQuantity;
+        }
         else if (visitor.luggageType == LuggageType.Personal) cargo = "随身小包";
         string item = "";
         if (showArmsClues && visitor.itemVisibility == ItemVisibility.Visible)

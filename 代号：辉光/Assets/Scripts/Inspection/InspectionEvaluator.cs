@@ -29,6 +29,7 @@ public class InspectionResult
     }
 
     public bool shouldReport;
+    public string reportReason = "红外下可见身体异常";
     public bool needsInfraredScan;
     public InspectionDecision ExpectedDecision
     {
@@ -55,6 +56,9 @@ public static class InspectionEvaluator
 
         InspectionResult result = new InspectionResult();
         result.shouldReport = rules.enableReporting && visitor.isImpostor;
+        // 上报依据和监控画面一致，不能把包裹的余温记成身体异常。
+        if (visitor.storyVisit?.hidesHeatSignature == true)
+            result.reportReason = "包裹里的肉仍有余温";
         result.needsInfraredScan = rules.inspectArms && visitor.itemVisibility == ItemVisibility.Hidden;
         DocumentData card = visitor.identityCard;
         if (card == null)
