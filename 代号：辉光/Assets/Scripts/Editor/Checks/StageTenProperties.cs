@@ -41,7 +41,7 @@ public static class StageTenProperties
         WorkdayData first = AssetDatabase.LoadAssetAtPath<WorkdayData>(ProjectPaths.DayOne);
         WorkdayData day = first;
         WorkdayData last = null;
-        int[] counts = { 3, 7, 7, 6, 6, 8 };
+        int[] counts = { 3, 7, 7, 7, 6, 8 };
         var allIssues = new HashSet<InspectionReason>();
         int visitors = 0;
         for (int number = 1; number <= counts.Length; number++)
@@ -111,7 +111,7 @@ public static class StageTenProperties
                     Require(roster[1].storyGroup == "Tb" && roster[2].storyGroup == "Family_Mother" &&
                         roster[5].storyGroup == "Faker_Father" && roster[6].storyGroup == "Frog", "第三天剧情顺序改变");
                 if (number == 4)
-                    Require(roster[4].storyGroup == "Family_Father" && roster[5].storyGroup == "Tc", "第四天剧情顺序改变");
+                    Require(roster[2].storyGroup == "Family_Father" && roster[3].storyGroup == "Tc", "第四天剧情顺序改变");
             }
             if (number >= 2) Require(north > 0 && west > 0, "普通外地访客未覆盖两个聚居地");
             Debug.Log("RESIDENCE day=" + number + " north=" + north + " west=" + west);

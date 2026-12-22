@@ -9,7 +9,7 @@ using static PlayCheckTools;
 public static class StageNinePlayCheck
 {
     private const string Active = "Glow.Nine";
-    private static readonly int[] counts = { 0, 3, 7, 7, 6 };
+    private static readonly int[] counts = { 0, 3, 7, 7, 7 };
     private static double deadline;
     private static int frame;
     private static float visibleSince = -1;

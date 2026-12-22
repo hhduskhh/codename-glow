@@ -19,6 +19,10 @@ MonoBehaviour:
     luggageType: 1
     itemVisibility: 0
     possibilities: 00000000
+  - label: 本地居民
+    fromOutside: 0
+    luggageType: 0
+    possibilities: 00000000
   - label: 合规货运
     fromOutside: 1
     luggageType: 2
@@ -36,7 +40,7 @@ MonoBehaviour:
     impostorChance: 0.25
     impostorPossibilities: 0000000028000000
   storyVisits:
-  - afterRegular: 4
+  - afterRegular: 2
     keepRankAtClosing: 1
     group: Family_Father
     displayName: 汀易
@@ -45,7 +49,7 @@ MonoBehaviour:
     isImpostor: 0
     offeringPortrait: {fileID: 0}
     responsePortrait: {fileID: 0}
-  - afterRegular: 4
+  - afterRegular: 2
     keepRankAtClosing: 1
     group: Tc
     displayName: 子晓星
