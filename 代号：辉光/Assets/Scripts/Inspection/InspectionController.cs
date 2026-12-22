@@ -28,7 +28,7 @@ public class InspectionController : MonoBehaviour
         conversations = trigger;
         dayRules = rules;
         reportingEnabled = rules.enableReporting;
-        visitorView.ConfigureMonitor(reportingEnabled, rules.inspectArms);
+        visitorView.ConfigureMonitor(reportingEnabled, rules.inspectArms, rules.inspectCargo);
         if (reportButton != null) reportButton.interactable = false;
     }
 

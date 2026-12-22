@@ -16,6 +16,7 @@ public class MonitorController : MonoBehaviour
     private bool infraredEnabled;
     private bool infrared;
     private bool showArmsClues;
+    private bool showCargo;
     public bool HasScannedVisitor { get; private set; }
     public event System.Action InfraredEnabled;
 
@@ -57,10 +58,11 @@ public class MonitorController : MonoBehaviour
         Destroy(portraitInfrared);
     }
 
-    public void Configure(bool enabledForDay, bool showArmsClues = false)
+    public void Configure(bool enabledForDay, bool showArmsClues = false, bool showCargo = false)
     {
         infraredEnabled = enabledForDay;
         this.showArmsClues = showArmsClues;
+        this.showCargo = showCargo;
         ShowVisitor(null);
     }
 
@@ -140,11 +142,11 @@ public class MonitorController : MonoBehaviour
     private void ShowBelongings()
     {
         string cargo = "";
-        if (visitor.luggageType == LuggageType.BulkCargo)
+        if (showCargo && visitor.luggageType == LuggageType.BulkCargo)
             cargo = "货箱：" + visitor.cargoName + " ×" + visitor.cargoQuantity;
         else if (visitor.luggageType == LuggageType.Personal) cargo = "随身小包";
         string item = "";
-        if (visitor.itemVisibility == ItemVisibility.Visible)
+        if (showArmsClues && visitor.itemVisibility == ItemVisibility.Visible)
             item = "外露：" + visitor.controlledItem;
         string belongings = cargo;
         if (item.Length > 0)

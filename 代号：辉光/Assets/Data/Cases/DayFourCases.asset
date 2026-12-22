@@ -17,18 +17,26 @@ MonoBehaviour:
     fromOutside: 1
     isImpostor: 0
     luggageType: 1
-    itemVisibility: 1
+    itemVisibility: 0
     possibilities: 00000000
-  - label: 货运检疫
+  - label: 合规货运
+    fromOutside: 1
+    luggageType: 2
+    possibilities: 00000000
+  - label: 独立检疫异常
+    fromOutside: 1
+    luggageType: 2
+    possibilities: 1c0000001d0000001e0000001f0000002000000021000000
+  - label: 货运异常或伪人
     fromOutside: 1
     isImpostor: 0
     luggageType: 2
     itemVisibility: 0
-    possibilities: 000000001c0000001e0000001f0000002000000021000000
+    possibilities: 18000000190000001a0000001b000000
     impostorChance: 0.25
     impostorPossibilities: 0000000028000000
   storyVisits:
-  - afterRegular: 2
+  - afterRegular: 4
     keepRankAtClosing: 1
     group: Family_Father
     displayName: 汀易
@@ -37,7 +45,7 @@ MonoBehaviour:
     isImpostor: 0
     offeringPortrait: {fileID: 0}
     responsePortrait: {fileID: 0}
-  - afterRegular: 2
+  - afterRegular: 4
     keepRankAtClosing: 1
     group: Tc
     displayName: 子晓星

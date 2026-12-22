@@ -23,7 +23,7 @@ MonoBehaviour:
     fromOutside: 0
     isImpostor: 0
     luggageType: 1
-    itemVisibility: 1
+    itemVisibility: 0
     possibilities: 00000000
   - label: 货运材料异常
     fromOutside: 1

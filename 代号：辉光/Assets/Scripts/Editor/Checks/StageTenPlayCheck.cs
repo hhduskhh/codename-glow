@@ -16,7 +16,7 @@ public static class StageTenPlayCheck
 {
     private const string ModeKey = "Glow.StageTenCheck";
     private const string Evidence = "Logs/Ten";
-    private static readonly int[] Counts = { 0, 3, 7, 7, 4, 6, 8 };
+    private static readonly int[] Counts = { 0, 3, 7, 7, 6, 6, 8 };
     private static readonly string[] Samples = { "身份证格式示意", "入境许可证格式示意", "运货许可证", "检疫认证", "持械许可证" };
     private static readonly int[] rounds = new int[7];
     private static readonly HashSet<VisitorData> inspected = new HashSet<VisitorData>();
@@ -220,7 +220,18 @@ public static class StageTenPlayCheck
             if (data != null) expected++;
         Require(cards.Length == expected, "桌上证件数量与实际递交数量不一致");
 
+        if (mode == 1 && day == 2 && visitor.isImpostor)
+        {
+            Click("InfraredButton");
+            Capture("day2-heat");
+            Click("InfraredButton");
+        }
         if (mode != 1 || day < 3) return;
+        if (day == 4)
+        {
+            InspectionResult result = InspectionEvaluator.Evaluate(visitor, boundDay.rules);
+            Capture("day4-" + result.firstReason);
+        }
         if (day == 3 && expected == 3 && visitor.cargoPermit != null) CheckCards(cards, "freight");
         if (day == 4 && expected == 4) CheckCards(cards, "quarantine");
         if (day == 5 && expected == 5) CheckCards(cards, "five-documents");

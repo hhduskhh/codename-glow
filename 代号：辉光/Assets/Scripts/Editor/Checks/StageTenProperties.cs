@@ -40,7 +40,7 @@ public static class StageTenProperties
         WorkdayData first = AssetDatabase.LoadAssetAtPath<WorkdayData>(ProjectPaths.DayOne);
         WorkdayData day = first;
         WorkdayData last = null;
-        int[] counts = { 3, 7, 7, 4, 6, 8 };
+        int[] counts = { 3, 7, 7, 6, 6, 8 };
         var allIssues = new HashSet<InspectionReason>();
         int visitors = 0;
         for (int number = 1; number <= counts.Length; number++)
@@ -55,6 +55,8 @@ public static class StageTenProperties
                 VisitorData[] roster = queue.Create(null);
                 Require(roster.Length == counts[number - 1], "名单人数不对");
                 var ids = new HashSet<string>();
+                int validFreight = 0;
+                int quarantineErrors = 0;
                 foreach (VisitorData visitor in roster)
                 {
                     visitors++;
@@ -66,13 +68,25 @@ public static class StageTenProperties
                     if (visitor.luggageType != LuggageType.BulkCargo)
                         Require(visitor.cargoPermit == null && visitor.quarantineCertificate == null, "小件行李发了货运证");
                     if (number < 5) Require(visitor.armsPermit == null, "提前生成持械许可证");
+                    if (!rules.inspectArms)
+                        Require(visitor.itemVisibility == ItemVisibility.None && string.IsNullOrEmpty(visitor.controlledItem), "提前生成管制物品");
+                    if (!rules.inspectCargo) Require(visitor.luggageType != LuggageType.BulkCargo, "提前生成货物");
+                    if (!rules.inspectQuarantine) Require(visitor.quarantineCertificate == null, "提前生成检疫认证");
+                    if (!visitor.isImpostor && visitor.luggageType == LuggageType.BulkCargo)
+                    {
+                        if (answer.documentsValid) validFreight++;
+                        if (answer.firstReason >= InspectionReason.MissingQuarantine &&
+                            answer.firstReason <= InspectionReason.QuarantineStamp) quarantineErrors++;
+                    }
                     allIssues.Add(answer.firstReason);
                 }
+                if (number == 4 || number == 5)
+                    Require(validFreight == 1 && quarantineErrors == 1, "缺少合规货运或独立检疫异常");
                 if (number == 3)
                     Require(roster[1].storyGroup == "Tb" && roster[2].storyGroup == "Family_Mother" &&
                         roster[5].storyGroup == "Faker_Father" && roster[6].storyGroup == "Frog", "第三天剧情顺序改变");
                 if (number == 4)
-                    Require(roster[2].storyGroup == "Family_Father" && roster[3].storyGroup == "Tc", "第四天剧情顺序改变");
+                    Require(roster[4].storyGroup == "Family_Father" && roster[5].storyGroup == "Tc", "第四天剧情顺序改变");
             }
             last = day;
             day = number == 1 ? second : day.nextWorkday;
@@ -81,7 +95,7 @@ public static class StageTenProperties
         foreach (InspectionReason issue in new[] { InspectionReason.MissingCargo, InspectionReason.CargoContents,
             InspectionReason.CargoQuantity, InspectionReason.CargoDate, InspectionReason.MissingQuarantine,
             InspectionReason.QuarantineNumber, InspectionReason.QuarantineDate, InspectionReason.QuarantineStamp,
-            InspectionReason.QuarantineStatus, InspectionReason.MissingArms, InspectionReason.ArmsItem,
+            InspectionReason.QuarantineStatus, InspectionReason.QuarantineHolder, InspectionReason.MissingArms, InspectionReason.ArmsItem,
             InspectionReason.ArmsRestriction, InspectionReason.ArmsStamp })
             Require(allIssues.Contains(issue), "随机名单没有覆盖 " + issue);
         Debug.Log("TEN PROPERTY roster=768 visitors=" + visitors + " days=6");

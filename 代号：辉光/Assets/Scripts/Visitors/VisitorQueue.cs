@@ -165,6 +165,12 @@ public sealed class VisitorQueue : IDisposable
 
     private void SetBelongings(VisitorData visitor, LuggageType luggageType, ItemVisibility visibility)
     {
+        // 普通访客和剧情访客共用当天规则，未解锁的物品不参与后续发证。
+        if (!rules.inspectCargo && luggageType == LuggageType.BulkCargo)
+            luggageType = LuggageType.None;
+        if (!rules.inspectArms)
+            visibility = ItemVisibility.None;
+
         visitor.luggageType = luggageType;
         visitor.itemVisibility = visibility;
         if (luggageType == LuggageType.BulkCargo)

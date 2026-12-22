@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: DayFiveCases
   m_EditorClassIdentifier:
   slots:
-  - label: 普通旅客
+  - label: 检疫复习
     fromOutside: 0
     isImpostor: 0
-    luggageType: 1
+    luggageType: 2
     itemVisibility: 0
-    possibilities: 00000000
+    possibilities: 1c0000001d0000001e0000001f0000002000000021000000
   - label: 五证齐全
     fromOutside: 1
     isImpostor: 0

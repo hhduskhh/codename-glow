@@ -161,6 +161,11 @@ public static class VisitorDocuments
                 visitor.cargoPermit.stamp = null;
                 visitor.cargoPermit.stampId = "";
                 break;
+            case InspectionReason.QuarantineHolder:
+                visitor.quarantineCertificate.personName = library.temporaryNames[0];
+                if (visitor.quarantineCertificate.personName == visitor.visitorName)
+                    visitor.quarantineCertificate.personName = library.temporaryNames[1];
+                break;
             case InspectionReason.QuarantineNumber:
                 visitor.quarantineCertificate.cargoPermitNumber = "HY-0000";
                 break;
