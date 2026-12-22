@@ -16016,6 +16016,56 @@ MonoBehaviour:
   photoFrame: {fileID: 687101084}
   photo: {fileID: 1631717017}
   crops:
+  - portrait: {fileID: 21300000, guid: 3edebd446bc34f29b3ef09f40c0025bc, type: 3}
+    headCenter: 0.482
+    headTop: 0.04
+    headWidth: 0.138
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 2e23f290cb5547ff8ac05bbf8847e776, type: 3}
+    headCenter: 0.482
+    headTop: 0.04
+    headWidth: 0.138
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: d7709cb7cd814fe09e0d204ed94eee26, type: 3}
+    headCenter: 0.482
+    headTop: 0.04
+    headWidth: 0.138
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 94ad8ed21c5b4a22917c4e708263b7d4, type: 3}
+    headCenter: 0.482
+    headTop: 0.04
+    headWidth: 0.138
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 1955abcb3ab245099cdbf28e1f5c9957, type: 3}
+    headCenter: 0.466
+    headTop: 0.097
+    headWidth: 0.129
+    windowFaceWidth: 172
+  - portrait: {fileID: 21300000, guid: 5d992858853144b1b02ea4e4aab5c932, type: 3}
+    headCenter: 0.466
+    headTop: 0.097
+    headWidth: 0.129
+    windowFaceWidth: 172
+  - portrait: {fileID: 21300000, guid: 8d4405704b8e468bbc036aad90ddbf53, type: 3}
+    headCenter: 0.466
+    headTop: 0.097
+    headWidth: 0.129
+    windowFaceWidth: 172
+  - portrait: {fileID: 21300000, guid: 20cc291b14b845e2adfc90f081277cf1, type: 3}
+    headCenter: 0.466
+    headTop: 0.097
+    headWidth: 0.129
+    windowFaceWidth: 172
+  - portrait: {fileID: 21300000, guid: 938b6b229f644446980b62287b06764d, type: 3}
+    headCenter: 0.466
+    headTop: 0.097
+    headWidth: 0.129
+    windowFaceWidth: 172
+  - portrait: {fileID: 21300000, guid: 3f02b07067754e949d46dc9821568075, type: 3}
+    headCenter: 0.466
+    headTop: 0.097
+    headWidth: 0.129
+    windowFaceWidth: 172
   - portrait: {fileID: 21300000, guid: e2992ad684f0414b8ee6007884402415, type: 3}
     headCenter: 0.478
     headTop: 0.138
@@ -18724,6 +18774,300 @@ MonoBehaviour:
   dialogue: {fileID: 1232774487}
   fadeSeconds: 0.12
   expressions:
+  - group: Lm
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 94ad8ed21c5b4a22917c4e708263b7d4, type: 3}
+    restingPortrait: {fileID: 21300000, guid: d7709cb7cd814fe09e0d204ed94eee26, type: 3}
+    holdSeconds: 0.65
+  - group: Lm
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: d7709cb7cd814fe09e0d204ed94eee26, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: Lm
+    sequence: 8
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 3edebd446bc34f29b3ef09f40c0025bc, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: Lm
+    sequence: 12
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 94ad8ed21c5b4a22917c4e708263b7d4, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 2e23f290cb5547ff8ac05bbf8847e776, type: 3}
+    holdSeconds: 0.65
+  - group: Lm
+    sequence: 14
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 3edebd446bc34f29b3ef09f40c0025bc, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: Lm
+    sequence: 16
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 2e23f290cb5547ff8ac05bbf8847e776, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: Lm
+    sequence: 18
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 94ad8ed21c5b4a22917c4e708263b7d4, type: 3}
+    restingPortrait: {fileID: 21300000, guid: d7709cb7cd814fe09e0d204ed94eee26, type: 3}
+    holdSeconds: 0.65
+  - group: LmJT
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: d7709cb7cd814fe09e0d204ed94eee26, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LmJT
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 94ad8ed21c5b4a22917c4e708263b7d4, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 3edebd446bc34f29b3ef09f40c0025bc, type: 3}
+    holdSeconds: 0.65
+  - group: LmJT
+    sequence: 8
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 2e23f290cb5547ff8ac05bbf8847e776, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LmJT
+    sequence: 10
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: d7709cb7cd814fe09e0d204ed94eee26, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LmJF
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 2e23f290cb5547ff8ac05bbf8847e776, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LmJF
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 94ad8ed21c5b4a22917c4e708263b7d4, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 3edebd446bc34f29b3ef09f40c0025bc, type: 3}
+    holdSeconds: 0.65
+  - group: LmJF
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 3edebd446bc34f29b3ef09f40c0025bc, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfY
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 20cc291b14b845e2adfc90f081277cf1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfY
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 8d4405704b8e468bbc036aad90ddbf53, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfY
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 938b6b229f644446980b62287b06764d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfY
+    sequence: 10
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 20cc291b14b845e2adfc90f081277cf1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfY
+    sequence: 14
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 8d4405704b8e468bbc036aad90ddbf53, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfY
+    sequence: 16
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 938b6b229f644446980b62287b06764d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfN
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 20cc291b14b845e2adfc90f081277cf1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfN
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 8d4405704b8e468bbc036aad90ddbf53, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfN
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 938b6b229f644446980b62287b06764d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfN
+    sequence: 10
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 20cc291b14b845e2adfc90f081277cf1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfN
+    sequence: 14
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 8d4405704b8e468bbc036aad90ddbf53, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfN
+    sequence: 16
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 938b6b229f644446980b62287b06764d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfY
+    sequence: 19
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 5d992858853144b1b02ea4e4aab5c932, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfY
+    sequence: 21
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 8d4405704b8e468bbc036aad90ddbf53, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfY
+    sequence: 23
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 5d992858853144b1b02ea4e4aab5c932, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfN
+    sequence: 19
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 8d4405704b8e468bbc036aad90ddbf53, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfN
+    sequence: 21
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 20cc291b14b845e2adfc90f081277cf1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfN
+    sequence: 23
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 938b6b229f644446980b62287b06764d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfN
+    sequence: 25
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 8d4405704b8e468bbc036aad90ddbf53, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfYJT
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 938b6b229f644446980b62287b06764d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfYJT
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 20cc291b14b845e2adfc90f081277cf1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfYJF
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 938b6b229f644446980b62287b06764d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfYJF
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 20cc291b14b845e2adfc90f081277cf1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfYJF
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 5d992858853144b1b02ea4e4aab5c932, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfYJF
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 3f02b07067754e949d46dc9821568075, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfNJT
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 20cc291b14b845e2adfc90f081277cf1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfNJF
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 20cc291b14b845e2adfc90f081277cf1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
+  - group: LfNJF
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 938b6b229f644446980b62287b06764d, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0.65
   - group: FR
     sequence: 2
     defaultPortrait: {fileID: 0}

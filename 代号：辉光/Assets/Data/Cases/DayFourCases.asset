@@ -32,7 +32,14 @@ MonoBehaviour:
     luggageType: 2
     possibilities: 1c0000001d0000001e0000001f0000002000000021000000
   storyVisits:
-  - afterRegular: 2
+  - afterRegular: 1
+    keepRankAtClosing: 1
+    group: Couple_Male
+    displayName: 云溪氓
+    appearance: {fileID: 11400000, guid: c9765e0806c94fd8960e248f5d206f30, type: 2}
+    issue: 0
+    isImpostor: 1
+  - afterRegular: 1
     keepRankAtClosing: 1
     group: Family_Father
     displayName: 汀易
@@ -41,7 +48,7 @@ MonoBehaviour:
     isImpostor: 0
     offeringPortrait: {fileID: 0}
     responsePortrait: {fileID: 0}
-  - afterRegular: 2
+  - afterRegular: 1
     keepRankAtClosing: 1
     group: Tc
     displayName: 子晓星
@@ -50,7 +57,7 @@ MonoBehaviour:
     isImpostor: 0
     offeringPortrait: {fileID: 0}
     responsePortrait: {fileID: 0}
-  - afterRegular: 2
+  - afterRegular: 1
     keepRankAtClosing: 1
     group: Faker_Relative
     displayName: 秋巳

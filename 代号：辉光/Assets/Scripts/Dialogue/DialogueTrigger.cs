@@ -91,6 +91,10 @@ public class DialogueTrigger : MonoBehaviour
     {
         switch (role)
         {
+            case "Couple_Male": return "Lm";
+            case "Couple_Female":
+                if (WorkdayProgress.HasMaleLoverEntered) return "LfY";
+                return "LfN";
             case "Girl": return "Fd";
             case "Frog": return "MF";
             case "Faker_Relative":

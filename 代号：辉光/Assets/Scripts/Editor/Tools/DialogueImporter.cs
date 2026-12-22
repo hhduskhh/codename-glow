@@ -54,9 +54,15 @@ public static class DialogueImporter
         }
 
         // 家庭对白共用递证开场。拼好后再校验，每条路线只递交一次证件。
-        JoinFamilyOpening(groups, "Fm", "FmDA", "FmDN");
-        JoinFamilyOpening(groups, "FfF", "FfFMADA", "FfFN");
-        JoinFamilyOpening(groups, "Ff", "FfMADA", "FfMNDA", "FfN");
+        JoinStoryOpening(groups, "Fm", "FmDA", "FmDN");
+        JoinStoryOpening(groups, "FfF", "FfFMADA", "FfFN");
+        JoinStoryOpening(groups, "Ff", "FfMADA", "FfMNDA", "FfN");
+
+        // 女方公共开场末尾也标了暂停。先接上进城结果，只在分支末尾交给玩家处置。
+        DialogueLine last = groups["Lf"][groups["Lf"].Count - 1];
+        last.isPause = false;
+        last.condition = DialogueCondition.Continue;
+        JoinStoryOpening(groups, "Lf", "LfY", "LfN");
 
         // 两段拒绝回应沿用了上一组的序号，其中一段在倒数第二句提前标了 END。
         NormalizeReply(groups["FfMNDAJF"]);
@@ -105,7 +111,7 @@ public static class DialogueImporter
         Debug.Log($"已导入 {sequences.Count} 组检查站对话，{rows.Count} 条台词。");
     }
 
-    private static void JoinFamilyOpening(Dictionary<string, List<DialogueLine>> groups,
+    private static void JoinStoryOpening(Dictionary<string, List<DialogueLine>> groups,
         string opening, params string[] branches)
     {
         List<DialogueLine> prefix = groups[opening];

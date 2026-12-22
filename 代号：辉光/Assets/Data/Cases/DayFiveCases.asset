@@ -49,7 +49,18 @@ MonoBehaviour:
     luggageType: 0
     itemVisibility: 2
     possibilities: 2200000026000000
-  storyVisits: []
+  storyVisits:
+  - afterRegular: 1
+    keepRankAtClosing: 1
+    group: Couple_Female
+    displayName: 江浣娟
+    appearance: {fileID: 11400000, guid: 46601512e6434bffbe44e32bdb83e831, type: 2}
+    issue: 0
+    isImpostor: 1
+    luggageType: 1
+    attackPortrait: {fileID: 21300000, guid: 1955abcb3ab245099cdbf28e1f5c9957, type: 3}
+    attackFaceCenter: {x: 0.466, y: 0.832}
+    attackFaceHeight: 0.093
   additionalCardIssues: 020000000a0000000400000009000000
   temporaryNames:
   - "\u6797\u6668"

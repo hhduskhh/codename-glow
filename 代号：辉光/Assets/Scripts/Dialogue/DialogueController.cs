@@ -45,8 +45,11 @@ public class DialogueController : MonoBehaviour
     private void ShowCurrentLine()
     {
         DialogueLine line = CurrentLine;
-        // 剧情访客在开场第二句递证。处置回应没有暂停句，不能再递一次。
-        if (line.occasion == DialogueOccasion.Story && line.sequence == 2 && lines[lines.Length - 1].isPause)
+        // 云溪氓先打量检查站，第四句才说“给你”。其他剧情访客仍在第二句递证。
+        int offerSequence = 2;
+        if (currentGroup == "Lm") offerSequence = 4;
+        // 处置回应没有暂停句，不能再递一次。
+        if (line.occasion == DialogueOccasion.Story && line.sequence == offerSequence && lines[lines.Length - 1].isPause)
             StoryDocumentsOffered?.Invoke();
         LineShown?.Invoke(currentGroup, line);
         dialogueUI.ShowLine(line, visitorName);

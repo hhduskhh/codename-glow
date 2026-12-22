@@ -47,6 +47,17 @@ public class StoryVisit
     public bool hidesHeatSignature;
     public string cargoDescription;
 
+    public bool AttacksImmediately(InspectionDecision decision)
+    {
+        if (!isImpostor || decision == InspectionDecision.Report) return false;
+
+        // 江浣娟只有在云溪氓已进城、自己被拒绝时才会失控。其余情况正常记账。
+        if (group == "Couple_Female")
+            return WorkdayProgress.HasMaleLoverEntered && decision == InspectionDecision.Reject;
+
+        return attacksOnMistake && !AttacksAtHome(decision);
+    }
+
     public bool AttacksAtHome(InspectionDecision decision)
     {
         if (!attacksOnMistake || !isImpostor) return false;

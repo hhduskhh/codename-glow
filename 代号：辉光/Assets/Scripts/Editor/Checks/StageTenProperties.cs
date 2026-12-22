@@ -15,11 +15,38 @@ public static class StageTenProperties
         StageNineProperties.Run();
         WorkdayData second = AssetDatabase.LoadAssetAtPath<WorkdayData>(ProjectPaths.DayTwo);
         WorkdayData last = CheckRosters(second);
+        CheckCouple();
         CheckStoryResidence(second);
         CheckFields(last);
         CheckScanAndAudit(last);
         CheckBubbleWidths();
         Debug.Log("TEN PROPERTIES PASS");
+    }
+
+    // 两位访客分别可以放行、拒绝或上报，九种组合只有一种会在检查站死亡。
+    private static void CheckCouple()
+    {
+        var fourth = AssetDatabase.LoadAssetAtPath<WorkdayData>(Days + "DayFour.asset");
+        var male = fourth.caseLibrary.storyVisits[0];
+        var female = fourth.nextWorkday.caseLibrary.storyVisits[0];
+        var decisions = new[] { InspectionDecision.Approve, InspectionDecision.Reject, InspectionDecision.Report };
+        foreach (InspectionDecision first in decisions)
+        {
+            WorkdayProgress.NewGame();
+            Require(!WorkdayProgress.HasMaleLoverEntered, "新游戏保留了云溪氓的进城记录");
+            Require(!male.AttacksImmediately(first) && !male.AttacksAtHome(first), "云溪氓不应袭击");
+            var record = new InspectionRecord { storyGroup = male.group, decision = first };
+            WorkdayProgress.GoHome(fourth.rules.currentDate, new[] { record });
+            WorkdayProgress.StartNextDay();
+            foreach (InspectionDecision second in decisions)
+            {
+                bool shouldAttack = first == InspectionDecision.Approve && second == InspectionDecision.Reject;
+                Require(female.AttacksImmediately(second) == shouldAttack && !female.AttacksAtHome(second),
+                    "江浣娟的袭击条件错误 " + first + " / " + second);
+            }
+        }
+        WorkdayProgress.NewGame();
+        Debug.Log("COUPLE MATRIX PASS 9");
     }
 
     private static void CheckBubbleWidths()
@@ -41,7 +68,7 @@ public static class StageTenProperties
         WorkdayData first = AssetDatabase.LoadAssetAtPath<WorkdayData>(ProjectPaths.DayOne);
         WorkdayData day = first;
         WorkdayData last = null;
-        int[] counts = { 3, 7, 7, 7, 6, 8 };
+        int[] counts = { 3, 7, 7, 8, 7, 8 };
         var allIssues = new HashSet<InspectionReason>();
         int visitors = 0;
         for (int number = 1; number <= counts.Length; number++)
@@ -110,11 +137,15 @@ public static class StageTenProperties
                 if (number == 3)
                     Require(roster[1].storyGroup == "Tb" && roster[2].storyGroup == "Family_Mother" &&
                         roster[5].storyGroup == "Faker_Father" && roster[6].storyGroup == "Frog", "第三天剧情顺序改变");
+                if (number == 5)
+                    Require(roster[1].storyGroup == "Couple_Female" && roster[1].isImpostor, "江浣娟排班错误");
                 if (number == 4)
-                    Require(roster[2].storyGroup == "Family_Father" && roster[3].storyGroup == "Tc" &&
+                    Require(roster[1].storyGroup == "Couple_Male" && roster[1].isImpostor &&
+                            roster[2].storyGroup == "Family_Father" && roster[3].storyGroup == "Tc" &&
                             roster[4].storyGroup == "Faker_Relative" && roster[4].cargoPermit == null &&
                             roster[4].quarantineCertificate == null && roster[4].isImpostor &&
-                            string.IsNullOrEmpty(roster[5].storyGroup) && string.IsNullOrEmpty(roster[6].storyGroup), "第四天剧情顺序改变");
+                            string.IsNullOrEmpty(roster[5].storyGroup) && string.IsNullOrEmpty(roster[6].storyGroup) &&
+                            string.IsNullOrEmpty(roster[7].storyGroup), "第四天剧情顺序改变");
             }
             if (number >= 2) Require(north > 0 && west > 0, "普通外地访客未覆盖两个聚居地");
             Debug.Log("RESIDENCE day=" + number + " north=" + north + " west=" + west);

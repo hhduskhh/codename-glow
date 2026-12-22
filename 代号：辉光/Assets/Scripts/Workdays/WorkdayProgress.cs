@@ -59,6 +59,9 @@ public static class WorkdayProgress
     public static bool DaughterEntered { get; private set; }
     public static bool MotherEntered { get; private set; }
 
+    // 只记录已结算的进城结果，重开第五天仍沿用第四天的选择。
+    public static bool HasMaleLoverEntered { get; private set; }
+
     public static void NewGame()
     {
         ClearAttackNight();
@@ -71,6 +74,7 @@ public static class WorkdayProgress
         DayNumber = 1;
         DaughterEntered = false;
         MotherEntered = false;
+        HasMaleLoverEntered = false;
     }
 
     public static void GoHome(string date, IReadOnlyList<InspectionRecord> records)
@@ -94,6 +98,7 @@ public static class WorkdayProgress
         foreach (InspectionRecord record in records)
         {
             bool approved = record.decision == InspectionDecision.Approve;
+            if (record.storyGroup == "Couple_Male") HasMaleLoverEntered = approved;
             if (record.storyGroup == "Girl") DaughterEntered = approved;
             // 女儿没进城时，母亲即使被放行也会转身去找她。
             if (record.storyGroup == "Family_Mother") MotherEntered = DaughterEntered && approved;

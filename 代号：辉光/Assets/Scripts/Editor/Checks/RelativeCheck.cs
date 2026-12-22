@@ -111,7 +111,7 @@ public static class RelativeCheck
         }
         if (scene == "CheckPoint" && WorkdayProgress.DayNumber == 5)
         {
-            Require(route == 2 && WorkdayProgress.RecordsFor(4).Count == 7, "上报后换日错误");
+            Require(route == 2 && WorkdayProgress.RecordsFor(4).Count == 8, "上报后换日错误");
             Debug.Log("RELATIVE PASS lines=" + lines);
             SessionState.SetBool(Key, false);
             EditorApplication.Exit(0);
@@ -122,7 +122,7 @@ public static class RelativeCheck
             if (GameObject.Find("SettlementPanel") != null && !settled)
             {
                 var records = Object.FindObjectOfType<ScoreTracker>().Records;
-                Require(records.Count == 7 && records[4].attacksAfterHome == (route == 0), "结算记录错误");
+                Require(records.Count == 8 && records[4].attacksAfterHome == (route == 0), "结算记录错误");
                 Require(records[4].reasons == "大宗货物缺运货许可证；大宗货物缺检疫认证。",
                     "秋巳结算应只显示两条缺证原因");
                 settled = true;
