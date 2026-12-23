@@ -11,6 +11,19 @@ internal static class PlayCheckTools
         if (!ok) throw new Exception(message);
     }
 
+    internal static void CheckMonitorPose(VisitorData visitor)
+    {
+        Sprite front = GameObject.Find("VisitorPhoto").GetComponent<Image>().sprite;
+        Image back = GameObject.Find("MonitorBack").GetComponent<Image>();
+        Require(front != null && back.enabled && back.sprite != null, "缺少正面或背影");
+        if (front.name == "PonytailGirlArmExtended")
+            Require(back.sprite.name == "PonytailGirlArmExtendedBack", "伸手时背影错误");
+        else if (front.name == "YellowCreatureLaughing")
+            Require(back.sprite.name == "YellowCreatureLaughingBack", "大笑时背影错误");
+        else
+            Require(back.sprite == visitor.backPlaceholder, "背影与当前访客不一致");
+    }
+
     internal static Button ButtonNamed(string name)
     {
         return GameObject.Find(name).GetComponent<Button>();

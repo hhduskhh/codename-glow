@@ -270,8 +270,7 @@ public static class StageEightPlayCheck
         Require(visit != null && visitor.storyGroup == visit.group, "剧情串人");
         if (visit.isImpostor && round == 3 && line.isPause)
             Require(visits == 2 && ReadClock() == "18:00", "到点后仍插入普通人或漏掉剧情");
-        var back = GameObject.Find("MonitorBack").GetComponent<Image>();
-        Require(back.enabled && back.sprite == visit.appearance.backPlaceholder, "背影错误");
+        PlayCheckTools.CheckMonitorPose(visitor);
         Sprite pose = visit.appearance.frontPortrait;
         if (line.sequence >= 2 || line.isPause || pending != null)
         {

@@ -8,6 +8,22 @@ public class MonitorController : MonoBehaviour
     // 背景与人物分层，访客离开时只留下空窗口。
     [SerializeField] private Image windowImage;
     [SerializeField] private Image backPortrait;
+    [System.Serializable]
+    private class BackPose
+    {
+        public Sprite front;
+        public Sprite back;
+        [Tooltip("同一人物的宽窄动作可指定统一高度，0 表示沿用监控框尺寸")]
+        [Min(0)] public float displayHeight;
+        [Tooltip("按监控人物框宽度调整位置，让伸手等不对称动作的身体保持居中")]
+        public float horizontalOffset;
+    }
+
+    [SerializeField] private BackPose[] backPoses = new BackPose[0];
+    private Vector2 backOrigin;
+    private Vector2 normalSize;
+    private readonly Vector2 infraredSize = new Vector2(285f, 232f);
+    private float poseOffset;
     [SerializeField] private Image silhouette;
     [SerializeField] private TMP_Text screenLabel;
     [SerializeField] private Sprite defaultSilhouette;
@@ -26,6 +42,8 @@ public class MonitorController : MonoBehaviour
 
     private void Awake()
     {
+        backOrigin = backPortrait.rectTransform.anchoredPosition;
+        normalSize = backPortrait.rectTransform.sizeDelta;
         infraredButton.onClick.AddListener(ToggleInfrared);
         normalWindow = windowImage.material;
         Shader shader = Resources.Load<Shader>("Infrared");
@@ -45,7 +63,7 @@ public class MonitorController : MonoBehaviour
         silhouette.rectTransform.anchorMax = backPortrait.rectTransform.anchorMax;
         silhouette.rectTransform.pivot = backPortrait.rectTransform.pivot;
         silhouette.rectTransform.anchoredPosition = backPortrait.rectTransform.anchoredPosition;
-        silhouette.rectTransform.sizeDelta = new Vector2(285f, 232f);
+        silhouette.rectTransform.sizeDelta = infraredSize;
         screenLabel.rectTransform.anchoredPosition = new Vector2(0f, 108f);
         screenLabel.fontSize = 19f;
         screenLabel.color = new Color32(213, 204, 158, 255);
@@ -66,13 +84,54 @@ public class MonitorController : MonoBehaviour
         ShowVisitor(null);
     }
 
-    public void ShowVisitor(VisitorData nextVisitor)
+    public void ShowVisitor(VisitorData nextVisitor, Sprite front = null)
     {
         // 即使连续两位都是伪人，也要让玩家重新观察这一位。
         visitor = nextVisitor;
         infrared = false;
         HasScannedVisitor = false;
+        ChangePose(front);
+    }
+
+    // 只换动作，不重置红外开关和本次检查记录。普通表情沿用角色自己的背影。
+    public void ChangePose(Sprite front)
+    {
+        Sprite back = null;
+        float height = 0f;
+        poseOffset = 0f;
+        if (visitor != null)
+        {
+            back = visitor.backPlaceholder;
+            if (back == null) back = defaultSilhouette;
+            foreach (BackPose pose in backPoses)
+            {
+                if (pose == null || pose.front == null || pose.front != front || pose.back == null) continue;
+                back = pose.back;
+                height = pose.displayHeight;
+                poseOffset = pose.horizontalOffset;
+                break;
+            }
+        }
+
+        // 伸手图横向更宽，按相同高度等比显示，避免收手时人物突然放大。
+        Vector2 size = normalSize;
+        Vector2 heatSize = infraredSize;
+        if (height > 0f && back != null)
+        {
+            float width = height * back.rect.width / back.rect.height;
+            size = new Vector2(width, height);
+            heatSize = size;
+        }
+        SetBackImage(backPortrait, back, size);
+        SetBackImage(silhouette, back, heatSize);
         Refresh();
+    }
+
+    private void SetBackImage(Image image, Sprite back, Vector2 size)
+    {
+        image.sprite = back;
+        image.rectTransform.sizeDelta = size;
+        image.rectTransform.anchoredPosition = backOrigin + Vector2.right * (poseOffset * size.x);
     }
 
     private void ToggleInfrared()
@@ -106,15 +165,7 @@ public class MonitorController : MonoBehaviour
         silhouette.enabled = infrared;
         screenLabel.text = string.Empty;
 
-        if (!hasVisitor)
-        {
-            backPortrait.sprite = null;
-            silhouette.sprite = null;
-            return;
-        }
-
-        backPortrait.sprite = visitor.backPlaceholder;
-        if (backPortrait.sprite == null) backPortrait.sprite = defaultSilhouette;
+        if (!hasVisitor) return;
         if (!infrared)
         {
             ShowBelongings();
@@ -123,10 +174,18 @@ public class MonitorController : MonoBehaviour
 
         // 专用姿势中有全身正面图，统一使用背影让胸口与热源的位置对应。
         bool showsTwoSources = visitor.isImpostor && visitor.storyVisit?.hidesHeatSignature != true;
-        silhouette.sprite = backPortrait.sprite;
         if (portraitInfrared != null && silhouette.sprite != null)
         {
             Vector4 bounds = UnityEngine.Sprites.DataUtility.GetOuterUV(silhouette.sprite);
+            // 伸手图的躯干偏右，按同一偏移反向校正热源坐标，不改变贴图采样。
+            if (poseOffset != 0f)
+            {
+                float span = bounds.z - bounds.x;
+                float center = bounds.x + (0.5f - poseOffset) * span;
+                float halfWidth = span * 0.5f * silhouette.sprite.rect.height / silhouette.sprite.rect.width;
+                bounds.x = center - halfWidth;
+                bounds.z = center + halfWidth;
+            }
             portraitInfrared.SetVector("_SpriteUV", bounds);
             float impostor = 0f;
             if (showsTwoSources) impostor = 1f;

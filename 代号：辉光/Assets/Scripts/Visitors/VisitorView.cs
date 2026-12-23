@@ -63,9 +63,7 @@ public class VisitorView : MonoBehaviour
         if (arrival != null) portrait = arrival.portrait;
         if (portrait == null) portrait = visitor.appearance;
         visitorImage.enabled = portrait != null;
-        if (portrait == null) visitorImage.sprite = null;
-        else SetPortrait(portrait);
-        if (monitor != null) monitor.ShowVisitor(visitor);
+        SetPortrait(portrait, visitor);
     }
 
     private ExpressionCue FindCue(string group, int sequence, int occasion)
@@ -101,7 +99,7 @@ public class VisitorView : MonoBehaviour
         ChangePose(cue.restingPortrait);
     }
 
-    // 只换窗口动作。背影、红外开关和证件照始终属于同一位访客。
+    // 正面和监控在同一帧换动作，证件照保持不变。
     public void ChangePose(Sprite portrait)
     {
         if (portrait == null) return;
@@ -161,10 +159,15 @@ public class VisitorView : MonoBehaviour
         }
     }
 
-    private void SetPortrait(Sprite portrait)
+    // 入场、对话、恢复表情和袭击都从这里更新两个窗口。只有换人才清空扫描记录。
+    private void SetPortrait(Sprite portrait, VisitorData arrivingVisitor = null)
     {
-        if (ticket != null) ticket.FrameWindowPortrait(portrait);
+        if (portrait != null && ticket != null) ticket.FrameWindowPortrait(portrait);
         else visitorImage.sprite = portrait;
+
+        if (monitor == null) return;
+        if (arrivingVisitor != null) monitor.ShowVisitor(arrivingVisitor, portrait);
+        else monitor.ChangePose(portrait);
     }
 
     // 停止眨眼和旧图淡出，保证真身不会被未结束的表情协程换回去。

@@ -201,8 +201,7 @@ public static class StageTenPlayCheck
     private static void CheckVisitor(VisitorData visitor, InspectionController inspection, int day, int mode)
     {
         Require(!inspection.QuickPlayHasScanned, "上一位访客的红外检查没有清空");
-        var back = GameObject.Find("MonitorBack").GetComponent<Image>();
-        Require(back.enabled && back.sprite == visitor.backPlaceholder, "背影与当前访客不一致");
+        PlayCheckTools.CheckMonitorPose(visitor);
         var screen = GameObject.Find("ScreenLabel").GetComponent<TMP_Text>();
         if (visitor.luggageType == LuggageType.BulkCargo)
             Require(screen.text.Contains(visitor.cargoName) && screen.text.Contains("×" + visitor.cargoQuantity), "漏显示实际货物");

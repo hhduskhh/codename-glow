@@ -356,7 +356,7 @@ public static class StageFourPlayCheck
         Image heat = GameObject.Find("MonitorSilhouette").GetComponent<Image>();
         Button infrared = ButtonNamed("InfraredButton");
         Require(window.enabled && window.sprite != null && back.enabled && back.sprite != null, "缺少窗口或背影");
-        Require(back.sprite == activeDay.visitors[count].backPlaceholder, "背影与来访者配置不符");
+        PlayCheckTools.CheckMonitorPose(activeDay.visitors[count]);
         Require(!heat.enabled && label.text == string.Empty, "新访客未复位");
         Require(infrared.interactable == secondDay, "红外按钮开放时间错误");
         if (secondDay)
