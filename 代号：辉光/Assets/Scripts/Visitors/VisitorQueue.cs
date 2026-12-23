@@ -235,6 +235,8 @@ public sealed class VisitorQueue : IDisposable
         visitor.appearance = appearance.appearance;
         visitor.backPlaceholder = appearance.backPlaceholder;
         visitor.infraredPlaceholder = appearance.infraredPlaceholder;
+        visitor.silhouetteHeight = appearance.silhouetteHeight;
+        visitor.torsoCenter = appearance.torsoCenter;
         return visitor;
     }
 

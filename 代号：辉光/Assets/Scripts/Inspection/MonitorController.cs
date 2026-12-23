@@ -22,7 +22,6 @@ public class MonitorController : MonoBehaviour
     [SerializeField] private BackPose[] backPoses = new BackPose[0];
     private Vector2 backOrigin;
     private Vector2 normalSize;
-    private readonly Vector2 infraredSize = new Vector2(285f, 232f);
     private float poseOffset;
     [SerializeField] private Image silhouette;
     [SerializeField] private TMP_Text screenLabel;
@@ -63,7 +62,7 @@ public class MonitorController : MonoBehaviour
         silhouette.rectTransform.anchorMax = backPortrait.rectTransform.anchorMax;
         silhouette.rectTransform.pivot = backPortrait.rectTransform.pivot;
         silhouette.rectTransform.anchoredPosition = backPortrait.rectTransform.anchoredPosition;
-        silhouette.rectTransform.sizeDelta = infraredSize;
+        silhouette.rectTransform.sizeDelta = normalSize;
         screenLabel.rectTransform.anchoredPosition = new Vector2(0f, 108f);
         screenLabel.fontSize = 19f;
         screenLabel.color = new Color32(213, 204, 158, 255);
@@ -115,15 +114,28 @@ public class MonitorController : MonoBehaviour
 
         // 伸手图横向更宽，按相同高度等比显示，避免收手时人物突然放大。
         Vector2 size = normalSize;
-        Vector2 heatSize = infraredSize;
         if (height > 0f && back != null)
         {
             float width = height * back.rect.width / back.rect.height;
             size = new Vector2(width, height);
-            heatSize = size;
         }
         SetBackImage(backPortrait, back, size);
-        SetBackImage(silhouette, back, heatSize);
+
+        // 红外沿用普通监控的显示高度。全身剪影只显示上半段，按裁切后的比例计算宽度。
+        silhouette.preserveAspect = visitor == null || visitor.infraredPlaceholder == null;
+        silhouette.sprite = back;
+        silhouette.rectTransform.sizeDelta = size;
+        silhouette.rectTransform.anchoredPosition = backPortrait.rectTransform.anchoredPosition;
+        if (visitor != null && visitor.infraredPlaceholder != null)
+        {
+            Sprite shape = visitor.infraredPlaceholder;
+            float fraction = Mathf.Clamp(visitor.silhouetteHeight, 0.1f, 1f);
+            float width = size.y * shape.rect.width / (shape.rect.height * fraction);
+            silhouette.sprite = shape;
+            silhouette.rectTransform.sizeDelta = new Vector2(width, size.y);
+            float shift = (0.5f - visitor.torsoCenter) * width;
+            silhouette.rectTransform.anchoredPosition = backOrigin + Vector2.right * shift;
+        }
         Refresh();
     }
 
@@ -172,20 +184,23 @@ public class MonitorController : MonoBehaviour
             return;
         }
 
-        // 专用姿势中有全身正面图，统一使用背影让胸口与热源的位置对应。
+        // 热源数量由案件决定，同一剪影可以用于不同身份。
         bool showsTwoSources = visitor.isImpostor && visitor.storyVisit?.hidesHeatSignature != true;
         if (portraitInfrared != null && silhouette.sprite != null)
         {
             Vector4 bounds = UnityEngine.Sprites.DataUtility.GetOuterUV(silhouette.sprite);
-            // 伸手图的躯干偏右，按同一偏移反向校正热源坐标，不改变贴图采样。
-            if (poseOffset != 0f)
+            // 热区使用半身坐标，横向按实际宽高比校正，避免双热源随宽图拉开。
+            float fraction = 1f;
+            if (visitor.infraredPlaceholder != null)
             {
+                fraction = Mathf.Clamp(visitor.silhouetteHeight, 0.1f, 1f);
                 float span = bounds.z - bounds.x;
-                float center = bounds.x + (0.5f - poseOffset) * span;
-                float halfWidth = span * 0.5f * silhouette.sprite.rect.height / silhouette.sprite.rect.width;
+                float center = bounds.x + visitor.torsoCenter * span;
+                float halfWidth = span * 0.5f * silhouette.sprite.rect.height * fraction / silhouette.sprite.rect.width;
                 bounds.x = center - halfWidth;
                 bounds.z = center + halfWidth;
             }
+            portraitInfrared.SetFloat("_TopFraction", fraction);
             portraitInfrared.SetVector("_SpriteUV", bounds);
             float impostor = 0f;
             if (showsTwoSources) impostor = 1f;

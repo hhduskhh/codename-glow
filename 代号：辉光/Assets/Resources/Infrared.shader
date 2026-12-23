@@ -4,6 +4,7 @@ Shader "Glow/Infrared"
     {
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
         _SpriteUV ("Sprite UV", Vector) = (0,0,1,1)
+        _TopFraction ("Visible top fraction", Float) = 1
         _IsPortrait ("Portrait", Float) = 0
         _IsImpostor ("Impostor", Float) = 0
     }
@@ -24,7 +25,7 @@ Shader "Glow/Infrared"
 
             sampler2D _MainTex;
             float4 _SpriteUV;
-            float _IsPortrait, _IsImpostor;
+            float _IsPortrait, _IsImpostor, _TopFraction;
 
             struct Varyings
             {
@@ -77,7 +78,11 @@ Shader "Glow/Infrared"
 
             float4 frag(Varyings input) : SV_Target
             {
-                float4 pixel = tex2D(_MainTex, input.uv);
+                // 仅改变剪影取样范围。热源仍按完整的半身显示框定位。
+                float2 sampleUV = input.uv;
+                if (_IsPortrait > 0.5)
+                    sampleUV.y = lerp(_SpriteUV.w, input.uv.y, _TopFraction);
+                float4 pixel = tex2D(_MainTex, sampleUV);
                 // 项目使用线性空间。先按显示色调色，输出时再转回线性空间。
                 float value = dot(LinearToGammaSpace(pixel.rgb), float3(0.299, 0.587, 0.114));
                 // 暗部保留冷绿，中间调增加黄绿，亮部逐渐靠近窗口外的雾色。

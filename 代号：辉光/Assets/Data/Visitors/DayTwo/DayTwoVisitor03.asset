@@ -22,4 +22,7 @@ MonoBehaviour:
   entryPermit: {fileID: 0}
   frontPortrait: {fileID: -640588322, guid: 79b2ad8404f34879a3f5cca98624a4fd, type: 3}
   backPlaceholder: {fileID: -1966655754, guid: 7c5f85440b4163546b35dff7c5152fb4, type: 3}
+  infraredPlaceholder: {fileID: 1036038578, guid: e9f45e952be14f63bc7f38043c7d8961, type: 3}
+  silhouetteHeight: 0.335
+  torsoCenter: 0.46
   isImpostor: 0

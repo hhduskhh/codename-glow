@@ -26,7 +26,12 @@ public class VisitorData : ScriptableObject
     // 窗口正面与核对照片分别配置，切换监控不修改身份数据。
     public Sprite frontPortrait;
     public Sprite backPlaceholder;
+    [Tooltip("红外专用剪影，留空时沿用当前背影")]
     public Sprite infraredPlaceholder;
+    [Tooltip("从剪影顶部保留的高度比例，半身图填 1")]
+    [Range(0.1f, 1f)] public float silhouetteHeight = 1f;
+    [Tooltip("躯干中线在剪影中的横向比例，同时用于画面居中和热源定位")]
+    [Range(0f, 1f)] public float torsoCenter = 0.5f;
     public bool isImpostor;
     // 空白使用普通对话。剧情只认表里的组名，不根据证件上的姓名猜身份。
     public string storyGroup;

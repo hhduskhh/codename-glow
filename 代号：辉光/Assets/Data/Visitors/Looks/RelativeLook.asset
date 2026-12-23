@@ -15,3 +15,6 @@ MonoBehaviour:
   appearance: {fileID: 21300000, guid: 88912173bf5c444094c928e0ada51ad2, type: 3}
   frontPortrait: {fileID: 21300000, guid: f4389c61065044289e4e2b9267671cf7, type: 3}
   backPlaceholder: {fileID: 21300000, guid: 5c6f5b4110ec4b0a945761806d81d186, type: 3}
+  infraredPlaceholder: {fileID: 21300000, guid: 439df13ec63e4c5a91a98cf25efbd183, type: 3}
+  silhouetteHeight: 1
+  torsoCenter: 0.5

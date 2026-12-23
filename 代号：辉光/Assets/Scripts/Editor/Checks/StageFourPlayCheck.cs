@@ -362,7 +362,9 @@ public static class StageFourPlayCheck
         if (secondDay)
         {
             infrared.onClick.Invoke();
-            Require(window.enabled && !back.enabled && heat.enabled && heat.sprite == back.sprite, "红外画面切换失败");
+            Sprite expectedHeat = activeDay.visitors[count].infraredPlaceholder;
+            if (expectedHeat == null) expectedHeat = back.sprite;
+            Require(window.enabled && !back.enabled && heat.enabled && heat.sprite == expectedHeat, "红外画面切换失败");
             Require(window.material.shader.name == "Glow/Infrared" && heat.material.GetFloat("_IsPortrait") == 1f, "红外材质未生效");
             Require((heat.material.GetFloat("_IsImpostor") > 0.5f) == activeDay.visitors[count].isImpostor, "红外热源与访客不符");
             Require(label.text.Contains("红外") && label.text.Contains("两处") == (count >= 4), "红外线索不匹配");

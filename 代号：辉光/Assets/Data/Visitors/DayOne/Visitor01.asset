@@ -22,3 +22,6 @@ MonoBehaviour:
     Inspector \u4FEE\u6539\u3002"
   frontPortrait: {fileID: 292991272, guid: 2df7d03c14454d15be4117f380a701e5, type: 3}
   backPlaceholder: {fileID: 752836450, guid: 7c5f85440b4163546b35dff7c5152fb4, type: 3}
+  infraredPlaceholder: {fileID: 1036038578, guid: 85caad21842e4c28aa517c8d6fb2eda6, type: 3}
+  silhouetteHeight: 0.3
+  torsoCenter: 0.46
