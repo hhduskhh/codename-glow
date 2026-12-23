@@ -207,10 +207,9 @@ public class MonitorController : MonoBehaviour
             portraitInfrared.SetFloat("_IsImpostor", impostor);
         }
 
-        screenLabel.text = "红外";
-        if (showsTwoSources) screenLabel.text += "   两处热源";
+        // 玩家自己观察热源，屏幕文字只显示随身物品和夹层信息。
         if (showArmsClues && visitor.itemVisibility == ItemVisibility.Hidden)
-            screenLabel.text += "\n夹层：" + visitor.controlledItem;
+            screenLabel.text = "夹层：" + visitor.controlledItem;
         else ShowBelongings();
     }
 

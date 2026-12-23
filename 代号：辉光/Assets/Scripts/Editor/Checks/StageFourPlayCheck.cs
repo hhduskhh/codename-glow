@@ -292,7 +292,7 @@ public static class StageFourPlayCheck
                 break;
             case DialogueCondition.UseInfrared:
                 Click("InfraredButton");
-                Require(TextOf("ScreenLabel").Contains("红外"), "红外教学失败");
+                Require(GameObject.Find("MonitorSilhouette").GetComponent<Image>().enabled, "红外教学失败");
                 StageFiveEvidence.Capture("08-infrared");
                 break;
             case DialogueCondition.Decide:
@@ -366,8 +366,7 @@ public static class StageFourPlayCheck
             if (expectedHeat == null) expectedHeat = back.sprite;
             Require(window.enabled && !back.enabled && heat.enabled && heat.sprite == expectedHeat, "红外画面切换失败");
             Require(window.material.shader.name == "Glow/Infrared" && heat.material.GetFloat("_IsPortrait") == 1f, "红外材质未生效");
-            Require((heat.material.GetFloat("_IsImpostor") > 0.5f) == activeDay.visitors[count].isImpostor, "红外热源与访客不符");
-            Require(label.text.Contains("红外") && label.text.Contains("两处") == (count >= 4), "红外线索不匹配");
+            PlayCheckTools.CheckHeatSources(activeDay.visitors[count].isImpostor);
             if (count == 1)
             {
                 infrared.onClick.Invoke();

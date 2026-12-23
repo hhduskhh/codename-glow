@@ -11,6 +11,15 @@ internal static class PlayCheckTools
         if (!ok) throw new Exception(message);
     }
 
+    internal static void CheckHeatSources(bool expectedDouble)
+    {
+        Image heat = GameObject.Find("MonitorSilhouette").GetComponent<Image>();
+        string label = GameObject.Find("ScreenLabel").GetComponent<TMPro.TMP_Text>().text;
+        Require(heat.enabled && heat.sprite != null, "未显示红外人物");
+        Require((heat.material.GetFloat("_IsImpostor") > 0.5f) == expectedDouble, "红外热源数量错误");
+        Require(!label.Contains("红外") && !label.Contains("两处热源"), "监控仍显示模式或热源提示");
+    }
+
     internal static void CheckMonitorPose(VisitorData visitor)
     {
         Sprite front = GameObject.Find("VisitorPhoto").GetComponent<Image>().sprite;

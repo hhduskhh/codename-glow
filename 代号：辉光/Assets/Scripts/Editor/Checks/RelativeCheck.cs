@@ -188,7 +188,8 @@ public static class RelativeCheck
                         return;
                     }
                     var label = GameObject.Find("ScreenLabel").GetComponent<TMPro.TMP_Text>();
-                    Require(!label.text.Contains("两处热源") && label.text.Contains("肉类"), "红外提前泄露身份");
+                    PlayCheckTools.CheckHeatSources(false);
+                    Require(label.text.Contains("肉类"), "红外缺少包裹提示");
                     Require(line.text.Contains("温热"), "没有包裹提示");
                     Click(new[] {"ApproveButton","RejectButton","ReportButton"}[route]);
                     return;

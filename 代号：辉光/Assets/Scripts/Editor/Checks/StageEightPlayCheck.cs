@@ -249,7 +249,7 @@ public static class StageEightPlayCheck
             if (choice == InspectionDecision.Report) pending = visitor.storyGroup + suffix;
             Click("InfraredButton");
             if (frog && round == 0) Capture("infrared");
-            Require(GameObject.Find("ScreenLabel").GetComponent<TMP_Text>().text.Contains("两处") == frog, "红外串人");
+            PlayCheckTools.CheckHeatSources(frog);
             Click("InfraredButton");
         }
         else if (round == 1 || round == 3)

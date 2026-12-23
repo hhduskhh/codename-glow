@@ -374,7 +374,7 @@ public static class StageSixPlayCheck
         if (Second)
         {
             Click("InfraredButton");
-            Require(Label("ScreenLabel").Contains("两处") == v.isImpostor, "红外显示错误");
+            PlayCheckTools.CheckHeatSources(v.isImpostor);
             if (v.isImpostor && round == 2) Capture("09-report");
         }
         bool story = !string.IsNullOrEmpty(v.storyGroup);
