@@ -38,7 +38,7 @@ MonoBehaviour:
     displayName: 云溪氓
     appearance: {fileID: 11400000, guid: c9765e0806c94fd8960e248f5d206f30, type: 2}
     issue: 0
-    isImpostor: 1
+    isImpostor: 0
   - afterRegular: 1
     keepRankAtClosing: 1
     group: Family_Father

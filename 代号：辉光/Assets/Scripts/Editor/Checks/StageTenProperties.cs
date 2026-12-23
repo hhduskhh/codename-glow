@@ -114,6 +114,8 @@ public static class StageTenProperties
                     }
                     Require(ids.Add(visitor.personNumber), "同日重复证件编号");
                     InspectionResult answer = InspectionEvaluator.Evaluate(visitor, rules);
+                    if (visitor.storyGroup == "Couple_Male")
+                        Require(answer.ExpectedDecision == InspectionDecision.Approve, "云溪氓是证件合规的正常人，应当放行");
                     Require(answer.shouldReport == visitor.isImpostor, "伪人处置受证件状态影响");
                     Require(answer.needsInfraredScan == (number >= 5 && visitor.itemVisibility == ItemVisibility.Hidden),
                         "夹层检查规则应用在错误的访客或日期");
@@ -140,7 +142,7 @@ public static class StageTenProperties
                 if (number == 5)
                     Require(roster[1].storyGroup == "Couple_Female" && roster[1].isImpostor, "江浣娟排班错误");
                 if (number == 4)
-                    Require(roster[1].storyGroup == "Couple_Male" && roster[1].isImpostor &&
+                    Require(roster[1].storyGroup == "Couple_Male" && !roster[1].isImpostor &&
                             roster[2].storyGroup == "Family_Father" && roster[3].storyGroup == "Tc" &&
                             roster[4].storyGroup == "Faker_Relative" && roster[4].cargoPermit == null &&
                             roster[4].quarantineCertificate == null && roster[4].isImpostor &&
