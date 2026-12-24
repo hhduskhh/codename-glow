@@ -138,6 +138,16 @@ public class AttackSequence : MonoBehaviour
         Texture noise = Resources.Load<Texture2D>("Attack/Static");
         Texture end = Resources.Load<Texture2D>("Attack/End");
 
+        // 快速模式仍进入原失败界面，保留玩家主动重试，不跳过失败判定。
+        if (FastMode.Enabled)
+        {
+            shade.color = Color.black;
+            if (GameAudio.Instance != null) GameAudio.Instance.SetMusicLevel(0f);
+            yield return FadeEnding(end);
+            ShowRestart(sample);
+            yield break;
+        }
+
         // 家中没有检查窗，直接切黑，复用死亡画面和重开当天按钮。
         if (portrait == null)
         {
@@ -270,9 +280,11 @@ public class AttackSequence : MonoBehaviour
             fit.aspectRatio = (float)end.width / end.height;
         }
         float fade = 0f;
+        float duration = settings.fadeSeconds;
+        if (FastMode.Enabled) duration = 0.1f;
         while (fade < 1f)
         {
-            fade = Mathf.Clamp01(fade + Time.deltaTime / settings.fadeSeconds);
+            fade = Mathf.Clamp01(fade + Time.deltaTime / duration);
             ending.color = new Color(1, 1, 1, fade);
             effects.volume = settings.noise.volume * fade;
             yield return null;

@@ -14,6 +14,8 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private RawImage optionsHighlight;
     [SerializeField] private RawImage[] dust;
 
+    private Toggle fastModeToggle;
+    private TMPro.TMP_Text fastModeState;
     private AudioSource speaker;
     private AudioClip tick;
     private GameObject selection;
@@ -21,6 +23,7 @@ public class MainMenuController : MonoBehaviour
     private void Start()
     {
         volumeSlider.SetValueWithoutNotify(AudioListener.volume);
+        BuildFastModeOption();
         optionsPanel.SetActive(false);
         speaker = GetComponent<AudioSource>();
         tick = CreateTick();
@@ -115,8 +118,104 @@ public class MainMenuController : MonoBehaviour
         optionsHighlight.enabled = true;
     }
 
+
+    // 复用原选项的字体与配色，只扩展选项面板，不改主菜单布局。
+    private void BuildFastModeOption()
+    {
+        RectTransform content = (RectTransform)volumeSlider.transform.parent;
+        TMPro.TMP_Text sample = content.Find("VolumeLabel").GetComponent<TMPro.TMP_Text>();
+        Button back = content.Find("BackButton").GetComponent<Button>();
+        content.sizeDelta = new Vector2(content.sizeDelta.x, 435);
+        content.anchoredPosition = new Vector2(content.anchoredPosition.x, -263);
+        ((RectTransform)content.Find("Heading")).anchoredPosition = new Vector2(0, 157);
+        sample.rectTransform.anchoredPosition = new Vector2(0, 84);
+        ((RectTransform)volumeSlider.transform).anchoredPosition = new Vector2(0, 26);
+        ((RectTransform)back.transform).anchoredPosition = new Vector2(0, -156);
+
+        TMPro.TMP_Text label = CreateOptionLabel(sample, content, "FastModeLabel",
+            "快速模式", new Vector2(-79, -38), new Vector2(230, 42), 32);
+        label.alignment = TMPro.TextAlignmentOptions.Left;
+        TMPro.TMP_Text help = CreateOptionLabel(sample, content, "FastModeHint",
+            "跳过剧情，保留手动核验", new Vector2(0, -88), new Vector2(430, 36), 23);
+        help.color = new Color32(214, 199, 166, 255);
+
+        GameObject root = new GameObject("FastModeToggle", typeof(RectTransform), typeof(Image), typeof(Toggle));
+        RectTransform rect = (RectTransform)root.transform;
+        rect.SetParent(content, false);
+        rect.anchoredPosition = new Vector2(129, -38);
+        rect.sizeDelta = new Vector2(123, 47);
+        Image background = root.GetComponent<Image>();
+        background.color = new Color32(93, 77, 45, 255);
+
+        Image box = new GameObject("CheckBox", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        box.rectTransform.SetParent(rect, false);
+        box.rectTransform.anchoredPosition = new Vector2(-30, 0);
+        box.rectTransform.sizeDelta = new Vector2(26, 26);
+        box.color = new Color32(29, 27, 20, 255);
+        box.raycastTarget = false;
+        Image mark = new GameObject("CheckMark", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        mark.rectTransform.SetParent(box.rectTransform, false);
+        mark.rectTransform.sizeDelta = new Vector2(16, 16);
+        mark.color = sample.color;
+        mark.raycastTarget = false;
+
+        fastModeState = CreateOptionLabel(sample, rect, "FastModeState",
+            "关", new Vector2(20, 0), new Vector2(56, 40), 28);
+        fastModeToggle = root.GetComponent<Toggle>();
+        fastModeToggle.targetGraphic = background;
+        fastModeToggle.graphic = mark;
+        fastModeToggle.SetIsOnWithoutNotify(FastMode.Enabled);
+        SetFastMode(FastMode.Enabled);
+        fastModeToggle.onValueChanged.AddListener(SetFastMode);
+
+        // 保留原本的键盘操作，让音量、快速模式、返回可以依次选中。
+        Navigation sliderNav = volumeSlider.navigation;
+        sliderNav.selectOnDown = fastModeToggle;
+        volumeSlider.navigation = sliderNav;
+        Navigation backNav = back.navigation;
+        backNav.selectOnUp = fastModeToggle;
+        back.navigation = backNav;
+        Navigation toggleNav = new Navigation();
+        toggleNav.mode = Navigation.Mode.Explicit;
+        toggleNav.selectOnUp = volumeSlider;
+        toggleNav.selectOnDown = back;
+        fastModeToggle.navigation = toggleNav;
+    }
+
+    private TMPro.TMP_Text CreateOptionLabel(TMPro.TMP_Text sample, RectTransform parent, string name,
+        string value, Vector2 position, Vector2 size, float fontSize)
+    {
+        TMPro.TMP_Text label = Instantiate(sample, parent);
+        label.name = name;
+        label.text = value;
+        label.fontSize = fontSize;
+        label.rectTransform.anchoredPosition = position;
+        label.rectTransform.sizeDelta = size;
+        label.raycastTarget = false;
+        return label;
+    }
+
+    public void SetFastMode(bool enabled)
+    {
+        FastMode.Enabled = enabled;
+        fastModeState.text = enabled ? "开" : "关";
+    }
+
     public void SetVolume(float volume)
     {
         AudioListener.volume = volume;
+    }
+}
+
+
+// 仅保留本次游戏会话的设置；重开程序默认关闭，跨天和重试不丢失。
+public static class FastMode
+{
+    public static bool Enabled { get; set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void Reset()
+    {
+        Enabled = false;
     }
 }

@@ -25,6 +25,12 @@ public class StoryTransition : MonoBehaviour
     public static void Play(bool isMorning, string destination)
     {
         if (Current != null) return;
+        // 章节和旁白不携带选择或存档操作，直接进入原目标场景。
+        if (FastMode.Enabled)
+        {
+            SceneManager.LoadScene(destination);
+            return;
+        }
         int day = WorkdayProgress.DayNumber;
         string time = "D" + day + "A";
         if (isMorning) time = "D" + day + "B";

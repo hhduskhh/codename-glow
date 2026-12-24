@@ -77,7 +77,7 @@ public class HomeController : MonoBehaviour
     {
         // 过场黑幕完全退去之后才开始计时，快进不会缩短家中画面。
         while (StoryTransition.Current != null) yield return null;
-        yield return new WaitForSecondsRealtime(homeSecondsBeforeAttack);
+        if (!FastMode.Enabled) yield return new WaitForSecondsRealtime(homeSecondsBeforeAttack);
         AttackSequence.PlayAtHome(nextDay);
     }
 
