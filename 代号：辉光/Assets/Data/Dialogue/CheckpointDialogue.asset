@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1be7ad5465cc74242bff3154660d2943, type: 3}
   m_Name: CheckpointDialogue
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   sequences:
   - triggerId: P
     lines:
@@ -35,7 +35,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u60A8\u597D\uFF0C\u8FD9\u662F\u6211\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -46,7 +46,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4EC0\u4E48\u8BC1\u4EF6\uFF1F\u6211\u4E0D\u77E5\u9053"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -59,7 +59,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u6CA1\u6709\u95EE\u9898\uFF0C\u4F60\u53EF\u4EE5\u8FC7\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -83,7 +83,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -94,7 +94,7 @@ MonoBehaviour:
       reason: 1
       weight: 0
       text: "\u6CA1\u6709\u8BC1\u4EF6\uFF0C\u4E0D\u80FD\u901A\u884C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -105,7 +105,7 @@ MonoBehaviour:
       reason: 1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u6750\u6599\u4E0D\u5168"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -116,7 +116,7 @@ MonoBehaviour:
       reason: 2
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u8FC7\u671F\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -127,7 +127,7 @@ MonoBehaviour:
       reason: 3
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u7167\u4E0D\u7B26\u5408"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -138,7 +138,7 @@ MonoBehaviour:
       reason: 4
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u94A2\u6233"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
       reason: 5
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u7F16\u53F7"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -160,7 +160,7 @@ MonoBehaviour:
       reason: 6
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u540D\u5B57"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -171,7 +171,7 @@ MonoBehaviour:
       reason: 7
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u7F3A\u5C11\u5C45\u4F4F\u5730"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -182,7 +182,7 @@ MonoBehaviour:
       reason: 8
       weight: 0
       text: "\u4F60\u7F3A\u5C11\u901A\u884C\u8BB8\u53EF\u8BC1"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -193,7 +193,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u7684\u8BC1\u4EF6\u5B8C\u5168\u7B26\u5408\u8981\u6C42\u7684\uFF0C\u4F60\u4E0D\u80FD\u8FD9\u6837\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -204,7 +204,7 @@ MonoBehaviour:
       reason: 9
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u5370\u7AE0\u4E0D\u7B26\u5408\u8981\u6C42\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -215,7 +215,7 @@ MonoBehaviour:
       reason: 10
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u7F16\u53F7\u6709\u8BEF\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -226,7 +226,7 @@ MonoBehaviour:
       reason: 11
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u59D3\u540D\u4E0E\u672C\u4EBA\u4E0D\u7B26\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -237,7 +237,7 @@ MonoBehaviour:
       reason: 12
       weight: 0
       text: "\u4F60\u7684\u5C45\u4F4F\u5730\u4FE1\u606F\u4E0E\u672C\u4EBA\u4E0D\u7B26\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -248,7 +248,7 @@ MonoBehaviour:
       reason: 13
       weight: 0
       text: "\u4ECA\u5929\u53EA\u5141\u8BB8\u6668\u5149\u805A\u5C45\u5730\u7684\u5C45\u6C11\u8FDB\u5165\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -259,7 +259,7 @@ MonoBehaviour:
       reason: 14
       weight: 0
       text: "\u4F60\u7684\u4E24\u4EFD\u8BC1\u4EF6\u6301\u6709\u4EBA\u4E0D\u4E00\u81F4\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -270,7 +270,7 @@ MonoBehaviour:
       reason: 15
       weight: 0
       text: "\u4F60\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u6709\u6D82\u6539\u75D5\u8FF9\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -281,7 +281,7 @@ MonoBehaviour:
       reason: 16
       weight: 0
       text: "\u4F60\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u4E0D\u9002\u7528\u4E8E\u6668\u5149\u57CE\u533A\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -292,7 +292,7 @@ MonoBehaviour:
       reason: 17
       weight: 0
       text: "\u4F60\u7684\u5165\u5883\u671F\u9650\u65E0\u6548\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -303,7 +303,7 @@ MonoBehaviour:
       reason: 18
       weight: 0
       text: "\u4F60\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u5BA1\u6279\u516C\u7AE0\u65E0\u6548\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -314,7 +314,7 @@ MonoBehaviour:
       reason: 19
       weight: 0
       text: "\u4F60\u6CA1\u6709\u63D0\u4EA4\u6709\u6548\u7684\u5C45\u6C11\u8EAB\u4EFD\u8BC1\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -325,7 +325,7 @@ MonoBehaviour:
       reason: 20
       weight: 0
       text: "\u4F60\u7684\u8EAB\u4EFD\u8BC1\u6709\u6548\u671F\u683C\u5F0F\u6709\u8BEF\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -336,7 +336,7 @@ MonoBehaviour:
       reason: 21
       weight: 0
       text: "\u4F60\u63D0\u4EA4\u7684\u5165\u5883\u8BB8\u53EF\u8BC1\u7C7B\u578B\u4E0D\u7B26\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 1
       condition: 0
@@ -358,7 +358,7 @@ MonoBehaviour:
       reason: -1
       weight: 0.5
       text: "\u6C42\u4F60\u4E86\uFF0C\u8BA9\u6211\u8FC7\u53BB\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -393,7 +393,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u563F\uFF0C\u65B0\u6765\u7684\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -404,7 +404,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u662F\u4F60\u7684\u4E0A\u53F8"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -415,7 +415,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u957F\u5B98\u597D\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -426,7 +426,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u4ECA\u5929\u7B2C\u4E00\u6B21\u5F53\u8FB9\u9632\u5B98"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -437,7 +437,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u7B80\u5355\u8DDF\u4F60\u8BF4\u8BF4\u6D41\u7A0B"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -448,7 +448,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u4EFB\u52A1\u662F\u68C0\u67E5\u6765\u5F80\u4EBA\u5458\u7684\u8BC1\u4EF6\u4FE1\u606F\u662F\u5426\u51C6\u786E\u65E0\u8BEF"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -459,7 +459,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5F85\u68C0\u4EBA\u4F1A\u628A\u4ED6\u7684\u8BC1\u4EF6\u653E\u5728\u4F60\u7684\u684C\u5B50\u4E0A"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 1
@@ -470,7 +470,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u653E\u684C\u5B50\u4E0A\u4E86\uFF0C\u90A3\u6211\u8BE5\u600E\u4E48\u68C0\u67E5\u662F\u5426\u6B63\u786E\u5462\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -481,7 +481,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5728\u4F60\u7684\u5899\u4E0A\u6302\u7740\u4E00\u672C\u8BC1\u4EF6\u8303\u672C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -492,7 +492,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u53EF\u4EE5\u968F\u65F6\u6253\u5F00\u6765\u770B\uFF0C\u4EE5\u6838\u5BF9\u8BC1\u4EF6\u4FE1\u606F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 2
@@ -503,7 +503,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E3B\u8981\u770B\u4E09\u6837\uFF1A\u8BC1\u4EF6\u683C\u5F0F\u662F\u5426\u5408\u89C4"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -514,7 +514,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5C31\u662F\u8BC1\u4EF6\u4E0A\u8BE5\u6709\u7684\u4FE1\u606F\uFF0C\u4E00\u6837\u90FD\u4E0D\u80FD\u5C11\uFF0C\u7F3A\u5931\u5373\u4E0D\u5408\u89C4"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -525,7 +525,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u660E\u767D\uFF0C\u5C11\u4FE1\u606F\u5C31\u662F\u4E0D\u884C\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -537,7 +537,7 @@ MonoBehaviour:
       weight: 0
       text: "\u7B2C\u4E8C\u6837\uFF0C\u8BC1\u4EF6\u4E0A\u7684\u805A\u5C45\u5730\u662F\u4E0D\u662F\u6211\u4EEC\u3010\u6668\u5149\u805A\u5C45\u5730\u3011\u7684
         \u2014\u2014 \u8BB0\u4F4F\uFF0C\u53EA\u653E\u81EA\u5DF1\u4EBA"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -548,7 +548,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u61C2\u4E86\uFF0C\u53EA\u5141\u8BB8\u672C\u5730\u4EBA\u8FDB\u5165\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -559,7 +559,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u7B2C\u4E09\u6837\uFF0C\u770B\u6709\u6CA1\u6709\u8FC7\u671F\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -570,7 +570,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FC7\u671F\u600E\u4E48\u5224\u65AD\uFF1F\u8BC1\u4EF6\u8303\u672C\u7684\u4E0A\u65B9\u6302\u7740\u65F6\u949F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -581,7 +581,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E0A\u9762\u663E\u793A\u7740\u5F53\u524D\u65E5\u671F\u548C\u65F6\u95F4"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -592,7 +592,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u6709\u6548\u671F\u65E9\u4E8E\u6302\u949F\u4E0A\u7684\u65E5\u671F\uFF0C\u90A3\u5C31\u662F\u8FC7\u671F\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -603,7 +603,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u539F\u6765\u662F\u8FD9\u6837\uFF0C\u8FC7\u671F\u5C31\u4E0D\u80FD\u653E\u884C\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -614,7 +614,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5982\u679C\u8BC1\u4EF6\u6838\u67E5\u65E0\u8BEF"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -625,7 +625,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u53EF\u4EE5\u6309\u4E0B\u4F60\u5DE6\u624B\u8FB9\u7684\u653E\u884C\u6309\u94AE"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -636,7 +636,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5F85\u68C0\u4EBA\u5C31\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -647,7 +647,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5982\u679C\u6709\u95EE\u9898\uFF0C\u6211\u8BE5\u600E\u4E48\u529E\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -658,7 +658,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5982\u679C\u6709\u95EE\u9898\uFF0C\u5C31\u6309\u4E0B\u653E\u884C\u6309\u94AE\u65C1\u7684\u62D2\u7EDD\u6309\u94AE"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -669,7 +669,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6309\u4E0B\u53BB\u4F1A\u81EA\u52A8\u544A\u8BC9\u5F85\u68C0\u4EBA\u4E3A\u4EC0\u4E48\u4E0D\u901A\u8FC7\uFF0C\u4E0D\u7528\u4F60\u81EA\u5DF1\u8BF4"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -680,7 +680,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u7136\u540E\u4ED6\u5C31\u4F1A\u81EA\u5DF1\u79BB\u5F00"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -691,7 +691,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u4ED6\u8981\u662F\u4E0D\u8D70\u5462\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -702,7 +702,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u660E\u5929\u8D77\uFF0C\u5982\u679C\u5F85\u68C0\u4EBA\u4E0D\u79BB\u5F00\uFF0C\u5C31\u6309\u53F3\u624B\u8FB9\u7684\u4E0A\u62A5\u6309\u94AE"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -713,7 +713,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6B64\u65F6\u4F1A\u6709\u4E13\u4EBA\u6765\u5904\u7406\u8FD9\u79CD\u4E8B\u60C5"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -724,7 +724,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90FD\u8BB0\u4F4F\u4E86\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -735,7 +735,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BB0\u4F4F\u4E86\uFF0C\u957F\u5B98\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -746,7 +746,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u4E48\u597D\uFF0C\u8BF7\u4EE5\u6211\u4E3A\u7B2C\u4E00\u4E2A\u5F85\u68C0\u4EBA\uFF0C\u6267\u884C\u4F60\u7684\u4EFB\u52A1"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -757,7 +757,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6536\u5230\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -770,7 +770,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u957F\u5B98\uFF0C\u60A8\u7684\u8BC1\u4EF6\u5408\u683C\uFF0C\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -794,7 +794,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u957F\u5B98\uFF0C\u60A8\u7684\u8BC1\u4EF6\u4E0D\u5408\u683C\uFF0C\u8FD9\u8BC1\u4EF6\u7167\u548C\u4F60\u957F\u5F97\u6709\u70B9\u4E0D\u4E00\u6837\u5440"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -805,7 +805,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8FD9\u5BB6\u4F19\uFF0C\u7741\u773C\u778E\u662F\u5427\uFF1F\u8BC1\u4EF6\u7167\u662F\u6211\u5E74\u8F7B\u65F6\u5019\u62CD\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -816,7 +816,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5F97\u4E8F\u6211\u662F\u6709\u514D\u901A\u884C\u6743\u7684\uFF0C\u4E0D\u7136\u5C31\u8BA9\u4F60\u8FD9\u5BB6\u4F19\u7ED9\u5751\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -840,7 +840,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u563F\uFF0C\u53C8\u89C1\u9762\u4E86\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -851,7 +851,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u957F\u5B98\u597D\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -862,7 +862,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u6709\u6CA1\u6709\u542C\u8BF4\u5916\u9762\u7684\u6D88\u606F\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -873,7 +873,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6700\u8FD1\u5468\u8FB9\u63A5\u8FDE\u53D1\u751F\u6076\u6027\u4E8B\u4EF6\uFF0C\u4E0D\u5C11\u805A\u5C45\u5730\u5DF2\u7ECF\u9677\u843D\uFF0C\u5927\u91CF\u96BE\u6C11\u6B63\u5728\u5411\u5916\u6D41\u52A8"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -884,7 +884,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4ECA\u5929\u4E0A\u7EA7\u901A\u77E5\uFF0C\u5C31\u662F\u4E3A\u4E86\u8FD9\u4EF6\u4E8B"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -895,7 +895,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u63A5\u4E0B\u6765\u4F60\u7684\u5DE5\u4F5C\u4E0D\u53EA\u662F\u6838\u9A8C\u672C\u5730\u5C45\u6C11\uFF0C\u8FD8\u8981\u8D1F\u8D23\u7504\u522B\u8FD9\u6279\u6D8C\u5165\u7684\u96BE\u6C11"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -906,7 +906,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u662F\u4E0D\u662F\u6240\u6709\u96BE\u6C11\u90FD\u53EF\u4EE5\u653E\u884C\u8FDB\u5165\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -917,7 +917,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E0D\u662F\u3002\u5E76\u975E\u6240\u6709\u96BE\u6C11\u90FD\u5177\u5907\u5165\u57CE\u8D44\u683C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -928,7 +928,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u672C\u5730\u653F\u5E9C\u548C\u5176\u4ED6\u805A\u5C45\u5730\u642D\u5EFA\u4E86\u901A\u884C\u6838\u9A8C\u7F51\u7EDC"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -939,7 +939,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u96BE\u6C11\u4F1A\u7531\u539F\u5C5E\u5730\u653F\u5E9C\u53D1\u653E\u901A\u884C\u8BB8\u53EF\u8BC1"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -950,7 +950,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u53EA\u6709\u6301\u6709\u6548\u901A\u884C\u8BB8\u53EF\u7684\u96BE\u6C11\uFF0C\u624D\u5141\u8BB8\u63A5\u6536"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -961,7 +961,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u901A\u884C\u8BB8\u53EF\u8BC1\u7684\u6807\u51C6\u6837\u5F0F\u5DF2\u7ECF\u5F55\u5165\u8BC1\u4EF6\u8303\u672C\uFF0C\u6838\u9A8C\u65F6\u5BF9\u7167\u67E5\u770B"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 3
@@ -972,7 +972,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6536\u5230\uFF0C\u957F\u5B98\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -983,7 +983,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u6211\u4EEC\u672C\u5730\u4EBA\u4E5F\u9700\u8981\u8FD9\u4EFD\u901A\u884C\u8BB8\u53EF\u8BC1\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -994,7 +994,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u672C\u5730\u4EBA\u4E0D\u7528\uFF0C\u51FA\u793A\u5408\u6CD5\u5C45\u6C11\u8EAB\u4EFD\u8BC1\u5373\u53EF"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1005,7 +1005,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u70B9\u6211\u5DEE\u70B9\u8865\u5145\uFF1A\u96BE\u6C11\u540C\u6837\u5FC5\u987B\u51FA\u793A\u6709\u6548\u7684\u5C45\u6C11\u8EAB\u4EFD\u8BC1\u3002\u901A\u884C\u8BB8\u53EF\u8BC1\u53EA\u662F\u5165\u57CE\u51C6\u5165\u51ED\u8BC1"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1016,7 +1016,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BB0\u4F4F\uFF0C\u5C45\u6C11\u8EAB\u4EFD\u8BC1\u624D\u662F\u5224\u5B9A\u8EAB\u4EFD\u5408\u6CD5\u7684\u6839\u672C\u4F9D\u636E\uFF0C\u4EFB\u4F55\u53E3\u5934\u8BF4\u8F9E\u90FD\u4E0D\u4F5C\u6570"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1027,7 +1027,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8EAB\u4EFD\u8BC1\u7684\u6838\u9A8C\u6D41\u7A0B\uFF0C\u548C\u4F60\u7B2C\u4E00\u5929\u5B66\u4E60\u7684\u4E00\u6837\uFF0C\u6CA1\u6709\u53D8\u52A8"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1038,7 +1038,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u8BB0\u4E0B\u4E86\uFF1A\u5C45\u6C11\u8EAB\u4EFD\u8BC1\uFF0C\u624D\u662F\u8EAB\u4EFD\u5408\u6CD5\u6027\u7684\u8BC1\u660E"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1049,7 +1049,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD8\u6709\u4E00\u4EF6\u4E8B\uFF0C\u4E0D\u4E00\u5B9A\u4F1A\u7528\u5230\uFF0C\u4F46\u6211\u5F97\u8DDF\u4F60\u63D0\u4E00\u53E5"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1060,7 +1060,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5B98\u65B9\u901A\u62A5\uFF0C\u8FD9\u4E9B\u707E\u96BE\u662F\u4E00\u7FA4\u6837\u8C8C\u3001\u884C\u4E3A\u602A\u5F02\u7684\u4E2A\u4F53\u9020\u6210\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1071,7 +1071,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u4E4B\u524D\u5916\u51FA\u6267\u884C\u4EFB\u52A1\u65F6\u53D1\u73B0\uFF0C\u8FD9\u7C7B\u4E2A\u4F53\u5728\u7EA2\u5916\u63A2\u6D4B\u4E0B\u4F1A\u51FA\u73B0\u5F02\u5E38\u53CD\u5E94"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1082,7 +1082,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u4EEC\u5DE5\u4F4D\u53F3\u4FA7\u7684\u76D1\u63A7\u81EA\u5E26\u7EA2\u5916\u63A2\u6D4B\u529F\u80FD\uFF0C\u4F60\u53EF\u4EE5\u968F\u65F6\u67E5\u770B"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 4
@@ -1093,7 +1093,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u9884\u611F\uFF0C\u6668\u5149\u805A\u5C45\u5730\u5F88\u5FEB\u4E5F\u4F1A\u88AB\u4ED6\u4EEC\u76EF\u4E0A"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1104,7 +1104,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4ECA\u5929\u67E5\u9A8C\u65F6\u591A\u7559\u5FC3\uFF0C\u53D1\u73B0\u5F02\u5E38\u7ACB\u523B\u4E0A\u62A5"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1115,7 +1115,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u4F1A\u591A\u52A0\u7559\u610F\u7684\uFF0C\u957F\u5B98"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1126,7 +1126,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u4E86\uFF0C\u8981\u8BF4\u7684\u5C31\u8FD9\u4E9B\uFF0C\u5F00\u59CB\u4ECA\u5929\u7684\u67E5\u9A8C\u5DE5\u4F5C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1150,7 +1150,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1161,7 +1161,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u558F\uFF0C\u653E\u684C\u4E0A\u4E86\u3002\u60A8\u6162\u6162\u770B\uFF0C\u6211\u4E0D\u8D76\u65F6\u95F4"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1172,7 +1172,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u987A\u4FBF\u95EE\u4E00\u53E5\uFF0C\u60A8\u662F\u6700\u8FD1\u65B0\u4E0A\u4EFB\u7684\u5427\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1183,7 +1183,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1194,7 +1194,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u96BE\u602A\u3002\u524D\u51E0\u5929\u90A3\u4F4D\u957F\u5B98\uFF0C\u773C\u795E\u6BD4\u60A8\u72E0\u591A\u4E86\u3002\uFF08\u7B11\uFF09\u2014\u2014\u5F00\u73A9\u7B11\u7684\uFF0C\u60A8\u522B\u5F53\u771F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1205,7 +1205,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF4\u6B63\u4E8B\u3002\u57CE\u91CC\u6700\u8FD1\u5728\u4F20\u201C\u957F\u5F97\u4E00\u6A21\u4E00\u6837\u7684\u4EBA\u201D\uFF0C\u60A8\u542C\u8BF4\u4E86\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1216,7 +1216,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6709\u3002\u6211\u7684\u4E0A\u53F8\u4ECA\u5929\u4E00\u5F00\u59CB\u5C31\u544A\u8BC9\u6211\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1227,7 +1227,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u60A8\u4E0A\u53F8\u8FD8\u7B97\u9760\u5F97\u4F4F\u3002\u8FD9\u4E8B\u522B\u5F53\u4F20\u95FB\u542C\u2014\u2014\u6211\u4EB2\u773C\u89C1\u8FC7\u4E00\u6B21\uFF0C\u5728\u591C\u91CC"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1238,7 +1238,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6240\u4EE5\u6211\u624D\u8981\u683C\u5916\u4ED4\u7EC6\u5730\u6838\u5BF9\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1249,7 +1249,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6838\u5BF9\u662F\u8981\u6838\u5BF9\u7684\u3002\u4E0D\u8FC7\u957F\u5B98\uFF0C\u5149\u51ED\u8BC1\u4EF6\uFF0C\u5206\u4E0D\u51FA\u4EBA"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -1262,7 +1262,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u5408\u683C\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1286,7 +1286,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1297,7 +1297,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u7406\u7531\u5462\uFF1F\u201C\u4E0D\u901A\u8FC7\u201D\u4E09\u4E2A\u5B57\uFF0C\u4E0D\u7B97\u7406\u7531\u3002\u6211\u8FD9\u8BC1\u662F\u6309\u89C4\u77E9\u529E\u7684\uFF0C\u54EA\u513F\u4E0D\u5408\u89C4\uFF0C\u60A8\u5F97\u8BF4\u6E05\u695A"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1321,7 +1321,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u2026\u2026\u4EF6?"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1332,7 +1332,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5728\u684C\u4E0A\u3002\u60A8\u8FD9\u53E5\u8BDD\uFF0C\u8BF4\u5F97\u8FD8\u4E0D\u987A\u53E3\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1343,7 +1343,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8FD9\u50CF\u662F\u7B2C\u4E00\u5929\u4E0A\u5C97\u5427\uFF1F\u4E0D\u7740\u6025\uFF0C\u6211\u53C8\u4E0D\u4F1A\u8DD1"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1354,7 +1354,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6CA1\uFF0C\u4E0D\u662F\u3002\u2026\u2026\u6211\u600E\u4E48\u6709\u79CD\u4F3C\u66FE\u76F8\u8BC6\u7684\u611F\u89C9\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1365,7 +1365,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F3C\u66FE\u76F8\u8BC6\u7684\u611F\u89C9\uFF1F\uFF08\u6162\uFF09\u60A8\u662F\u8BF4\u6211\uFF0C\u8FD8\u662F\u8BF4\u6211\u8BF4\u7684\u8BDD\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1376,7 +1376,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u662F\u4E0D\u662F\u89C1\u8FC7\u4F60\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1387,7 +1387,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E5F\u8BB8\u3002\u4E5F\u8BB8\u60A8\u89C1\u8FC7\u7684\u662F\u522B\u4EBA\u3002\u8FD9\u5730\u65B9\uFF0C\u957F\u5F97\u50CF\u7684\u4EBA\u4E0D\u5C11"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1398,7 +1398,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u60A8\u5148\u522B\u6025\u7740\u4E0B\u7ED3\u8BBA\u3002\u60A8\u4E00\u4E0B\u7ED3\u8BBA\uFF0C\u6211\u624D\u597D\u51B3\u5B9A\u8981\u4E0D\u8981\u7EA0\u6B63\u60A8"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1409,7 +1409,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u5427\uFF0C\u5C31\u5F53\u662F\u6211\u8BB0\u9519\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1420,7 +1420,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BB0\u9519\u6CA1\u5173\u7CFB\uFF0C\u8BA4\u9519\u624D\u9EBB\u70E6\u3002\u5BF9\u4E86\uFF0C\u57CE\u91CC\u90A3\u4E9B\u4E3E\u6B62\u602A\u5F02\u7684\u4EBA\uFF0C\u60A8\u89C1\u8FC7\u51E0\u4E2A\u4E86\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1431,7 +1431,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u786E\u5B9E\uFF0C\u6211\u611F\u89C9\u662F\u6709\u5947\u602A\u7684\u4EBA\u51FA\u73B0\u8FC7"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1442,7 +1442,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u5C31\u591F\u4E86\u3002\u5B83\u4EEC\u6700\u64C5\u957F\u7684\uFF0C\u5C31\u662F\u8BA9\u4EBA\u201C\u89C9\u5F97\u89C1\u8FC7\u201D\u2014\u2014\u60A8\u521A\u624D\u4E0D\u5C31\u90A3\u4E48\u60F3\u7684\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1453,7 +1453,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u611F\u89C9\u662F\u548C\u4F60\u957F\u5F97\u5DEE\u4E0D\u591A"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1464,7 +1464,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u8FD9\u53E5\u6211\u5F97\u8BB0\u4F4F\u3002\uFF08\u7B11\uFF09\u4E00\u4E2A\u5B88\u89C4\u77E9\u7684\u5C45\u6C11\uFF0C\u88AB\u60A8\u8BF4\u6210\u90A3\u526F\u6837\u5B50\uFF0C\u6211\u8BE5\u627E\u8C01\u7533\u8FA9\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1475,7 +1475,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u884C\uFF0C\u4F60\u5728\u8FB9\u4E0A\u7B49\u7740"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -1488,7 +1488,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u5408\u683C\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1512,7 +1512,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7\uFF0C\u8FD8\u6709\u4F60\u786E\u5B9A\u4F60\u53EB\u8FD9\u4E2A\u540D\u5B57\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1523,7 +1523,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u540D\u5B57\u662F\u771F\u7684\uFF0C\u8BC1\u4EF6\u4E5F\u662F\u771F\u7684\u3002\u60A8\u8981\u6000\u7591\uFF0C\u53EF\u4EE5\u53EB\u4EBA\u6765\u6838\u2014\u2014\u4E0D\u8FC7\u6838\u5B8C\uFF0C\u60A8\u5927\u6982\u4F1A\u66F4\u4E0D\u5B89"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1547,7 +1547,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u2026\u2026"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1558,7 +1558,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u684C\u4E0A\u3002\uFF08\u987F\uFF09\u60A8\u8FD9\u53E5\u201C\u8BF7\u51FA\u793A\u201D\uFF0C\u8BF4\u5F97\u8DDF\u80CC\u8BFE\u6587\u4F3C\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1569,7 +1569,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u731C\u731C\u2014\u2014\u4F60\u73B0\u5728\u770B\u5230\u7684\u662F\u7B2C\u51E0\u4E2A\u201C\u6211\u201D\uFF1F\u7B2C\u4E8C\u4E2A\uFF0C\u8FD8\u662F\u7B2C\u4E09\u4E2A\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1580,7 +1580,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u7684\uFF01\u6211\u5C31\u662F\u6700\u8FD1\u624D\u4E0A\u4EFB\u7684\uFF01\u53EF\u4F60\u8FD9\u5DF2\u7ECF\u662F\u7B2C\u4E09\u904D\u95EE\u6211\u4E86\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1591,7 +1591,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u522B\u6025\uFF0C\u957F\u5B98\u3002\u6211\u8FD9\u4E0D\u662F\u5728\u914D\u5408\u60A8\u5DE5\u4F5C\uFF1F\u60A8\u8FDE\u6211\u90FD\u8BA4\u4E0D\u51FA\u6765\uFF0C\u771F\u6DF7\u8FDB\u6765\u7684\u90A3\u79CD\uFF0C\u60A8\u6253\u7B97\u600E\u4E48\u529E\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1602,7 +1602,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u600E\u4E48\u53EF\u80FD\u662F\u6211\u5728\u6B3A\u8D1F\u4F60\uFF0C\u6211\u8BB0\u5F97\u6211\u89C1\u8FC7\u4F60\u5F88\u591A\u6B21\u4E86\uFF0C\u6211\u8FD8\u6CA1\u8BF4\u4F60\u5728\u88C5\u5947\u602A\u7684\u4EBA\u6765\u6B3A\u8D1F\u6211\u5462\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1613,7 +1613,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u89C1\u8FC7\u5F88\u591A\u6B21\u3002\u8FD9\u8BDD\u6211\u4FE1\u3002\u8BF4\u660E\u60A8\u773C\u775B\u6CA1\u574F\uFF0C\u53EA\u662F\u7F3A\u4E2A\u53C2\u7167"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1624,7 +1624,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u554A\uFF1F\u662F\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1635,7 +1635,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u4EEC\u662F\u4E09\u80DE\u80CE\u3002\u8138\u4E00\u6837\uFF0C\u8111\u5B50\u4E0D\u4E00\u6837\u3002\u524D\u9762\u90A3\u4E24\u4E2A\u662F\u6211\u59D0\u59D0\uFF0C\u5979\u4EEC\u7231\u73A9\u8FD9\u5957\u2014\u2014\u8FD9\u9053\u9898\uFF0C\u662F\u6211\u51FA\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1646,7 +1646,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u2026\u2026\u62B1\u6B49\uFF0C\u6211\u521A\u624D\u8BED\u6C14\u91CD\u4E86\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1657,7 +1657,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u522B\u9053\u6B49\uFF0C\u957F\u5B98\u3002\u9898\u505A\u9519\u4E86\uFF0C\u9053\u6B49\u662F\u6700\u6CA1\u7528\u7684\u4E00\u6837\u4E1C\u897F\u3002\uFF08\u7B11\uFF09\u60A8\u8BE5\u505A\u7684\u662F\u60F3\u660E\u767D\u9519\u5728\u54EA"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1668,7 +1668,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u4F1A\u60F3\u660E\u767D\u7684\u3002\u4E0D\u8FC7\u8BDD\u8BF4\u56DE\u6765\uFF0C\u4F60\u4EEC\u8FD9\u6076\u4F5C\u5267\u4E5F\u8BE5\u6536\u4E00\u6536\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1679,7 +1679,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6076\u4F5C\u5267\u662F\u4E0D\u597D\uFF0C\u6211\u8BA4\u3002\u4F46\u60A8\u4ECA\u5929\u4E0A\u7684\u8FD9\u5802\u8BFE\uFF0C\u6BD4\u6076\u4F5C\u5267\u6709\u7528\u2014\u2014\u8BC1\u4EF6\u5728\u8FD9\u513F\uFF0C\u60A8\u81EA\u5DF1\u770B\u7740\u529E"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1690,7 +1690,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u884C\uFF0C\u6211\u770B\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -1703,7 +1703,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u5408\u683C\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1714,7 +1714,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5224\u65AD\u4E0D\u9519\u3002\u4E0B\u6B21\u6362\u4E2A\u73A9\u6CD5\uFF0C\u60A8\u53EF\u522B\u8F93"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1738,7 +1738,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7\uFF0C\u6211\u8FD8\u662F\u4E0D\u76F8\u4FE1\u4F60\u8BF4\u7684\u8BDD"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1762,7 +1762,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1773,7 +1773,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u60A8\u2026\u2026\u60A8\u597D\uFF0C\u8FD9\u662F\u6211\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1784,7 +1784,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1795,7 +1795,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u53EF\u4EE5\u628A\u773C\u7741\u5F00\u5417\uFF1F\u6211\u65E0\u6CD5\u68C0\u67E5\u8BC1\u4EF6\u7167\u662F\u5426\u6B63\u786E\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1806,7 +1806,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u957F\u5B98\uFF0C\u6211\u7684\u773C\u775B\u53D7\u4F24\u4E86\uFF0C\u4E00\u7741\u773C\u5C31\u75BC\uFF0C\u5F88\u96BE\u7741\u5F00"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1817,7 +1817,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\uFF0C\u90A3\u4F60\u7684\u773C\u775B\u662F\u600E\u4E48\u53D7\u4F24\u7684\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1828,7 +1828,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u7684\u805A\u5C45\u5730\u88AB\u88AD\u51FB\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1839,7 +1839,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u548C\u5BB6\u4EBA\u53EA\u80FD\u9003\u51FA\u6765\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1850,7 +1850,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u9003\u8DD1\u8DEF\u4E0A\u4E0D\u5C0F\u5FC3\u6454\u4F24\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1861,7 +1861,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u770B\u4F60\u7684\u80F3\u818A\u4E5F\u53D7\u4F24\u4E86\uFF0C\u5BF9\u5417\uFF1F\u4F60\u7684\u5BB6\u4EBA\u5462\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1872,7 +1872,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u55EF\u2026\u2026\u80F3\u818A\u4E5F\u6454\u4F24\u4E86\uFF0C\u548C\u5BB6\u4EBA\u4E5F\u8D70\u6563\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1883,7 +1883,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u4F60\u662F\u600E\u4E48\u627E\u5230\u8FD9\u91CC\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1894,7 +1894,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5206\u5F00\u4E4B\u524D\u4ED6\u4EEC\u8DDF\u6211\u8BF4\uFF0C\u5982\u679C\u8D70\u6563\u4E86\uFF0C\u5C31\u5F80\u8FD9\u4E2A\u805A\u5C45\u5730\u9003"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1905,7 +1905,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u5C31\u4E00\u8DEF\u8D70\u5230\u8FD9\u91CC\u6765\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1916,7 +1916,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u884C"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -1929,7 +1929,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u901A\u8FC7\u4E86\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1940,7 +1940,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5BF9\u4E86\uFF0C\u533B\u7597\u7AD9\u5728\u90A3\u8FB9\uFF0C\u5230\u90A3\u91CC\u6709\u4EBA\u4F1A\u63A5\u5E94\u4F60\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1951,7 +1951,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u7684\uFF0C\u8C22\u8C22\uFF01\u957F\u5B98\uFF0C\u4F60\u53EF\u4EE5\u5E2E\u6211\u627E\u627E\u6211\u7684\u5BB6\u4EBA\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1962,7 +1962,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u53EF\u4EE5\uFF0C\u6211\u4E4B\u540E\u4F1A\u5E2E\u4F60\u7559\u610F\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1986,7 +1986,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u8FD8\u662F\u4E0D\u80FD\u786E\u8BA4\u4F60\u7684\u8EAB\u4EFD"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -1997,7 +1997,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8FD8\u662F\u7B49\u4F60\u5BB6\u4EBA\u6765\u4E86\u518D\u6765\u6838\u9A8C\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2008,7 +2008,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u554A\uFF0C\u597D\u5427...\u6211\u518D\u7B49\u7B49\u6211\u7684\u5BB6\u4EBA"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2032,7 +2032,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u2026\u2026\uFF01\uFF1F\u8BC1\u4EF6\u2026\u2026"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2043,7 +2043,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2054,7 +2054,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u2026\u2026\u4F60\u597D\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2065,7 +2065,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2076,7 +2076,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -2089,7 +2089,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u901A\u8FC7\u4E86\uFF08\u8BDD\u8BF4\uFF0C\u8FD9\u5BB6\u4F19\u771F\u7684\u5E94\u8BE5\u88AB\u653E\u8FDB\u6765\u5417\uFF1F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2100,7 +2100,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u6367\u8179\u5927\u7B11\uFF09\u54C8\u54C8\u54C8\u54C8\u54C8\u54C8\u54C8\u54C8"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2111,7 +2111,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8D76\u7D27\u8FDB\u53BB\u5427\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2135,7 +2135,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2146,7 +2146,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u6367\u8179\u5927\u7B11\uFF09\u54C8\u54C8\u54C8\u54C8\u54C8\u54C8\u54C8\u54C8"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2157,7 +2157,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6EDA\uFF01\u6EDA\u5440\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2168,7 +2168,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F02\u53D8\u7A81\u751F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2192,7 +2192,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2203,7 +2203,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u563F\u563F\uFF0C\u957F\u5B98\uFF0C\u4EBA\u5BB6\u7684\u8BC1\u4EF6\u5C31\u653E\u5728\u684C\u5B50\u4E0A\u4E86~"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2214,7 +2214,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u957F\u5B98\uFF0C\u60A8\u4E0D\u8981\u53EA\u76EF\u7740\u8BC1\u4EF6\u770B\u561B~\u591A\u770B\u770B\u4EBA\u5BB6\u561B~"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2225,7 +2225,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E5F\u884C\u5427\uFF0C\u8BA9\u6211\u518D\u6BD4\u5BF9\u4E00\u4E0B\u8BC1\u4EF6\u7167"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2236,7 +2236,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u592A\u597D\u4E86\uFF01\u957F\u5B98\u613F\u610F\u591A\u770B\u4EBA\u5BB6\u4E00\u773C\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2247,7 +2247,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u563F\u563F\uFF0C\u957F\u5B98\u8BA4\u771F\u68C0\u67E5\u7684\u6837\u5B50\uFF0C\u597D\u597D\u770B\u5440~"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2258,7 +2258,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u522B\u641E\u90A3\u4E9B\u6709\u7684\u6CA1\u7684\u554A\uFF0C\u6211\u53EF\u4E0D\u5403\u8FD9\u4E00\u5957"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2269,7 +2269,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6CA1\u6709\u7684\uFF0C\u957F\u5B98\uFF0C\u4EBA\u5BB6\u662F\u771F\u5FC3\u8FD9\u4E48\u89C9\u5F97\u7684\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2280,7 +2280,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u60A8\u8BA4\u771F\u7684\u6837\u5B50\uFF0C\u4EBA\u5BB6\u770B\u7740\u5C0F\u5FC3\u810F\u76F4\u7830\u7830\u5730\u8DF3\u5462~"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2291,7 +2291,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4EBA\u5BB6\u5F88\u559C\u6B22\u957F\u5B98\u3002\u80FD\u4E0D\u80FD\u591A\u548C\u4EBA\u5BB6\u8BF4\u8BF4\u8BDD\u5440~\uFF08\u72AF\u82B1\u75F4\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2302,7 +2302,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u55D0\uFF0C\u7B97\u4E86\uFF0C\u4E0D\u7BA1\u5979\u4E86\uFF0C\u8FD8\u662F\u8BA4\u771F\u68C0\u67E5\u8BC1\u4EF6\u5427\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -2315,7 +2315,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F85\u68C0\u4EBA\u7684\u9762\u90E8\u53D1\u751F\u626D\u66F2\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -2328,7 +2328,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u901A\u8FC7\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2339,7 +2339,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u592A\u597D\u4E86\uFF01\u957F\u5B98\uFF0C\u4EBA\u5BB6\u7EC8\u4E8E\u80FD\u8FDB\u6765\u4E86\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2350,7 +2350,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E0D\u8FC7\u2026\u2026\u4EBA\u5BB6\u4E0D\u60F3\u8FD9\u4E48\u5FEB\u548C\u957F\u5B98\u5206\u5F00"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2361,7 +2361,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4EBA\u5BB6\u597D\u559C\u6B22\u597D\u559C\u6B22\u957F\u5B98\u60A8\u5440"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2372,7 +2372,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8981\u662F\u53EF\u4EE5\u4E00\u76F4\u966A\u7740\u957F\u5B98\u5C31\u597D\u4E86\uFF0C\u6C38\u8FDC\u4E0D\u5206\u5F00"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2383,7 +2383,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F02\u53D8\u7A81\u751F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2407,7 +2407,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2418,7 +2418,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u554A\u2026\u2026\u600E\u4E48\u4F1A\u8FD9\u6837\u5462"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2429,7 +2429,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4EBA\u5BB6\u90A3\u4E48\u559C\u6B22\u957F\u5B98\uFF0C\u4E3A\u4EC0\u4E48\u4E0D\u884C\u5440"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2440,7 +2440,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F02\u53D8\u7A81\u751F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2451,7 +2451,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5982\u679C\u957F\u5B98\u4E0D\u613F\u610F\u548C\u4EBA\u5BB6\u5728\u4E00\u8D77\u2026\u2026\u90A3\u4EBA\u5BB6\u53EA\u597D\u60F3\u529E\u6CD5\uFF0C\u8BA9\u6211\u4EEC\u4E00\u76F4\u5728\u4E00\u8D77\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2475,7 +2475,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u591A\u5904\u7279\u5F81\u5B58\u7591\uFF0C\u542F\u52A8\u5F02\u5E38\u4E0A\u62A5\u6D41\u7A0B\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2499,7 +2499,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2510,7 +2510,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u662F\u6211\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2521,7 +2521,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u957F\u2026\u2026\u957F\u5B98\uFF0C\u60A8\u6700\u8FD1\u6709\u770B\u5230\u4E00\u4E2A\u548C\u6211\u53D1\u8272\u4E00\u6837\u7684\u9003\u96BE\u5C0F\u5973\u5B69\u5417\uFF1F\uFF08\u5168\u8EAB\u53D1\u6296\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2532,7 +2532,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BA9\u6211\u60F3\u4E00\u4E0B"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2543,7 +2543,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8FD9\u4E48\u4E00\u8BF4\u6211\u60F3\u5230\u4E86\uFF0C\u786E\u5B9E\u6709\u4E00\u4E2A\uFF0C\u73B0\u5728\u5C31\u5728\u57CE\u91CC"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2554,7 +2554,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u662F\u5979\u7684\u6BCD\u4EB2\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2565,7 +2565,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u554A\uFF01\u5BF9\uFF01\u662F\u7684\uFF01\u6211\u2026\u2026\u6211\u662F\u5979\u7684\u5988\u5988\uFF0C\u5979\u73B0\u5728\u5728\u54EA\uFF1F\uFF08\u5927\u58F0\u5598\u6C14\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2576,7 +2576,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5979\u6454\u4F24\u4E86\uFF0C\u73B0\u5728\u5E94\u8BE5\u5728\u57CE\u5185\u7684\u533B\u7597\u7AD9"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2587,7 +2587,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5929\u5450\uFF01\u6211\u53EF\u601C\u7684\u5B69\u5B50\uFF0C\u6211\u771F\u662F\u4E2A\u4E0D\u79F0\u804C\u7684\u6BCD\u4EB2\uFF01\uFF08\u6342\u7740\u8138\uFF0C\u58F0\u97F3\u53D1\u98A4\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2598,7 +2598,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u4F4D\u6BCD\u4EB2\u8BF7\u51B7\u9759\u70B9\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2609,7 +2609,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u4EEC\u90FD\u662F\u5F53\u7236\u6BCD\u7684\uFF0C\u6211\u80FD\u7406\u89E3\u4F60\u5173\u5FC3\u5B69\u5B50\u7684\u5FC3\u60C5\u3002\u5B69\u5B50\u53D1\u751F\u8FD9\u6837\u7684\u4E8B\u60C5\uFF0C\u6362\u4F5C\u662F\u6211\uFF0C\u4E5F\u65E0\u6CD5\u4E00\u65F6\u63A5\u53D7\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2620,7 +2620,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u8BDD\u8BF4\uFF0C\u6211\u771F\u7684\u6709\u5B69\u5B50\u5417\uFF1F\u6216\u8BB8\u6709\uFF0C\u4F46\u53EA\u662F\u60F3\u5BF9\u8FD9\u4F4D\u7D27\u5F20\u7684\u6BCD\u4EB2\u8BF4\u4E00\u4E9B\u5B89\u6170\u7684\u8BDD\u7F62\u4E86\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2631,7 +2631,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u66F4\u4F55\u51B5\uFF0C\u5982\u4ECA\u662F\u7279\u6B8A\u65F6\u671F\uFF0C\u5404\u79CD\u53E4\u602A\u7684\u574F\u4E8B\u4E5F\u90FD\u4F1A\u53D1\u751F\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2642,7 +2642,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F46\u662F\u8BF7\u76F8\u4FE1\u6211\u4EEC\uFF01\u73B0\u5982\u4ECA\uFF0C\u6211\u4EEC\u8FD9\u91CC\u662F\u4EBA\u7C7B\u4E3A\u6570\u4E0D\u591A\u3001\u529F\u80FD\u8F83\u4E3A\u9F50\u5168\u7684\u805A\u5C45\u5730\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2653,7 +2653,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u4F60\u76F8\u4FE1\uFF0C\u4F60\u4EEC\u6BCD\u5973\u4E8C\u4EBA\u5728\u8FD9\u91CC\u4F1A\u62E5\u6709\u5B89\u7A33\u7684\u65B0\u751F\u6D3B"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2664,7 +2664,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u54E6\u2026\u2026\u597D\uFF01\uFF08\u8138\u8272\u51DD\u91CD\uFF0C\u8F7B\u8F7B\u54AC\u7740\u4E0B\u5507\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2675,7 +2675,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BA9\u6211\u6838\u67E5\u5B8C\u4FE1\u606F\uFF0C\u4F60\u5C31\u53EF\u4EE5\u8FDB\u53BB\u89C1\u4F60\u5973\u513F\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2686,7 +2686,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\uFF01\uFF08\u52AA\u529B\u6DF1\u547C\u5438\uFF0C\u52C9\u5F3A\u5E73\u590D\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -2699,7 +2699,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u901A\u8FC7\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2710,7 +2710,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u54E6\uFF01\uFF08\u660E\u663E\u662F\u88AB\u6211\u7684\u8BF4\u8BDD\u58F0\u7ED9\u60CA\u5230\u4E86\uFF09\u597D\u2026\u2026\u597D\uFF01\uFF08\u4E00\u8138\u6194\u60B4\uFF0C\u773C\u795E\u602F\u602F\u7684\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2721,7 +2721,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u533B\u7597\u7AD9\u5728\u90A3\u8FB9\uFF0C\u5230\u90A3\u91CC\u6709\u4EBA\u4F1A\u63A5\u5E94\u4F60\u7684\uFF0C\u5FEB\u53BB\u89C1\u4F60\u7684\u5973\u513F\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2732,7 +2732,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\uFF01\u5BF9\u4E86\uFF0C\u4F60\u6709\u89C1\u5230\u5979\u7684\u7238\u7238\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2743,7 +2743,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6CA1\u5370\u8C61\uFF0C\u5E94\u8BE5\u662F\u6CA1\u6709\u5427\uFF0C\u53EF\u4EE5\u8BF4\u5F97\u518D\u8BE6\u7EC6\u4E00\u70B9\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2754,7 +2754,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4ED6\u5E26\u7740\u4E00\u4E2A\u9ED1\u8272\u516C\u6587\u5305\uFF0C\u8EAB\u4E0A\u5E26\u7740\u4E8B\u52A1\u6240\u7684\u5DE5\u724C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2765,7 +2765,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u6211\u786E\u5B9E\u6CA1\u6709\u770B\u5230\u8FC7"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2776,7 +2776,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u957F\u5B98\uFF0C\u60A8\u53EF\u4EE5\u5E2E\u6211\u627E\u4E00\u4E0B\u5B69\u5B50\u5979\u7238\u5417\uFF1F\uFF08\u5C0F\u5FC3\u7FFC\u7FFC\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2787,7 +2787,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u7684\uFF0C\u6CA1\u95EE\u9898"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2798,7 +2798,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5F88\u611F\u8C22\u4E86\uFF01\uFF08\u5FAE\u5FAE\u4F4E\u5934\u9053\u8C22\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2809,7 +2809,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5FEB\u70B9\u8FDB\u57CE\u5427\uFF0C\u540E\u9762\u8FD8\u6709\u4EBA\u6392\u961F\u5462\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2833,7 +2833,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2844,7 +2844,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u554A\uFF01\u4E0D\u5BF9\u5440\uFF01\u6211\u8BB0\u5F97\u6211\u7684\u8BC1\u4EF6\u662F\u6211\u4EEC\u90A3\u91CC\u4E0B\u53D1\u7684\uFF0C\u4E3A\u4EC0\u4E48\u5440\uFF01\uFF08\u547C\u5438\u6025\u4FC3\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2855,7 +2855,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u683C\u5F0F\u4E0A\u770B\u786E\u5B9E\u5408\u6CD5\uFF0C\u4F46\u662F\u8BC1\u4EF6\u672C\u8EAB\u6709\u6298\u635F\uFF0C\u6211\u65E0\u6CD5\u8BA4\u5B9A\u5B83\u6709\u6548"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2866,7 +2866,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u600E\u2026\u2026\u600E\u4E48\u4F1A\u8FD9\u6837\uFF08\u60CA\u6050\uFF09\u96BE\u9053\u662F\u5728\u90A3\u65F6\u6298\u5230\u4E86\u5417\uFF1F\uFF08\u7279\u522B\u5C0F\u58F0\uFF0C\u5583\u5583\u81EA\u8BED\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2877,7 +2877,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u603B\u4E4B\u4E00\u53E5\u8BDD\uFF0C\u4F60\u4E0D\u80FD\u8FDB\u57CE"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2888,7 +2888,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u6211\u5728\u57CE\u91CC\u7684\u5973\u513F\u600E\u4E48\u529E\uFF1F\uFF08\u614C\u5F20\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2899,7 +2899,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u4EEC\u4F1A\u59A5\u5584\u5B89\u7F6E\u7684\uFF0C\u8BF7\u653E\u5FC3"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2910,7 +2910,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u6211\u73B0\u5728\u8BE5\u600E\u4E48\u505A\u624D\u80FD\u8FDB\u57CE\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2921,7 +2921,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u56DE\u5230\u4F60\u539F\u672C\u7684\u805A\u5C45\u5730\uFF0C\u91CD\u65B0\u7533\u9886\u4E00\u4EFD\u5B8C\u6574\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2945,7 +2945,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2956,7 +2956,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u662F\u6211\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2967,7 +2967,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u957F\u2026\u2026\u957F\u5B98\uFF0C\u60A8\u6700\u8FD1\u6709\u770B\u5230\u4E00\u4E2A\u548C\u6211\u53D1\u8272\u4E00\u6837\u7684\u9003\u96BE\u5C0F\u5973\u5B69\u5417\uFF1F\uFF08\u5168\u8EAB\u53D1\u6296\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2978,7 +2978,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BA9\u6211\u60F3\u4E00\u4E0B"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -2989,7 +2989,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6709\u662F\u6709\u4E00\u4E2A\u7D2B\u53D1\u5973\u5B69\u6765\u8FC7\uFF0C\u4F46\u662F\u4E3E\u6B62\u5F02\u5E38\uFF0C\u6CA1\u7ED9\u653E\u884C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3000,7 +3000,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E3A\u4EC0\u4E48\u2026\u2026\uFF08\u58F0\u97F3\u53D1\u7D27\uFF0C\u4E0D\u6562\u5927\u58F0\uFF09\u5979\u600E\u4E48\u4E86\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3011,7 +3011,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BA9\u6211\u60F3\u4E00\u4E0B"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3022,7 +3022,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BA9\u5979\u628A\u80F3\u818A\u653E\u4E0B\uFF0C\u5979\u4E0D\u505A\u3002\u8BA9\u5979\u7741\u5F00\u773C\u775B\uFF0C\u4E5F\u4E0D\u505A"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3033,7 +3033,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u65E0\u6CD5\u68C0\u67E5\u5979\u8EAB\u4EFD\u7684\u5408\u6CD5\u6027"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3044,7 +3044,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5979\u2026\u2026\u5979\u4E00\u5B9A\u662F\u53D7\u4F24\u4E86\uFF0C\u5979\u4E00\u5B9A\u662F\u53D7\u4F24\u4E86\uFF01\uFF08\u8138\u8272\u53D1\u767D\uFF0C\u8EAB\u5B50\u5FAE\u5FAE\u6447\u6643\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3055,7 +3055,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u53EF\u601C\u7684\u5973\u513F\u554A\u2026\u2026\uFF08\u538B\u6291\u5730\u54FD\u54BD\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3066,7 +3066,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u770B\u5979\u8FD9\u6837\u4E5F\u4E0D\u77E5\u9053\u8BE5\u8BF4\u4E9B\u4EC0\u4E48\uFF0C\u8FD8\u662F\u68C0\u67E5\u8BC1\u4EF6\u5427\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -3079,7 +3079,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u901A\u8FC7\u4E86\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3090,7 +3090,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E0D\u2026\u2026\u4E0D\u884C\u2026\u2026\uFF08\u6447\u7740\u5934\uFF0C\u6CEA\u6C34\u6389\u4E0B\u6765\uFF09\u6211\u7684\u5B69\u5B50\u6CA1\u8FDB\u57CE\uFF0C\u6211\u4E5F\u4E0D\u80FD\u8FDB\u57CE"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3101,7 +3101,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u4EEC\u2026\u2026\u4F60\u4EEC\u662F\u6B3A\u8D1F\u5F31\u5C0F\u7684\u4EBA\u2026\u2026\uFF08\u58F0\u97F3\u5FAE\u5F31\u98A4\u6296\uFF0C\u662F\u9F13\u8D77\u5168\u90E8\u52C7\u6C14\u624D\u8BF4\u51FA\u53E3\uFF09\u6211\u4E0D\u6562\u76F8\u4FE1\u4F60\u4EEC"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3112,7 +3112,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u8981\u53BB\u627E\u6211\u7684\u5B69\u5B50\u2026\u2026\uFF08\u4F4E\u7740\u5934\uFF0C\u811A\u6B65\u614C\u4E71\u5730\u79BB\u5F00\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3123,7 +3123,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u4E5F\u4E0D\u77E5\u9053\u73B0\u5728\u4EBA\u662F\u600E\u4E48\u4E86\uFF0C\u6709\u547D\u6D3B\u7740\u5C31\u5F88\u4E0D\u9519\u4E86\uFF0C\u600E\u4E48\u8FD8\u6311\u4E09\u62E3\u56DB\u7684\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3147,7 +3147,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3158,7 +3158,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u61C2\u4E86\u2026\u2026\u6211\u61C2\u4E86\u2026\u2026\uFF08\u773C\u7736\u901A\u7EA2\uFF0C\u58F0\u97F3\u53D1\u98A4\uFF09\u8FD9\u4E00\u5B9A\u662F\u4F60\u7684\u501F\u53E3"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3169,7 +3169,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u7684\u5973\u513F\u2026\u2026\u5C31\u662F\u8FD9\u6837\u88AB\u4F60\u62E6\u4E0B\u7684\u2026\u2026\u4F60\u548C\u90A3\u4E9B\u884C\u4E3A\u8BE1\u5F02\u7684\u4EBA\u4E00\u6837\u2026\u2026\uFF08\u80A9\u8180\u8F7B\u8F7B\u53D1\u6296\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3180,7 +3180,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5FEB\u70B9\u8D70\u5427\uFF0C\u540E\u9762\u8FD8\u6709\u4EBA\u5728\u6392\u961F\u8FDB\u57CE\u5462"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3204,7 +3204,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3215,7 +3215,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u60A8\u2014\u2014\u60A8\u597D\u3002\u8FD9\u2014\u2014\u8FD9\u662F\u6211\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3226,7 +3226,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u8FD9\u4E2A\u4EBA\uFF0C\u6709\u9ED1\u8272\u516C\u6587\u5305\u548C\u5DE5\u724C\uFF0C\u6709\u70B9\u719F\u6089\uFF0C\u95EE\u4E00\u4E0B\u5427\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3237,7 +3237,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u662F\u4E0D\u662F\u6709\u4E2A\u8001\u5A46\u548C\u5973\u513F\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3248,7 +3248,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u2014\u2014\u662F\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3259,7 +3259,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u4F60\u53EF\u4EE5\u63CF\u8FF0\u4E00\u4E0B\u8001\u5A46\u548C\u5973\u513F\u7684\u7279\u5F81\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3270,7 +3270,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u7D2B\u2014\u2014\u7D2B\u8272\u7684\u3002\u5E26\u2014\u2014\u5E26\u7740\u5305\u7684\u3002\u53EF\u2014\u2014\u53EF\u7231\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3281,7 +3281,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u56DE\u7B54\u5F88\u7B80\u5355\u2026\u2026\u4F46\u5173\u952E\u8BCD\u5BF9\u4E0A\u4E86\uFF09\u4F60\u7684\u8001\u5A46\u548C\u5973\u513F\u5DF2\u7ECF\u5728\u57CE\u91CC\u4E86\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3292,7 +3292,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5FEB\u2014\u2014\u5FEB\uFF0C\u653E\u2014\u2014\u653E\u6211\u8FDB\u57CE\u3002\u6211\u2014\u2014\u6211\u8981\u548C\u2014\u2014\u548C\u5979\u2014\u2014\u5979\u4EEC\u5927\u9910\u4E00\u987F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3303,7 +3303,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u53EF\u771F\u662F\u5FC3\u6025\uFF0C\u8BA9\u6211\u505A\u5B8C\u68C0\u67E5\u5DE5\u4F5C"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -3316,7 +3316,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F85\u68C0\u4EBA\u7684\u9762\u90E8\u53D1\u751F\u626D\u66F2\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -3329,7 +3329,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u901A\u8FC7\u4E86\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3340,7 +3340,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E3A\u2014\u2014\u4E3A\u8868\u8FBE\u6211\u7684\u611F\u2014\u2014\u611F\u8C22\u3002\u4F60\u2014\u2014\u4F60\u4E5F\u6765\u53C2\u52A0\u8FD9\u987F\u5927\u2014\u2014\u5927\u9910\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3351,7 +3351,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u4E5F\u592A\u5BA2\u6C14\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3362,7 +3362,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F02\u53D8\u7A81\u751F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3386,7 +3386,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8EAB\u4EFD\u5B58\u7591\uFF0C\u4E0D\u4E88\u653E\u884C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3397,7 +3397,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F85\u68C0\u4EBA\u7684\u9762\u90E8\u6E10\u6E10\u53D1\u751F\u626D\u66F2\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3408,7 +3408,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5927\u2014\u2014\u5927\u9910\u6CA1\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3419,7 +3419,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u2014\u2014\u90A3\u4F60\uFF0C\u5C31\u662F\u5927\u9910\u7684\u4E00\u90E8\u5206"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3430,7 +3430,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BA9\u2014\u2014\u8BA9\u6211\u4EEC\u4EAB\u53D7\u5927\u2014\u2014\u5927\u9910\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3441,7 +3441,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F02\u53D8\u7A81\u751F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3465,7 +3465,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3476,7 +3476,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u60A8\u2014\u2014\u60A8\u597D\u3002\u8FD9\u2014\u2014\u8FD9\u662F\u6211\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3487,7 +3487,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u7684\uFF0C\u8BF7\u7A0D\u540E"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -3500,7 +3500,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u901A\u8FC7\u4E86\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3511,7 +3511,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E3A\u2014\u2014\u4E3A\u8868\u8FBE\u6211\u7684\u611F\u2014\u2014\u611F\u8C22\u3002\u8BF7\u2014\u2014\u8BF7\u4F60\u53C2\u52A0\u4E00\u573A\u5927\u2014\u2014\u5927\u9910"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3522,7 +3522,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4EC0\u4E48\u5927\u9910\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3533,7 +3533,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F02\u53D8\u7A81\u751F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3557,7 +3557,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8EAB\u4EFD\u5B58\u7591\uFF0C\u4E0D\u4E88\u653E\u884C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3568,7 +3568,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F85\u68C0\u4EBA\u7684\u9762\u90E8\u6E10\u6E10\u53D1\u751F\u626D\u66F2\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3579,7 +3579,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u2014\u2014\u4F60\u662F\u5927\u2014\u2014\u5927\u9910"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3590,7 +3590,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F02\u53D8\u7A81\u751F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3614,7 +3614,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u591A\u5904\u7279\u5F81\u5B58\u7591\uFF0C\u542F\u52A8\u5F02\u5E38\u4E0A\u62A5\u6D41\u7A0B\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3638,7 +3638,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3649,7 +3649,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u60A8\u597D\uFF0C\u8FD9\u662F\u6211\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3660,7 +3660,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u8FD9\u4E2A\u4EBA\uFF0C\u6709\u70B9\u719F\u6089\uFF0C\u95EE\u4E00\u4E0B\u5427\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3671,7 +3671,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u662F\u4E0D\u662F\u6709\u4E2A\u8001\u5A46\u548C\u5973\u513F\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3682,7 +3682,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u7684\uFF0C\u4F60\u600E\u4E48\u77E5\u9053\uFF1F\uFF08\u6DE1\u6DE1\u7684\u7591\u60D1\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3693,7 +3693,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E24\u4E2A\u4EBA\u662F\u4E0D\u662F\u90FD\u662F\u7D2B\u8272\u5934\u53D1\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3704,7 +3704,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5BF9\u7684\u3002\u4F60\u662F\u600E\u4E48\u77E5\u9053\u7684\u2026\u2026\u5979\u4EEC\u662F\u4E0D\u662F\u5DF2\u7ECF\u8FDB\u6765\u4E86\uFF1F\uFF08\u8BED\u6C14\u8F7B\uFF0C\u4E00\u4E1D\u5FAE\u5F31\u7684\u7D27\u5F20\uFF0C\u5F88\u5FEB\u6D88\u6563\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3715,7 +3715,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u7684\uFF0C\u73B0\u5728\u4E24\u4E2A\u4EBA\u90FD\u5728\u57CE\u91CC\u9762"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3726,7 +3726,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u90A3\u5C31\u597D\uFF08\u8138\u8272\u7A0D\u7A0D\u653E\u677E\uFF0C\u4F9D\u65E7\u662F\u75B2\u60EB\u9EBB\u6728\u7684\u6837\u5B50"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3737,7 +3737,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5979\u4EEC\u73B0\u5728\u5728\u57CE\u54EA\u91CC\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3748,7 +3748,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5E94\u8BE5\u662F\u5728\u533B\u7597\u7AD9"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3759,7 +3759,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u53D7\u4F24\u4E86\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3770,7 +3770,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u4E0D\u663E\u800C\u6613\u89C1\u7684\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3781,7 +3781,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E5F\u662F\uFF0C\u5065\u5EB7\u4EBA\u8C01\u4F1A\u53BB\u533B\u7597\u7AD9\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3792,7 +3792,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u770B\u4E0A\u53BB\u5E76\u4E0D\u662F\u5F88\u5173\u6CE8\u4F60\u7684\u59BB\u5973"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3803,7 +3803,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u55D0\uFF0C\u5DE5\u4F5C\u592A\u5FD9\u4E86\uFF0C\u6CA1\u7A7A\u5173\u6CE8\u3002\u5E73\u65F6\u4E5F\u90FD\u662F\u8BA9\u6211\u8001\u5A46\u7167\u987E\u5973\u513F\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3814,7 +3814,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u770B\u6211\u8FD9\u80CC\uFF0C\u5E38\u5E74\u5728\u4E8B\u52A1\u6240\u71AC\u51FA\u6765\u7684\u3002\u6CA1\u60F3\u5230\u672B\u4E16\u91CC\uFF0C\u5DE5\u4F5C\u8FD8\u662F\u8FD9\u4E48\u538B\u4EBA\u3002\uFF08\u7565\u5E26\u7740\u5026\u610F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3825,7 +3825,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u4E4B\u524D\u5728\u522B\u7684\u805A\u5C45\u5730\uFF0C\u505A\u7684\u548C\u4F60\u5DEE\u4E0D\u591A\uFF0C\u4E5F\u662F\u5BA1\u6838\u6587\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3836,7 +3836,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u53EA\u662F\u4E0D\u5728\u8FB9\u9632\u524D\u7EBF\uFF0C\u662F\u653F\u8981\u673A\u6784\u90A3\u8FB9\u7684\u5185\u52E4"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3847,7 +3847,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6587\u4EF6\u5806\u5F97\u50CF\u5C71\u4E00\u6837\u3002\u4EE5\u540E\u4F60\u8981\u662F\u8C03\u5230\u5185\u90E8\uFF0C\u4E5F\u4F1A\u4F53\u4F1A\u8FD9\u79CD\u6ECB\u5473"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3858,7 +3858,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E5F\u5C31\u4E00\u70B9\u597D\u5904\uFF0C\u4E0B\u73ED\u4E4B\u540E\u7684\u5185\u90E8\u9910\u4F1A\uFF0C\u5473\u9053\u8FD8\u7B97\u4E0D\u9519\u2026\u2026\uFF08\u968F\u53E3\u4E00\u63D0\uFF0C\u58F0\u97F3\u4F4E\u6C89\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3869,7 +3869,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u6709\u70B9\u4E0D\u8010\u70E6\uFF09\u884C\u5427\u884C\u5427\uFF0C\u957F\u8BDD\u77ED\u8BF4\u5427\uFF0C\u8BA9\u6211\u5148\u68C0\u67E5\u4F60\u7684\u8BC1\u4EF6\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3880,7 +3880,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u53EF\u4EE5\u7AD9\u76F4\u5417\uFF1F\u8FD9\u5F71\u54CD\u5230\u6211\u7684\u5DE5\u4F5C\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3891,7 +3891,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6055\u6211\u4E0D\u80FD\uFF0C\u539F\u672C\u5DE5\u4F5C\u80CC\u5C31\u5F88\u96BE\u53D7\u4E86\uFF0C\u518D\u52A0\u4E0A\u4E00\u8DEF\u9003\u96BE\u6298\u817E\uFF0C\u66F4\u662F\u6467\u6298\u4E86\u51E0\u5206\uFF0C\u6839\u672C\u76F4\u4E0D\u8D77\u6765"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3902,7 +3902,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u884C\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -3915,7 +3915,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u5408\u683C\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3926,7 +3926,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\uFF08\u7565\u5E26\u5598\u606F\u58F0\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3937,7 +3937,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u533B\u7597\u7AD9\u5728\u90A3\u8FB9\uFF0C\u5230\u90A3\u91CC\u6709\u4EBA\u4F1A\u63A5\u5E94\u4F60\u7684\uFF0C\u5FEB\u4E00\u5BB6\u56E2\u5706\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3961,7 +3961,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u65E0\u6CD5\u786E\u8BA4\u4F60\u7684\u8EAB\u4EFD\uFF0C\u4F60\u4E0D\u80FD\u8FDB\u57CE"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3972,7 +3972,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E3A\u4EC0\u4E48\uFF1F\uFF08\u60CA\u8BB6\uFF0C\u62AC\u4E86\u62AC\u773C\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3983,7 +3983,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u4E00\u76F4\u4F5D\u507B\u7740\u8EAB\u5B50\uFF0C\u59A8\u788D\u6838\u9A8C\uFF0C\u7B49\u4F60\u80FD\u628A\u80CC\u633A\u76F4\u518D\u8BF4"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -3994,7 +3994,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u662F\u75C5\u7406\u6027\u7684\uFF0C\u6211\u505A\u4E0D\u5230\uFF08\u75B2\u60EB\u7684\u58F0\u97F3\u91CC\u6D6E\u8D77\u4E00\u70B9\u538B\u6291\u7684\u65E0\u529B\u611F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4005,7 +4005,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u6211\u7BA1\u4E0D\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4016,7 +4016,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u6211\u7684\u59BB\u5B50\u548C\u5973\u513F\u2026\u2026\u5979\u4EEC\u8FD8\u5728\u533B\u7597\u7AD9\uFF08\u4E0D\u5B89\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4027,7 +4027,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u70B9\u4F60\u5E94\u5F53\u6E05\u695A\uFF0C\u57CE\u5185\u4F1A\u59A5\u5584\u5B89\u7F6E\u5979\u4EEC\uFF0C\u8BF7\u653E\u5FC3"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4038,7 +4038,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u79BB\u5F00\uFF0C\u540E\u9762\u8FD8\u6709\u7B49\u5019\u5165\u57CE\u7684\u4EBA"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4062,7 +4062,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4073,7 +4073,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u60A8\u597D\uFF0C\u8FD9\u662F\u6211\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4084,7 +4084,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u8FD9\u4E2A\u4EBA\uFF0C\u6709\u70B9\u719F\u6089\uFF0C\u95EE\u4E00\u4E0B\u5427\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4095,7 +4095,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u662F\u4E0D\u662F\u6709\u4E2A\u8001\u5A46\u548C\u5973\u513F\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4106,7 +4106,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u7684\uFF0C\u4F60\u600E\u4E48\u77E5\u9053\uFF1F\uFF08\u6DE1\u6DE1\u7684\u7591\u60D1\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4117,7 +4117,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E24\u4E2A\u4EBA\u662F\u4E0D\u662F\u90FD\u662F\u7D2B\u8272\u5934\u53D1\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4128,7 +4128,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5BF9\u2026\u2026\u5979\u4EEC\u5DF2\u7ECF\u8FDB\u6765\u4E86\uFF1F\uFF08\u8BED\u6C14\u8F7B\u5FAE\u53D8\u5316\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4139,7 +4139,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u5973\u513F\u5DF2\u7ECF\u8FDB\u6765\u4E86\uFF0C\u73B0\u5728\u5E94\u8BE5\u5728\u533B\u7597\u7AD9"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4150,7 +4150,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u90A3\u5C31\u597D\uFF0C\u81F3\u5C11\u5C0F\u5BB6\u4F19\u6CA1\u88AB\u62E6\u5728\u5916\u9762\u3002\uFF08\u7A0D\u7A0D\u653E\u677E\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4161,7 +4161,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u5979\u5988\u5988\u5462\uFF1F\u5979\u4E5F\u5728\u533B\u7597\u7AD9\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4172,7 +4172,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6CA1\u6709\uFF0C\u5979\u6CA1\u80FD\u901A\u8FC7\u5BA1\u6838"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4183,7 +4183,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u662F\u8BC1\u4EF6\u51FA\u4E86\u95EE\u9898\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4194,7 +4194,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5979\u7684\u8BC1\u4EF6\u6709\u4E9B\u6298\u635F\uFF0C\u65E0\u6CD5\u786E\u8BA4\u6709\u6548\u6027"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4205,7 +4205,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u6837\u554A\u2026\u2026\uFF08\u6C89\u9ED8\u7247\u523B\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4216,7 +4216,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5979\u5E73\u65F6\u5C31\u4E0D\u592A\u4F1A\u4FDD\u7BA1\u8FD9\u4E9B\u4E1C\u897F\uFF0C\u4F30\u8BA1\u662F\u4E00\u8DEF\u9003\u96BE\u7684\u65F6\u5019\u5F04\u574F\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4227,7 +4227,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u5012\u662F\u633A\u4E86\u89E3\u5979"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4238,7 +4238,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6BD5\u7ADF\u4E00\u8D77\u751F\u6D3B\u4E86\u8FD9\u4E48\u591A\u5E74\u3002\u53EA\u662F\u5E73\u65F6\u5DE5\u4F5C\u592A\u5FD9\uFF0C\u5BB6\u91CC\u7684\u4E8B\u60C5\u5927\u591A\u90FD\u662F\u5979\u5728\u64CD\u5FC3"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4249,7 +4249,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4EE5\u524D\u5728\u4E8B\u52A1\u6240\u4E5F\u662F\u8FD9\u6837\uFF0C\u6574\u5929\u5BF9\u7740\u6587\u4EF6\uFF0C\u56DE\u5BB6\u65F6\u8FDE\u8BDD\u90FD\u61D2\u5F97\u591A\u8BF4\u51E0\u53E5"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4260,7 +4260,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u73B0\u5728\u53EF\u4E0D\u662F\u95F2\u804A\u7684\u65F6\u5019"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4271,7 +4271,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u62B1\u6B49\uFF0C\u804C\u4E1A\u4E60\u60EF\u4E86\u3002\u4EE5\u524D\u5BA1\u6838\u6587\u4EF6\u7684\u65F6\u5019\uFF0C\u4E5F\u603B\u559C\u6B22\u628A\u4E8B\u60C5\u8BF4\u6E05\u695A"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4282,7 +4282,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u53EA\u662F\u6CA1\u60F3\u5230\uFF0C\u5230\u4E86\u8FD9\u91CC\uFF0C\u8FDE\u81EA\u5DF1\u7684\u5BB6\u4EBA\u90FD\u6CA1\u529E\u6CD5\u4E00\u8D77\u5E26\u8FDB\u6765\u2026\u2026\uFF08\u58F0\u97F3\u4F4E\u6C89\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4293,7 +4293,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u59BB\u5B50\u5DF2\u7ECF\u79BB\u5F00\u68C0\u67E5\u7AD9\u4E86\uFF0C\u6309\u89C4\u5B9A\u9700\u8981\u56DE\u539F\u805A\u5C45\u5730\u91CD\u65B0\u7533\u9886\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4304,7 +4304,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u56DE\u53BB\u554A\u2026\u2026\u90A3\u53EF\u771F\u662F\u9EBB\u70E6\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4315,7 +4315,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u539F\u6765\u7684\u805A\u5C45\u5730\u90FD\u5DF2\u7ECF\u88AB\u88AD\u51FB\u4E86\uFF0C\u4E5F\u4E0D\u77E5\u9053\u73B0\u5728\u8FD8\u5269\u4E0B\u4E9B\u4EC0\u4E48"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4326,7 +4326,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u662F\u5979\u81EA\u5DF1\u7684\u4E8B\u60C5\u3002\u73B0\u5728\u5148\u8BA9\u6211\u68C0\u67E5\u4F60\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4337,7 +4337,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u80FD\u4E0D\u80FD\u7AD9\u76F4\u4E00\u70B9\uFF1F\u8FD9\u5F71\u54CD\u5230\u6211\u7684\u5DE5\u4F5C\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4348,7 +4348,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6055\u6211\u4E0D\u80FD\uFF0C\u8001\u6BDB\u75C5\u4E86\u3002\u4E00\u8DEF\u9003\u96BE\u4E0B\u6765\uFF0C\u53CD\u5012\u66F4\u4E25\u91CD\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4359,7 +4359,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u884C\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -4372,7 +4372,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u5408\u683C\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4383,7 +4383,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u2026\u2026\uFF08\u7565\u5E26\u5598\u606F\u58F0\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4394,7 +4394,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u533B\u7597\u7AD9\u5728\u90A3\u8FB9\uFF0C\u4F60\u5973\u513F\u5E94\u8BE5\u5728\u90A3\u91CC"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4405,7 +4405,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u55EF\uFF0C\u6211\u5148\u53BB\u770B\u770B\u5979\u3002\u81F3\u4E8E\u5979\u5988\u5988\u2026\u2026\u4E4B\u540E\u518D\u60F3\u529E\u6CD5\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4429,7 +4429,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u65E0\u6CD5\u786E\u8BA4\u4F60\u7684\u8EAB\u4EFD\uFF0C\u4F60\u4E0D\u80FD\u8FDB\u57CE"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4440,7 +4440,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u8FD9\u6837\u554A"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4451,7 +4451,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u4F4E\u5934\u770B\u4E86\u770B\u81EA\u5DF1\u7684\u8BC1\u4EF6\uFF09\u770B\u6765\u4ECA\u5929\u8FD8\u771F\u662F\u4E0D\u592A\u987A\u5229"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4462,7 +4462,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u79BB\u5F00\uFF0C\u540E\u9762\u8FD8\u6709\u7B49\u5019\u5165\u57CE\u7684\u4EBA"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4486,7 +4486,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4497,7 +4497,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u60A8\u597D\uFF0C\u8FD9\u662F\u6211\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4508,7 +4508,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u95EE\u2026\u2026\u60A8\u6709\u6CA1\u6709\u89C1\u8FC7\u4E00\u5BF9\u7D2B\u8272\u5934\u53D1\u7684\u6BCD\u5973\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4519,7 +4519,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6BCD\u5973\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4530,7 +4530,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E00\u4E2A\u5973\u4EBA\uFF0C\u8FD8\u6709\u4E00\u4E2A\u5C0F\u5973\u5B69\u3002\u5979\u4EEC\u662F\u6211\u7684\u59BB\u5B50\u548C\u5973\u513F\uFF0C\u5E94\u8BE5\u6BD4\u6211\u65E9\u5230\u8FD9\u91CC"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4541,7 +4541,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u4EEC\u4E4B\u524D\u7EA6\u597D\u4E86\uFF0C\u5982\u679C\u9003\u96BE\u7684\u65F6\u5019\u8D70\u6563\uFF0C\u5C31\u5230\u8FD9\u4E2A\u805A\u5C45\u5730\u96C6\u5408"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4552,7 +4552,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u89C1\u8FC7\u90A3\u4E2A\u5973\u5B69\u3002\u5979\u53D7\u4E86\u4F24\uFF0C\u5BA1\u6838\u7684\u65F6\u5019\u4E00\u76F4\u95ED\u7740\u773C\u775B\uFF0C\u4E5F\u4E0D\u80AF\u653E\u4E0B\u80F3\u818A"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4563,7 +4563,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u5979\u53D7\u4F24\u4E86\uFF1F\u4F24\u5F97\u600E\u4E48\u6837\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4574,7 +4574,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u773C\u775B\u548C\u80F3\u818A\u90FD\u6709\u4F24\u3002\u56E0\u4E3A\u65E0\u6CD5\u786E\u8BA4\u8EAB\u4EFD\uFF0C\u5979\u6CA1\u80FD\u901A\u8FC7\u5BA1\u6838"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4585,7 +4585,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u8FD9\u6837\u554A\u3002\u90A3\u5979\u5988\u5988\u5462\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4596,7 +4596,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5979\u4E5F\u6765\u8FC7\uFF0C\u540E\u6765\u79BB\u5F00\u4E86\u68C0\u67E5\u7AD9\u3002\u5979\u6CA1\u8FDB\u57CE\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4607,7 +4607,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E24\u4E2A\u4EBA\u90FD\u6CA1\u80FD\u8FDB\u6765\u554A\u2026\u2026\uFF08\u6C89\u9ED8\u7247\u523B\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4618,7 +4618,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u8FD8\u8DDF\u5979\u4EEC\u8BF4\uFF0C\u53EA\u8981\u4E24\u8BC1\u4E0D\u5F04\u4E22\uFF0C\u5C31\u80FD\u987A\u5229\u8FDB\u6765\u3002\u73B0\u5728\u770B\u6765\uFF0C\u662F\u6211\u60F3\u5F97\u592A\u7B80\u5355\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4629,7 +4629,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u5012\u662F\u633A\u76F8\u4FE1\u8BC1\u4EF6\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4640,7 +4640,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4EE5\u524D\u5C31\u662F\u505A\u8FD9\u4E2A\u7684\uFF0C\u591A\u5C11\u6709\u4E9B\u804C\u4E1A\u4E60\u60EF"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4651,7 +4651,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u9F50\u5168\uFF0C\u624B\u7EED\u5408\u89C4\uFF0C\u5F88\u591A\u4E8B\u60C5\u5C31\u80FD\u7B80\u5355\u4E00\u4E9B\u3002\u81F3\u5C11\u4EE5\u524D\u662F\u8FD9\u6837"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4662,7 +4662,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u91CC\u53EF\u4E0D\u662F\u4F60\u4EE5\u524D\u5DE5\u4F5C\u7684\u5730\u65B9"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4673,7 +4673,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u554A\u2026\u2026\uFF08\u8F7B\u8F7B\u53F9\u6C14\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4684,7 +4684,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF4\u8D77\u6765\uFF0C\u6211\u8FD9\u80CC\u4E5F\u662F\u5DE5\u4F5C\u7559\u4E0B\u7684\u3002\u4EE5\u524D\u5929\u5929\u5750\u7740\u5BA1\u6838\u6587\u4EF6\uFF0C\u843D\u4E0B\u4E86\u75C5\u6839\u3002\u73B0\u5728\u60F3\u76F4\u8D77\u6765\u90FD\u96BE"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4695,7 +4695,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u884C\u4E86\uFF0C\u522B\u8BF4\u8FD9\u4E9B\u4E86\u3002\u8BA9\u6211\u68C0\u67E5\u4F60\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4706,7 +4706,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u80FD\u4E0D\u80FD\u5C3D\u91CF\u7AD9\u76F4\u4E00\u70B9\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4717,7 +4717,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u5C3D\u529B\u4E86\u3002\u518D\u600E\u4E48\u8BF4\uFF0C\u4E5F\u4E0D\u80FD\u8BA9\u8FD9\u526F\u8EAB\u5B50\u542C\u6211\u7684\u8BDD\u5427\uFF08\u82E6\u7B11\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4728,7 +4728,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u884C\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -4741,7 +4741,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u5408\u683C\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4752,7 +4752,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u597D"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4763,7 +4763,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u95EE\uFF0C\u5979\u4EEC\u79BB\u5F00\u68C0\u67E5\u7AD9\u4EE5\u540E\uFF0C\u5F80\u54EA\u4E2A\u65B9\u5411\u53BB\u4E86\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4774,7 +4774,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u4E0D\u77E5\u9053\uFF0C\u5979\u4EEC\u5DF2\u7ECF\u79BB\u5F00\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4798,7 +4798,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u65E0\u6CD5\u786E\u8BA4\u4F60\u7684\u8EAB\u4EFD\uFF0C\u4F60\u4E0D\u80FD\u8FDB\u57CE"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4809,7 +4809,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u8FDE\u6211\u4E5F\u4E0D\u884C\u5417\uFF1F\uFF08\u8F7B\u5FAE\u62AC\u5934\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4820,7 +4820,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u7684\uFF0C\u4F60\u7684\u8BC1\u4EF6\u65E0\u6CD5\u901A\u8FC7\u6838\u9A8C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4831,7 +4831,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u6C89\u9ED8\u7247\u523B\uFF09\u770B\u6765\u6211\u4EEC\u4E00\u5BB6\u4EBA\uFF0C\u4ECA\u5929\u90FD\u8FDB\u4E0D\u53BB\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4842,7 +4842,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u79BB\u5F00\u68C0\u67E5\u533A\u57DF"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4866,7 +4866,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4877,7 +4877,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u54DF\uFF0C\u6211\u4EEC\u5BB6\u7684\u5B69\u5B50\u73B0\u5728\u7ADF\u7136\u6210\u8FB9\u9632\u5B98\u4E86\u5440"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4888,7 +4888,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u662F\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4899,7 +4899,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u54E6\uFF0C\u5F53\u4E86\u8FB9\u9632\u5B98\u5C31\u4E0D\u8BA4\u8BC6\u81EA\u5BB6\u7684\u957F\u8F88\u4E86\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4910,7 +4910,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u5B9E\u5728\u662F\u60F3\u4E0D\u8D77\u4F60\u662F\u8C01\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4921,7 +4921,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5567\uFF0C\u6211\u662F\u4F60\u5916\u623F\u56DB\u53D4\uFF0C\u4F60\u5C0F\u65F6\u5019\u6211\u8FD8\u62B1\u8FC7\u4F60\u5462\uFF0C\u4F60\u8FD9\u5C31\u5FD8\u4E86\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4932,7 +4932,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u56DB\u53D4\u554A\uFF0C\u5F88\u957F\u65F6\u95F4\u4E0D\u89C1\u9762\u4E86\uFF0C\u60A8\u770B\u4EBA\u5C31\u662F\u4F1A\u5FD8\u7684\u561B\uFF0C\u66F4\u4F55\u51B5\u4F60\u8BF4\u7684\u8FD8\u662F\u6211\u5C0F\u65F6\u5019\uFF0C\u6839\u672C\u5C31\u8BB0\u4E0D\u6E05\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4943,7 +4943,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5567\uFF0C\u4F60\u8FD9\u5B69\u5B50\uFF0C\u5F53\u4E0A\u8FB9\u9632\u5B98\u5C31\u5FD8\u4E86\u4EB2\u54AF"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4954,7 +4954,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u4E86\uFF0C\u56DB\u53D4\uFF0C\u6211\u60F3\u8D77\u6765\u60A8\u4E86\uFF0C\u60A8\u4E0D\u8981\u518D\u8C03\u4F83\u6211\u4E86\uFF0C\u60A8\u8FD9\u662F\u6765\u5E72\u4EC0\u4E48\u7684\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4965,7 +4965,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u5E72\u4EC0\u4E48\uFF1F\u4F60\u8FD9\u5B69\u5B50\u771F\u662F\u4E00\u6839\u8111\u7B4B\u554A\uFF0C\u8FD9\u4E0D\u6765\u770B\u770B\u4F60\u4EEC\u4E00\u5BB6\u7684\u561B\uFF0C\u54B1\u4E24\u5BB6\u5206\u623F\u90A3\u4E48\u4E45\u4E86\uFF0C\u957F\u65F6\u95F4\u4E0D\u89C1\u9762\uFF0C\u6211\u5FC3\u91CC\u5835\u5F97\u614C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4976,7 +4976,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u60A8\u624B\u4E0A\u62FF\u7740\u7684\u662F\u4EC0\u4E48\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4987,7 +4987,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u624B\u4E0A\u7684\u8FD9\u4E2A\u5440\uFF0C\u5F53\u7136\u662F\u7279\u4EA7\u4E86\uFF0C\u6211\u4EEC\u90A3\u8FB9\u4EA7\u51FA\u7684\u8089\uFF0C\u597D\u5403\u7740\u5462\u3002\u51B5\u4E14\u6211\u603B\u4E0D\u80FD\u7A7A\u7740\u624B\u6765\u5427\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -4998,7 +4998,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5440\uFF0C\u56DB\u53D4\uFF0C\u6211\u5BB6\u771F\u662F\u53D7\u91CD\u793C\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5009,7 +5009,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u56DB\u53D4\u6211\u5440\uFF0C\u6700\u91CD\u89C6\u7684\u5C31\u662F\u60C5\u8C0A\u4E86\uFF0C\u5C31\u7B97\u662F\u5206\u623F\u4E86\uFF0C\u5BB6\u91CC\u539F\u672C\u7684\u4EB2\u8FD8\u662F\u5FF5\u7740\u5462\uFF0C\u4F60\u5C31\u5FEB\u70B9\u8BA9\u6211\u8FDB\u53BB\u5427"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5020,7 +5020,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u56DB\u53D4\uFF0C\u4E0D\u662F\u6211\u4E0D\u8FD1\u4EBA\u60C5\uFF0C\u53EA\u662F\u6211\u8FD9\u4E0A\u9762\u7684\u6D41\u7A0B\u8FD8\u662F\u5F97\u8D70\u4E00\u4E0B\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5031,7 +5031,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u884C\uFF0C\u90A3\u4F60\u5FEB\u70B9\uFF0C\u6211\u5DF2\u7ECF\u662F\u7B49\u4E0D\u53CA\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5042,7 +5042,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u597D\u597D\uFF0C\u6211\u8FD9\u5C31\u5FEB\u70B9"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -5055,7 +5055,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u56DB\u53D4\uFF0C\u60A8\u7684\u8BC1\u4EF6\uFF0C\u6211\u68C0\u67E5\u4E86\uFF0C\u6CA1\u95EE\u9898\uFF0C\u53EF\u4EE5\u8FDB\u6765\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5066,7 +5066,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8FD9\u5B69\u5B50\uFF0C\u65E9\u628A\u6211\u653E\u8FDB\u6765\u4E0D\u5C31\u884C\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5077,7 +5077,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u548B\u884C\uFF1F\u6211\u8FD9\u90FD\u662F\u6709\u4EFB\u52A1\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5088,7 +5088,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6709\u4EFB\u52A1\u5C31\u628A\u81EA\u5BB6\u4EB2\u7ED9\u6482\u5916\u9762\u8FD9\u4E48\u4E45\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5099,7 +5099,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u7B97\u4E86\uFF0C\u8001\u7684\u4E0D\u8DDF\u5C0F\u7684\u4E89\u7406\u4E86\u3002\u4F60\u5BB6\u5728\u57CE\u91CC\u54EA\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5110,7 +5110,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8D70\u5230\u6211\u5BB6\u8FD8\u662F\u6709\u70B9\u7ED5\u7684\uFF0C\u8981\u4E0D\u56DB\u53D4\uFF0C\u60A8\u5148\u5750\u8FB9\u9632\u7AD9\u65C1\u8FB9\u7684\u4F11\u606F\u5BA4\uFF0C\u821F\u8F66\u52B3\u987F\u4E86\uFF0C\u5148\u5728\u8FD9\u6B47\u6B47\u811A\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5121,7 +5121,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E5F\u884C\uFF0C\u8FD8\u80FD\u8BA9\u6211\u770B\u770B\u6211\u8FD9\u540E\u8F88\u5F53\u4E0A\u8FB9\u9632\u5B98\u7684\u80FD\u8010"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5132,7 +5132,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u5C31\u8BF4\u5B9A\u4E86\uFF1F\u60A8\u5148\u6B47\u6B47\uFF0C\u7B49\u6211\u4E0B\u73ED\u4E86\uFF0C\u4E00\u8D77\u56DE\u5BB6"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5156,7 +5156,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F85\u68C0\u4EBA\u7684\u5305\u88F9\u4F3C\u4E4E\u8FD8\u6B8B\u7559\u7740\u6E29\u70ED\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -5169,7 +5169,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u56DB\u53D4\u554A\uFF0C\u6211\u4EEC\u8FD9\u4E0A\u9762\u8BF4\u4E86\uFF0C\u4ECE\u5916\u9762\u5E26\u7269\u8D44\uFF0C\u662F\u8981\u53CC\u8BC1\u7684\uFF0C\u4E00\u4E2A\u8D27\u8FD0\u8BC1\u3001\u4E00\u4E2A\u68C0\u75AB\u8BC1\u3002\u60A8\u8FD9\u4E00\u4E2A\u4E5F\u6CA1\u6709\u5440"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5180,7 +5180,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8FD9\u5B69\u5B50\uFF0C\u5C31\u4E0D\u80FD\u770B\u7740\u54B1\u4E24\u5BB6\u4EB2\u7684\u60C5\u4E0A\u901A\u878D\u901A\u878D\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5191,7 +5191,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u4E0D\u884C\uFF0C\u6211\u4E0D\u80FD\u8FD9\u4E48\u505A\u3002\u66F4\u4F55\u51B5\u8FD1\u671F\u6211\u4EEC\u5DF2\u7ECF\u5728\u90E8\u5206\u5916\u6765\u7269\u8D44\u4E2D\u53D1\u73B0\u4E86\u75C5\u539F\u4F53\uFF0C\u6211\u8981\u4E3A\u81EA\u5DF1\u548C\u5176\u4ED6\u5C45\u6C11\u8D1F\u8D23"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5202,7 +5202,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8FD9\u5B69\u5B50\u771F\u662F\u656C\u9152\u4E0D\u5403\u5403\u7F5A\u9152\uFF0C\u8FD8\u8BEC\u4EBA\u6E05\u767D\u3002\u8FD9\u8089\u4E0D\u90FD\u597D\u597D\u7684\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5212,8 +5212,8 @@ MonoBehaviour:
       occasion: 9
       reason: -1
       weight: 0
-      text: "\uFF08\u62C6\u5F00\u5305\u88C5\uFF0C\u5F00\u59CB\u5F80\u5634\u91CC\u585E\u8089\uFF09\u8FD9\u4E0D\u597D\u597D\u7684\u5417\uFF1F"
-      nextGroup:
+      text: "\uFF08\u62C6\u5F00\u5305\u88C5\uFF0C\u5F00\u59CB\u5F80\u5634\u91CC\u585E\u8089\uFF09\u8FD9\u4E0D\u597D\u597D\u7684\u5417\uFF1F\uFF08\u8868\u60C5\u8F6C\u5411\u602A\u5F02\uFF09"
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5224,7 +5224,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u4F60\u6E10\u6E10\u770B\u6E05\u4E86\u8089\u957F\u4EC0\u4E48\u6837\uFF0C\u5C3D\u7BA1\u5728\u5148\u524D\u4F60\u5C31\u5BF9\u8FD9\u4E2A\u5305\u88F9\u4EA7\u751F\u6000\u7591\u4E86\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5235,7 +5235,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5C38\u4F53\uFF1F\uFF01\u8FD9\u662F\u4EBA\u7C7B\u7684\u80A2\u4F53\uFF01\u4F60\u5230\u5E95\u662F\u8C01\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5246,7 +5246,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u554A\uFF0C\u5F53\u7136\u662F\u4F60\u56DB\u53D4\u4E86\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5257,7 +5257,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F02\u53D8\u7A81\u751F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5281,7 +5281,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5292,7 +5292,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u54DF\uFF0C\u8FD9\u5C31\u662F\u6668\u5149\u7684\u8FB9\u9632\u7AD9\uFF1F\u770B\u8D77\u6765\u4E5F\u6CA1\u4EC0\u4E48\u7279\u522B\u7684\u561B"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5303,7 +5303,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u914D\u5408\u68C0\u67E5\uFF0C\u628A\u8BC1\u4EF6\u653E\u5728\u684C\u4E0A"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5314,7 +5314,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u884C\u884C\u884C\uFF0C\u5DE5\u4F5C\u561B\uFF0C\u6211\u7406\u89E3\u3002\u7ED9\u4F60\uFF0C\u4ED4\u7EC6\u770B\u770B\uFF0C\u522B\u5F04\u574F\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5325,7 +5325,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u662F\u4E00\u4E2A\u4EBA\u6765\u7684\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5336,7 +5336,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E0D\u7136\u5462\uFF1F\u4F60\u770B\u6211\u8EAB\u8FB9\u8FD8\u6709\u522B\u4EBA\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5347,7 +5347,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u9003\u96BE\u7684\u65F6\u5019\u6CA1\u6709\u540C\u884C\u7684\u4EBA\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5358,7 +5358,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u539F\u672C\u662F\u6709\u4E00\u4E2A\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5369,7 +5369,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u540E\u6765\u5462\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5380,7 +5380,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u540E\u6765\u5979\u611F\u67D3\u4E86\u3002\u4F60\u4E5F\u77E5\u9053\uFF0C\u8FD9\u79CD\u4E8B\u60C5\u8C01\u8BF4\u5F97\u51C6\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5391,7 +5391,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6240\u4EE5\u4F60\u4EEC\u5206\u5F00\u4E86\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5402,7 +5402,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E0D\u662F\u5206\u5F00\uFF0C\u662F\u5404\u8D70\u5404\u7684\u8DEF\u3002\u603B\u4E0D\u80FD\u4E3A\u4E86\u4E00\u4E2A\u5DF2\u7ECF\u611F\u67D3\u7684\u4EBA\uFF0C\u628A\u4E24\u4E2A\u4EBA\u90FD\u642D\u8FDB\u53BB\u5427\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5413,7 +5413,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5979\u662F\u4F60\u7684\u4EC0\u4E48\u4EBA\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5424,7 +5424,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4EE5\u524D\u7684\u604B\u4EBA\u3002\u8BF4\u662F\u604B\u4EBA\uFF0C\u5176\u5B9E\u4E5F\u6CA1\u5FC5\u8981\u628A\u8BDD\u8BF4\u5F97\u90A3\u4E48\u91CD"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5435,7 +5435,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u5C31\u8FD9\u6837\u628A\u5979\u7559\u5728\u8DEF\u4E0A\u4E86\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5446,7 +5446,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u957F\u5B98\uFF0C\u4F60\u8FD9\u8BDD\u8BF4\u5F97\u53EF\u4E0D\u516C\u5E73\u3002\u90A3\u79CD\u60C5\u51B5\u4E0B\uFF0C\u6211\u8FD8\u80FD\u600E\u4E48\u529E\uFF1F\u96BE\u9053\u8981\u6211\u966A\u7740\u5979\u4E00\u8D77\u6B7B\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5457,7 +5457,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u53EA\u662F\u95EE\u4F60\u53D1\u751F\u4E86\u4EC0\u4E48"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5468,7 +5468,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u5DF2\u7ECF\u8BF4\u5F97\u591F\u6E05\u695A\u4E86\u3002\u4EBA\u603B\u5F97\u4E3A\u81EA\u5DF1\u8003\u8651\u5427\uFF1F\u6D3B\u4E0B\u6765\u7684\u4EBA\u624D\u6709\u4EE5\u540E"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5479,7 +5479,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u4E86\uFF0C\u6211\u5148\u68C0\u67E5\u4F60\u7684\u8BC1\u4EF6"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -5492,7 +5492,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BC1\u4EF6\u6CA1\u6709\u95EE\u9898\uFF0C\u4F60\u53EF\u4EE5\u8FDB\u57CE\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5503,7 +5503,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u624D\u5BF9\u561B\u3002\u529E\u4E8B\u5C31\u8BE5\u8BB2\u6548\u7387\uFF0C\u522B\u628A\u65F6\u95F4\u6D6A\u8D39\u5728\u90A3\u4E9B\u6CA1\u610F\u4E49\u7684\u4E8B\u60C5\u4E0A"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5514,7 +5514,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FDB\u53BB\u4EE5\u540E\u6CE8\u610F\u9075\u5B88\u805A\u5C45\u5730\u7684\u89C4\u5B9A"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5525,7 +5525,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u77E5\u9053\u4E86\uFF0C\u77E5\u9053\u4E86\u3002\u5BF9\u4E86\uFF0C\u957F\u5B98\uFF0C\u4F60\u6709\u6CA1\u6709\u89C1\u8FC7\u4E00\u4E2A\u53EB\u6C5F\u6D63\u5A1F\u7684\u5973\u4EBA\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5536,7 +5536,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6CA1\u6709\u3002\u5979\u662F\u8C01\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5547,7 +5547,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6CA1\u4EC0\u4E48\uFF0C\u4E00\u4E2A\u8BA4\u8BC6\u7684\u4EBA\u7F62\u4E86\u3002\u5979\u8981\u662F\u6765\u4E86\uFF0C\u4F60\u5C31\u8BF4\u6CA1\u89C1\u8FC7\u6211"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5558,7 +5558,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u4EEC\u4E0D\u662F\u4E00\u8D77\u9003\u96BE\u7684\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5569,7 +5569,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90FD\u8BF4\u4E86\u662F\u4EE5\u524D\u7684\u4E8B\u3002\u4EBA\u603B\u4E0D\u80FD\u4E00\u76F4\u88AB\u8FC7\u53BB\u62D6\u7740\u8D70\u5427\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5580,7 +5580,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u884C\u4E86\uFF0C\u4F60\u53EF\u4EE5\u8D70\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5604,7 +5604,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u8BC1\u4EF6\u4E0D\u901A\u8FC7\uFF0C\u6682\u65F6\u4E0D\u80FD\u8FDB\u5165\u805A\u5C45\u5730"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5615,7 +5615,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4EC0\u4E48\uFF1F\u4F60\u77E5\u9053\u6211\u4E00\u8DEF\u8D70\u5230\u8FD9\u91CC\u6709\u591A\u4E0D\u5BB9\u6613\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5626,7 +5626,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8FD9\u662F\u68C0\u67E5\u89C4\u5B9A\uFF0C\u6211\u4E0D\u80FD\u968F\u610F\u653E\u884C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5637,7 +5637,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u89C4\u5B9A\u3001\u89C4\u5B9A\uFF0C\u53C8\u662F\u89C4\u5B9A\uFF01\u4F60\u4EEC\u8FD9\u4E9B\u4EBA\u5C31\u53EA\u4F1A\u62FF\u89C4\u5B9A\u538B\u4EBA\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5648,7 +5648,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51B7\u9759\u4E00\u70B9\uFF0C\u6309\u8981\u6C42\u8865\u9F50\u624B\u7EED\u518D\u6765"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5672,7 +5672,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5683,7 +5683,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u8BC1\u4EF6\uFF1F\u7ED9\u4F60"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5694,7 +5694,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u770B\u8D77\u6765\u72B6\u6001\u4E0D\u592A\u597D"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5705,7 +5705,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5C11\u7BA1\u6211"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5716,7 +5716,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u53EA\u662F\u4F8B\u884C\u8BE2\u95EE\u3002\u4F60\u6765\u6668\u5149\u6709\u4EC0\u4E48\u76EE\u7684\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5727,7 +5727,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u627E\u4EBA"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5738,7 +5738,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u627E\u4EC0\u4E48\u4EBA\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5749,7 +5749,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E00\u4E2A\u6DF7\u8D26\u3002\u4E00\u4E2A\u628A\u6211\u4E22\u5728\u8DEF\u4E0A\uFF0C\u81EA\u5DF1\u8DD1\u6389\u7684\u6DF7\u8D26"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5760,7 +5760,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4ED6\u662F\u4F60\u7684\u4EB2\u5C5E\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5771,7 +5771,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u604B\u4EBA\u3002\u4EE5\u524D\u662F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5782,7 +5782,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u4EEC\u4E4B\u95F4\u53D1\u751F\u4E86\u4EC0\u4E48\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5793,7 +5793,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u611F\u67D3\u4E86\u3002\u4ED6\u5ACC\u6211\u788D\u4E8B\uFF0C\u5ACC\u6211\u4F1A\u62D6\u7D2F\u4ED6\u3002\u7136\u540E\uFF0C\u4ED6\u5C31\u81EA\u5DF1\u8DD1\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5804,7 +5804,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6240\u4EE5\u4F60\u4E00\u8DEF\u8FFD\u5230\u4E86\u8FD9\u91CC\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5815,7 +5815,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u554A\u3002\u6211\u8FD8\u6CA1\u6B7B\u5462\uFF0C\u4ED6\u5012\u662F\u8DD1\u5F97\u633A\u5FEB"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5826,7 +5826,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u627E\u4ED6\u60F3\u505A\u4EC0\u4E48\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5837,7 +5837,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8BF4\u5462\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5848,7 +5848,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u6211\u9700\u8981\u786E\u8BA4\u4F60\u7684\u60C5\u51B5"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5859,7 +5859,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8981\u627E\u7684\u4EBA\uFF0C\u4E4B\u524D\u786E\u5B9E\u6765\u8FC7\u8FD9\u91CC"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5870,7 +5870,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u4ED6\u5DF2\u7ECF\u8FDB\u53BB\u4E86\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5881,7 +5881,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5892,7 +5892,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u54C8\u2026\u2026\u771F\u6709\u4ED6\u7684\u3002\u628A\u6211\u4E22\u5728\u5916\u9762\uFF0C\u81EA\u5DF1\u5012\u662F\u8FC7\u4E0A\u597D\u65E5\u5B50\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5903,7 +5903,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u6253\u7B97\u8FDB\u57CE\u627E\u4ED6\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5914,7 +5914,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E0D\u7136\u5462\uFF1F\u6211\u8D70\u4E86\u8FD9\u4E48\u8FDC\uFF0C\u53EF\u4E0D\u662F\u4E3A\u4E86\u542C\u4F60\u4EEC\u5728\u8FD9\u91CC\u95EE\u4E1C\u95EE\u897F\u7684"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5925,7 +5925,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u8FD8\u9700\u8981\u68C0\u67E5\u4F60\u7684\u60C5\u51B5"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -5938,7 +5938,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u4E86\uFF0C\u4F60\u53EF\u4EE5\u79BB\u5F00\u68C0\u67E5\u533A\u57DF\u4E86\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5949,7 +5949,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u6211\u4E0D\u9700\u8981\u4F60\u5E2E\u5FD9"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5960,7 +5960,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u4E5F\u53EA\u662F\u6309\u6D41\u7A0B\u529E\u4E8B"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5984,7 +5984,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u60C5\u51B5\u4E0D\u7B26\u5408\u901A\u884C\u8981\u6C42\uFF0C\u4E0D\u80FD\u653E\u4F60\u8FDB\u53BB"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -5995,7 +5995,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E0D\u80FD\u8FDB\u53BB\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6006,7 +6006,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u7684\uFF0C\u8BF7\u4F60\u79BB\u5F00\u68C0\u67E5\u533A\u57DF"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6017,7 +6017,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u597D\u4E0D\u5BB9\u6613\u624D\u627E\u5230\u8FD9\u91CC\u2026\u2026"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6028,7 +6028,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u4E2A\u6DF7\u8D26\u5DF2\u7ECF\u5728\u91CC\u9762\u4E86\uFF0C\u4F60\u5374\u4E0D\u8BA9\u6211\u8FDB\u53BB\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6039,7 +6039,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u4F60\u51B7\u9759\u4E00\u70B9\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6050,7 +6050,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u51B7\u9759\uFF1F\u4F60\u8BA9\u6211\u600E\u4E48\u51B7\u9759\uFF1F\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6061,7 +6061,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F85\u68C0\u4EBA\u7684\u60C5\u7EEA\u7A81\u7136\u5931\u63A7\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6072,7 +6072,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\uFF08\u5F02\u53D8\u7A81\u751F\uFF09"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6096,7 +6096,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6107,7 +6107,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u8BC1\u4EF6\uFF1F\u7ED9\u4F60"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6118,7 +6118,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u770B\u8D77\u6765\u72B6\u6001\u4E0D\u592A\u597D"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6129,7 +6129,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5C11\u7BA1\u6211"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6140,7 +6140,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u53EA\u662F\u4F8B\u884C\u8BE2\u95EE\u3002\u4F60\u6765\u6668\u5149\u6709\u4EC0\u4E48\u76EE\u7684\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6151,7 +6151,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u627E\u4EBA"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6162,7 +6162,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u627E\u4EC0\u4E48\u4EBA\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6173,7 +6173,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E00\u4E2A\u6DF7\u8D26\u3002\u4E00\u4E2A\u628A\u6211\u4E22\u5728\u8DEF\u4E0A\uFF0C\u81EA\u5DF1\u8DD1\u6389\u7684\u6DF7\u8D26"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6184,7 +6184,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4ED6\u662F\u4F60\u7684\u4EB2\u5C5E\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6195,7 +6195,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u604B\u4EBA\u3002\u4EE5\u524D\u662F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6206,7 +6206,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u4EEC\u4E4B\u95F4\u53D1\u751F\u4E86\u4EC0\u4E48\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6217,7 +6217,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u611F\u67D3\u4E86\u3002\u4ED6\u5ACC\u6211\u788D\u4E8B\uFF0C\u5ACC\u6211\u4F1A\u62D6\u7D2F\u4ED6\u3002\u7136\u540E\uFF0C\u4ED6\u5C31\u81EA\u5DF1\u8DD1\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6228,7 +6228,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6240\u4EE5\u4F60\u4E00\u8DEF\u8FFD\u5230\u4E86\u8FD9\u91CC\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6239,7 +6239,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u554A\u3002\u6211\u8FD8\u6CA1\u6B7B\u5462\uFF0C\u4ED6\u5012\u662F\u8DD1\u5F97\u633A\u5FEB"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6250,7 +6250,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u627E\u4ED6\u60F3\u505A\u4EC0\u4E48\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6261,7 +6261,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8BF4\u5462\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6272,7 +6272,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u6211\u9700\u8981\u786E\u8BA4\u4F60\u7684\u60C5\u51B5"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6283,7 +6283,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8981\u627E\u7684\u4EBA\uFF0C\u4E4B\u524D\u6CA1\u6709\u8FDB\u5165\u6668\u5149"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6294,7 +6294,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u6CA1\u8FDB\u6765\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6305,7 +6305,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u662F\u7684\u3002\u4ED6\u6CA1\u6709\u901A\u8FC7\u68C0\u67E5"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6316,7 +6316,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5475\u3002\u770B\u6765\u4ED6\u4E5F\u6CA1\u80FD\u5360\u5230\u4EC0\u4E48\u4FBF\u5B9C"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6327,7 +6327,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u8FD8\u8981\u7EE7\u7EED\u627E\u4ED6\u5417\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6338,7 +6338,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u627E\u3002\u5F53\u7136\u8981\u627E\u3002\u53EA\u4E0D\u8FC7\uFF0C\u4E0D\u662F\u5728\u8FD9\u91CC"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6349,7 +6349,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u4F60\u73B0\u5728\u51C6\u5907\u53BB\u54EA\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6360,7 +6360,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4E0D\u5173\u4F60\u7684\u4E8B"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -6373,7 +6373,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u597D\u4E86\uFF0C\u4F60\u53EF\u4EE5\u79BB\u5F00\u68C0\u67E5\u533A\u57DF\u4E86"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6384,7 +6384,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u672C\u6765\u4E5F\u6CA1\u6253\u7B97\u5728\u8FD9\u91CC\u4E45\u7559"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6408,7 +6408,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u4F60\u7684\u60C5\u51B5\u4E0D\u7B26\u5408\u901A\u884C\u8981\u6C42\uFF0C\u4E0D\u80FD\u653E\u4F60\u8FDB\u53BB"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6419,7 +6419,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u2026\u2026\u968F\u4FBF\u4F60"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6430,7 +6430,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u79BB\u5F00\u68C0\u67E5\u533A\u57DF"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6441,7 +6441,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u8BF4\u4E86\uFF0C\u6211\u672C\u6765\u4E5F\u6CA1\u6253\u7B97\u5728\u8FD9\u91CC\u4E45\u7559"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6452,6 +6452,606 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u90A3\u4E2A\u6DF7\u8D26\uFF0C\u6211\u8FDF\u65E9\u4F1A\u627E\u5230\u4ED6\u7684"
+      nextGroup: END
+      isPause: 0
+      isBranch: 0
+      condition: 0
+  - triggerId: WM
+    lines:
+    - speaker: Player
+      type: player
+      sequence: 1
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 2
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u53C8\u662F\u67E5\u8BC1\u4EF6\uFF1F\u6668\u5149\u805A\u5C45\u5730\u7684\u89C4\u77E9\uFF0C\u5012\u662F\u4E00\u70B9\u6CA1\u5C11\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 3
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4F60\u662F\u4EC0\u4E48\u4EBA\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 4
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u884C\u5546\u3002\u56DB\u5904\u8D70\u8D70\uFF0C\u505A\u4E9B\u4E70\u5356\u3002\u600E\u4E48\uFF0C\u8FD9\u8FD8\u9700\u8981\u7279\u610F\u89E3\u91CA\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 5
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4ECE\u54EA\u91CC\u6765\uFF1F\u5230\u54EA\u91CC\u53BB\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 6
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u6765\u5904\u4E0D\u91CD\u8981\uFF0C\u53BB\u5904\u4E5F\u4E0D\u91CD\u8981\u3002\u751F\u610F\u505A\u5230\u54EA\u91CC\uFF0C\u6211\u81EA\u7136\u5C31\u5230\u54EA\u91CC\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 7
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4F60\u7684\u8D27\u7269\u5462\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 8
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u6025\u4EC0\u4E48\uFF1F\u505A\u751F\u610F\u603B\u5F97\u5148\u770B\u770B\u4E70\u5BB6\u6709\u6CA1\u6709\u773C\u5149\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 9
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u8BF7\u914D\u5408\u68C0\u67E5\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 10
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u68C0\u67E5\uFF1F\u53EF\u4EE5\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 11
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4E0D\u8FC7\uFF0C\u6211\u7684\u8D27\u7269\u53EF\u4E0D\u5C11\u3002\u771F\u8981\u4E00\u4EF6\u4EF6\u67E5\u8D77\u6765\uFF0C\u803D\u8BEF\u4E86\u6211\u7684\u751F\u610F\uFF0C\u8FD9\u7B14\u8D26\u53C8\u8BE5\u600E\u4E48\u7B97\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 12
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u8FD9\u662F\u89C4\u5B9A\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 13
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u89C4\u77E9\u662F\u6B7B\u7684\uFF0C\u4EBA\u662F\u6D3B\u7684\u3002\u4F60\u5728\u8FD9\u91CC\u5F53\u5DEE\uFF0C\u96BE\u9053\u8FDE\u8FD9\u70B9\u9053\u7406\u90FD\u4E0D\u660E\u767D\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 14
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\uFF08\u62FF\u51FA\u4E00\u5F20\u9ED1\u8272\u5361\u7247\uFF09"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 15
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u8FD9\u662F\u4EC0\u4E48\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 16
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u9ED1\u5361\u3002\u6536\u597D\u4E86\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 17
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4E3A\u4EC0\u4E48\u7ED9\u6211\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 18
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4F60\u5012\u662F\u95EE\u5F97\u4ED4\u7EC6\u3002\u8FD9\u4E1C\u897F\u5230\u4E86\u8BE5\u7528\u7684\u65F6\u5019\uFF0C\u81EA\u7136\u6709\u4EBA\u544A\u8BC9\u4F60\u600E\u4E48\u7528\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 19
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u6211\u4E0D\u9700\u8981\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 20
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4E0D\u9700\u8981\uFF1F\u5475\u5475\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 21
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u5E74\u8F7B\u4EBA\uFF0C\u8BDD\u522B\u8BF4\u5F97\u592A\u6EE1\u3002\u8FD9\u4E16\u4E0A\u6709\u4E9B\u95E8\u8DEF\uFF0C\u53EF\u4E0D\u662F\u4F60\u60F3\u627E\u5C31\u80FD\u627E\u5F97\u5230\u7684\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 22
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4F60\u5230\u5E95\u60F3\u505A\u4EC0\u4E48\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 23
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u505A\u751F\u610F\u3002\u8FD8\u80FD\u505A\u4EC0\u4E48\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 24
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u884C\u4E86\uFF0C\u522B\u803D\u8BEF\u65F6\u95F4\u4E86\u3002\u6211\u7684\u8D27\u8FD8\u7B49\u7740\u627E\u4E70\u5BB6\u5462\u3002"
+      nextGroup: 
+      isPause: 1
+      isBranch: 0
+      condition: 5
+  - triggerId: WMJT
+    lines:
+    - speaker: Player
+      type: player
+      sequence: 1
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u2026\u2026\u653E\u884C\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 2
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u5475\u5475\uFF0C\u8FD9\u5C31\u5BF9\u4E86\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 3
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4F60\u4F3C\u4E4E\u65E9\u5C31\u6599\u5230\u6211\u4F1A\u653E\u4F60\u8FC7\u53BB\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 4
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u505A\u4E70\u5356\u561B\uFF0C\u603B\u5F97\u6709\u4E9B\u773C\u529B\u3002\u770B\u4EBA\u5982\u6B64\uFF0C\u770B\u5730\u65B9\u4E5F\u662F\u5982\u6B64\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 5
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u6668\u5149\u805A\u5C45\u5730\u4E0D\u9519\uFF0C\u81F3\u5C11\u8FD8\u6709\u660E\u767D\u4E8B\u7406\u7684\u4EBA\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 6
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4F60\u521A\u624D\u8BF4\u7684\u9ED1\u5361\u5462\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 7
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u54E6\uFF0C\u5DEE\u70B9\u5FD8\u4E86\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 8
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u62FF\u7740\u5427\u3002\u5F80\u540E\u9047\u4E0A\u4EC0\u4E48\u96BE\u529E\u7684\u4E8B\uFF0C\u8BF4\u4E0D\u5B9A\u7528\u5F97\u4E0A\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 9
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u6211\u53EF\u6CA1\u7B54\u5E94\u4F60\u4EC0\u4E48\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 10
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u6211\u4E5F\u6CA1\u8BA9\u4F60\u7B54\u5E94\u4EC0\u4E48\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 11
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4EBA\u60C5\u561B\uFF0C\u4E0D\u5FC5\u6025\u7740\u8FD8\u3002\u4EC0\u4E48\u65F6\u5019\u8FD8\uFF0C\u600E\u4E48\u8FD8\uFF0C\u90A3\u662F\u4EE5\u540E\u7684\u4E8B\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 12
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u884C\u4E86\uFF0C\u8D27\u8FD8\u7B49\u7740\u51FA\u624B\u3002\u54B1\u4EEC\u6709\u7F18\u518D\u89C1\u3002"
+      nextGroup: END
+      isPause: 0
+      isBranch: 0
+      condition: 0
+  - triggerId: WMJF
+    lines:
+    - speaker: Player
+      type: player
+      sequence: 1
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4E0D\u884C\uFF0C\u4F60\u4E0D\u80FD\u901A\u8FC7\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 2
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u54E6\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 3
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u770B\u6765\u4ECA\u5929\u662F\u9047\u4E0A\u4E2A\u8BA4\u6B7B\u7406\u7684\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 4
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u8BF7\u4F60\u914D\u5408\u68C0\u67E5\uFF0C\u4E0D\u8981\u59A8\u788D\u516C\u52A1\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 5
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u59A8\u788D\u516C\u52A1\uFF1F\u5475\u5475\uFF0C\u8FD9\u9876\u5E3D\u5B50\u5012\u662F\u6263\u5F97\u6F02\u4EAE\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 6
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u6211\u8D70\u8FC7\u90A3\u4E48\u591A\u5730\u65B9\uFF0C\u8FD8\u662F\u5934\u4E00\u56DE\u6709\u4EBA\u62FF\u51E0\u6761\u89C4\u77E9\uFF0C\u5C31\u60F3\u628A\u6211\u7684\u751F\u610F\u62E6\u5728\u95E8\u5916\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 7
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u8FD9\u662F\u6668\u5149\u805A\u5C45\u5730\u7684\u89C4\u5B9A\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 8
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u6211\u77E5\u9053\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 9
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u6240\u4EE5\u6211\u624D\u8BF4\uFF0C\u4F60\u8FD8\u5E74\u8F7B\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 10
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4F60\u60F3\u8BF4\u4EC0\u4E48\uFF1F"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 11
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u6CA1\u4EC0\u4E48\u3002\u53EA\u662F\u6709\u4E9B\u4E8B\u60C5\uFF0C\u4ECA\u5929\u4F60\u8BF4\u4E86\u7B97\uFF0C\u660E\u5929\u53EF\u5C31\u672A\u5FC5\u4E86\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 12
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u81F3\u4E8E\u8FD9\u5F20\u5361\u2026\u2026"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 13
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\uFF08\u6536\u56DE\u9ED1\u5361\uFF09"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 14
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u7F62\u4E86\u3002\u65E2\u7136\u7528\u4E0D\u4E0A\uFF0C\u7559\u7740\u4E5F\u662F\u6D6A\u8D39\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Player
+      type: player
+      sequence: 15
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4F60\u53EF\u4EE5\u79BB\u5F00\u4E86\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 16
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u4E0D\u52B3\u4F60\u63D0\u9192\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 17
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u5BF9\u4E86\uFF0C\u5E74\u8F7B\u4EBA\u3002\u5F80\u540E\u82E5\u662F\u542C\u89C1\u6709\u4EBA\u63D0\u8D77\u6211\uFF0C\u522B\u88C5\u4F5C\u4E0D\u8BA4\u8BC6\u5C31\u597D\u3002"
+      nextGroup: 
+      isPause: 0
+      isBranch: 0
+      condition: 0
+    - speaker: Wandering_Merchant
+      type: special
+      sequence: 18
+      occasion: 9
+      reason: -1
+      weight: 0
+      text: "\u5475\u5475\u2026\u2026\u544A\u8F9E\u3002"
       nextGroup: END
       isPause: 0
       isBranch: 0
@@ -6478,7 +7078,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6489,7 +7089,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u7ED9\u60A8\uFF0C\u8FD9\u662F\u6211\u7684\u8EAB\u4EFD\u8BC1\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -6541,7 +7141,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8BF7\u51FA\u793A\u8BC1\u4EF6\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6552,7 +7152,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u54C8\u54C8\u54C8\u2026\u2026\u7ED9\uFF0C\u7ED9\u4F60\u770B\u2026\u2026\u54C8\u54C8\u54C8\uFF01"
-      nextGroup:
+      nextGroup: 
       isPause: 1
       isBranch: 0
       condition: 5
@@ -6578,7 +7178,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u8EAB\u4EFD\u8BC1\u4E0A\u7684\u6838\u9A8C\u7AE0\u662F\u5047\u7684\uFF0C\u4E0D\u80FD\u653E\u884C\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6602,7 +7202,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u5DF2\u4E0A\u62A5\uFF0C\u8BF7\u5728\u539F\u5730\u7B49\u5019\u5904\u7406\u3002"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6626,7 +7226,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u62BD\u67E5\u4E00\u4E0B{\u8BBF\u5BA2}\u7684\u8BB0\u5F55\u3002\u4F60\u5F53\u65F6\u9009\u62E9{\u5904\u7F6E}\uFF0C\u4F9D\u636E\u662F\u4EC0\u4E48\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6637,7 +7237,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u6838\u5BF9\u8FC7\u4E86\u3002{\u539F\u56E0}"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6661,7 +7261,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u62BD\u67E5\u4E00\u4E0B{\u8BBF\u5BA2}\u7684\u8BB0\u5F55\u3002\u4F60\u5F53\u65F6\u9009\u62E9{\u5904\u7F6E}\uFF0C\u4F9D\u636E\u662F\u4EC0\u4E48\uFF1F"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0
@@ -6672,7 +7272,7 @@ MonoBehaviour:
       reason: -1
       weight: 0
       text: "\u6211\u6838\u5BF9\u8FC7\u4E86\u3002{\u539F\u56E0}"
-      nextGroup:
+      nextGroup: 
       isPause: 0
       isBranch: 0
       condition: 0

@@ -61,6 +61,8 @@ public static class WorkdayProgress
 
     // 只记录已结算的进城结果，重开第五天仍沿用第四天的选择。
     public static bool HasMaleLoverEntered { get; private set; }
+    // 黑卡只有行商放行并成功结束当天后才写入存档进度。
+    public static bool HasMerchantBlackCard { get; private set; }
 
     public static void NewGame()
     {
@@ -75,6 +77,7 @@ public static class WorkdayProgress
         DaughterEntered = false;
         MotherEntered = false;
         HasMaleLoverEntered = false;
+        HasMerchantBlackCard = false;
     }
 
     public static void GoHome(string date, IReadOnlyList<InspectionRecord> records)
@@ -99,6 +102,7 @@ public static class WorkdayProgress
         {
             bool approved = record.decision == InspectionDecision.Approve;
             if (record.storyGroup == "Couple_Male") HasMaleLoverEntered = approved;
+            if (record.storyGroup == "WM") HasMerchantBlackCard = approved;
             if (record.storyGroup == "Girl") DaughterEntered = approved;
             // 女儿没进城时，母亲即使被放行也会转身去找她。
             if (record.storyGroup == "Family_Mother") MotherEntered = DaughterEntered && approved;

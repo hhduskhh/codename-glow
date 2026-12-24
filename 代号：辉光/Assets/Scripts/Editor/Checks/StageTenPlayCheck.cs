@@ -16,7 +16,7 @@ public static class StageTenPlayCheck
 {
     private const string ModeKey = "Glow.StageTenCheck";
     private const string Evidence = "Logs/Ten";
-    private static readonly int[] Counts = { 0, 3, 7, 7, 8, 7, 8 };
+    private static readonly int[] Counts = { 0, 3, 8, 7, 8, 7, 8 };
     private static readonly string[] Samples = { "身份证格式示意", "入境许可证格式示意", "运货许可证", "检疫认证", "持械许可证" };
     private static readonly int[] rounds = new int[7];
     private static readonly HashSet<VisitorData> inspected = new HashSet<VisitorData>();
@@ -413,7 +413,7 @@ public static class StageTenPlayCheck
             Require(ReadClock() == "18:00", "到点后没有停在 18:00");
             // 提前收班只保留到最后一名固定剧情访客，第四天第 6 至 8 位不用补办。
             int count = 1;
-            if (day == 2) count = 4;
+            if (day == 2) count = 5;
             if (day == 4) count = 5;
             if (day == 5) count = 2;
             if (day == 3) count = Counts[day];

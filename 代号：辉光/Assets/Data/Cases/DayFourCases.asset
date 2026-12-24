@@ -34,11 +34,15 @@ MonoBehaviour:
   storyVisits:
   - afterRegular: 1
     keepRankAtClosing: 1
-    group: Couple_Male
-    displayName: 云溪氓
-    appearance: {fileID: 11400000, guid: c9765e0806c94fd8960e248f5d206f30, type: 2}
+    group: WM
+    displayName: 魏无忌
+    appearance: {fileID: 11400000, guid: fb6da782233d48d3867eac903c813459, type: 2}
     issue: 0
     isImpostor: 0
+    fromOutside: 1
+    luggageType: 2
+    offeringPortrait: {fileID: 0}
+    responsePortrait: {fileID: 21300000, guid: 65d8a11a1daa49f09ab8b37fc99a540b, type: 3}
   - afterRegular: 1
     keepRankAtClosing: 1
     group: Family_Father

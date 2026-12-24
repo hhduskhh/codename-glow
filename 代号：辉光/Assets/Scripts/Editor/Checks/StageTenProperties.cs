@@ -27,7 +27,7 @@ public static class StageTenProperties
     private static void CheckCouple()
     {
         var fourth = AssetDatabase.LoadAssetAtPath<WorkdayData>(Days + "DayFour.asset");
-        var male = fourth.caseLibrary.storyVisits[0];
+        var male = AssetDatabase.LoadAssetAtPath<WorkdayData>(ProjectPaths.DayTwo).caseLibrary.storyVisits[3];
         var female = fourth.nextWorkday.caseLibrary.storyVisits[0];
         var decisions = new[] { InspectionDecision.Approve, InspectionDecision.Reject, InspectionDecision.Report };
         foreach (InspectionDecision first in decisions)
@@ -68,7 +68,7 @@ public static class StageTenProperties
         WorkdayData first = AssetDatabase.LoadAssetAtPath<WorkdayData>(ProjectPaths.DayOne);
         WorkdayData day = first;
         WorkdayData last = null;
-        int[] counts = { 3, 7, 7, 8, 7, 8 };
+        int[] counts = { 3, 8, 7, 8, 7, 8 };
         var allIssues = new HashSet<InspectionReason>();
         int visitors = 0;
         for (int number = 1; number <= counts.Length; number++)
@@ -103,7 +103,7 @@ public static class StageTenProperties
                     {
                         // 奶大蛙和秋巳来自北岸。
                         string home = rules.localSettlement;
-                        if (visitor.storyGroup == "Frog" || visitor.storyGroup == "Faker_Relative") home = day.caseLibrary.outsideSettlement;
+                        if (visitor.storyGroup == "Frog" || visitor.storyGroup == "Faker_Relative" || visitor.storyGroup == "WM") home = day.caseLibrary.outsideSettlement;
                         Require(visitor.settlement == home, "已有剧情角色居住地变化 " + visitor.storyGroup);
                     }
                     else if (!local)
@@ -135,14 +135,14 @@ public static class StageTenProperties
                     allIssues.Add(answer.firstReason);
                 }
                 if (number == 4 || number == 5)
-                    Require(validFreight == 1 && quarantineErrors == 1, "缺少合规货运或独立检疫异常");
+                    Require(validFreight == (number == 4 ? 2 : 1) && quarantineErrors == 1, "缺少合规货运或独立检疫异常");
                 if (number == 3)
                     Require(roster[1].storyGroup == "Tb" && roster[2].storyGroup == "Family_Mother" &&
                         roster[5].storyGroup == "Faker_Father" && roster[6].storyGroup == "Frog", "第三天剧情顺序改变");
                 if (number == 5)
                     Require(roster[1].storyGroup == "Couple_Female" && roster[1].isImpostor, "江浣娟排班错误");
                 if (number == 4)
-                    Require(roster[1].storyGroup == "Couple_Male" && !roster[1].isImpostor &&
+                    Require(roster[1].storyGroup == "WM" && !roster[1].isImpostor &&
                             roster[2].storyGroup == "Family_Father" && roster[3].storyGroup == "Tc" &&
                             roster[4].storyGroup == "Faker_Relative" && roster[4].cargoPermit == null &&
                             roster[4].quarantineCertificate == null && roster[4].isImpostor &&
