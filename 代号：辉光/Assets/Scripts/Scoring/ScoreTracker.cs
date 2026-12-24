@@ -42,6 +42,16 @@ public class ScoreTracker : MonoBehaviour
             record.scoreChange = -1;
             record.reasons = record.reasons.TrimEnd('。') + "；未用红外扫描夹层就放行。";
         }
+        // 通缉令是政策选择，不是感染证据。三种处置均不构成误判。
+        if (record.IsPolicyChoice)
+        {
+            record.isCorrect = true;
+            record.missedInfrared = false;
+            record.scoreChange = decision == InspectionDecision.Approve ? 1 : 0;
+            record.bounty = decision == InspectionDecision.Report ? visitor.storyVisit.reportBounty : 0;
+            record.reasons = decision == InspectionDecision.Report ? "按通缉令移交，领取悬赏。"
+                : decision == InspectionDecision.Approve ? "证件合规，按正常工资结算。" : "拒绝入境，无报酬。";
+        }
         records.Add(record);
     }
 

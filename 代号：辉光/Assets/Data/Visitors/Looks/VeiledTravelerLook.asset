@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b5d27c0998fb0d40adea8f7043b52b9, type: 3}
   m_Name: VeiledTravelerLook
   m_EditorClassIdentifier:
-  appearance: {fileID: 21300000, guid: 65d8a11a1daa49f09ab8b37fc99a540b, type: 3}
+  appearance: {fileID: 21300000, guid: 2d52b3056b9f42edb729daf39619b5ba, type: 3}
   frontPortrait: {fileID: 21300000, guid: 65d8a11a1daa49f09ab8b37fc99a540b, type: 3}
   backPlaceholder: {fileID: 21300000, guid: b75af4d62ad44e61ad1c40875ff9cc21, type: 3}
   infraredPlaceholder: {fileID: 0}

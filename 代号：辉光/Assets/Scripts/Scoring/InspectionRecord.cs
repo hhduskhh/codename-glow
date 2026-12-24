@@ -17,6 +17,8 @@ public class InspectionRecord
     public bool isCorrect;
     public bool attacksAfterHome;
     public int scoreChange;
+    public int bounty;
+    public bool IsPolicyChoice => storyGroup == "Pa";
     public bool missedInfrared;
     public int AuditPenalty { get; private set; }
 
@@ -41,6 +43,11 @@ public class InspectionRecord
 
     public string Outcome()
     {
+        if (IsPolicyChoice)
+        {
+            if (decision == InspectionDecision.Report) return "再次羁押";
+            return decision == InspectionDecision.Approve ? "迎来新生" : "独自离开";
+        }
         if (attacksAfterHome) return "已" + DecisionText(decision);
         if (missedInfrared) return "漏扫放行";
         if (decision == expectedDecision) return "正确" + DecisionText(decision);
@@ -57,6 +64,7 @@ public class InspectionRecord
     // 抽查和收班引用同一行记录，避免两处显示不同的判定。
     public string DecisionSummary()
     {
+        if (IsPolicyChoice) return decision == InspectionDecision.Report ? "你按通缉令上报。" : "你选择" + DecisionText(decision) + "。";
         if (attacksAfterHome) return "你选择" + DecisionText(decision) + "。";
         string expected = DecisionText(expectedDecision);
         if (missedInfrared && expectedDecision == InspectionDecision.Approve) expected = "红外查验后放行";

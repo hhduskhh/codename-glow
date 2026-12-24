@@ -59,8 +59,11 @@ public class MainMenuController : MonoBehaviour
     // 鼠标悬停和方向键使用同一套 EventSystem 焦点。
     public void Hover(Button button)
     {
-        if (optionsPanel.activeSelf || EventSystem.current.currentSelectedGameObject == button.gameObject) return;
-        EventSystem.current.SetSelectedGameObject(button.gameObject);
+        if (StoryTransition.Current != null || button == null || optionsPanel.activeSelf) return;
+        EventSystem events = EventSystem.current;
+        // 过场启动时旧事件系统已关闭，忽略同一次鼠标释放产生的剩余悬停回调。
+        if (events == null || events.currentSelectedGameObject == button.gameObject) return;
+        events.SetSelectedGameObject(button.gameObject);
     }
 
     private void Update()

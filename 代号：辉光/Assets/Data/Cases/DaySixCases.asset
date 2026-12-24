@@ -61,7 +61,56 @@ MonoBehaviour:
     luggageType: 0
     itemVisibility: 0
     possibilities: 030000000900000000000000
-  storyVisits: []
+  storyVisits:
+  - afterRegular: 1
+    keepRankAtClosing: 1
+    group: Pa
+    displayName: 帕西安
+    appearance: {fileID: 11400000, guid: 37bb69b1bef755cb8fb52873f0d19fd3, type: 2}
+    issue: 0
+    isImpostor: 0
+    fromOutside: 0
+    luggageType: 0
+    reportBounty: 5
+  - afterRegular: 2
+    keepRankAtClosing: 1
+    group: GMprgm
+    displayName: 木更
+    appearance: {fileID: 11400000, guid: dfe7aeab5633565a92054108c4d81c0c, type: 2}
+    issue: 0
+    isImpostor: 0
+    fromOutside: 0
+    luggageType: 0
+    attackPortrait: {fileID: 21300000, guid: b02790d56ed850b7af15631c428b9821, type: 3}
+    attackFaceCenter: {x: 0.48, y: 0.55}
+    attackFaceHeight: 0.12
+  - afterRegular: 2
+    keepRankAtClosing: 1
+    group: V5
+    displayName: 柯皖沁
+    appearance: {fileID: 11400000, guid: 73205514fcf051b4a6139639ab07d0b9, type: 2}
+    issue: 0
+    isImpostor: 0
+    fromOutside: 1
+    luggageType: 0
+  - afterRegular: 3
+    keepRankAtClosing: 1
+    group: Lo5
+    displayName: 洛恩
+    appearance: {fileID: 11400000, guid: f47803e2f6d44caaa8b75a80af42e1ba, type: 2}
+    issue: 0
+    isImpostor: 0
+    fromOutside: 1
+    luggageType: 2
+  - afterRegular: 3
+    keepRankAtClosing: 1
+    group: GMcpwt
+    displayName: 默?墨?
+    appearance: {fileID: 11400000, guid: e9c95e3a74155d53971074a68c6a00a2, type: 2}
+    issue: 41
+    isImpostor: 0
+    fromOutside: 0
+    luggageType: 0
   additionalCardIssues: 020000000a0000000400000009000000
   temporaryNames:
   - "\u6797\u6668"
@@ -76,7 +125,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a50fe5acb5d042b98cedca5fe864cf3d, type: 2}
   - {fileID: 11400000, guid: f47803e2f6d44caaa8b75a80af42e1ba, type: 2}
   - {fileID: 11400000, guid: addc278836f64dc8a3321bddf0fffe62, type: 2}
-  - {fileID: 11400000, guid: 2b896e23abf54a328286fb4488f25ec5, type: 2}
   outsideSettlement: "\u5317\u5CB8\u805A\u5C45\u5730"
   wrongPhoto: {fileID: 21300000, guid: 35014afd1dd84f5598c9f49d63a37353, type: 3}
   wrongStamp: {fileID: 21300000, guid: 6f16ffdb9af28ba4a90f92ea56824339, type: 3}

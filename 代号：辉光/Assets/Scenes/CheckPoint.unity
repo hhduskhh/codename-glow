@@ -3004,7 +3004,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6838\u9A8C\u7AE0"
+  m_text: ""
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
   m_sharedMaterial: {fileID: 4524768310868759025, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
@@ -3403,7 +3403,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
-  enlargedScale: 2
+  enlargedScale: 1.2
   minimumScale: 1
   maximumScale: 3
   zoomStep: 0.15
@@ -6590,6 +6590,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1540644512}
+  - {fileID: 2700000042}
+  - {fileID: 2700000022}
   - {fileID: 1472842808}
   - {fileID: 964965943}
   m_Father: {fileID: 2032739538}
@@ -7851,7 +7853,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
-  enlargedScale: 2
+  enlargedScale: 1.2
   minimumScale: 1
   maximumScale: 3
   zoomStep: 0.15
@@ -12635,7 +12637,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6838\u9A8C\u7AE0"
+  m_text: ""
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
   m_sharedMaterial: {fileID: 4524768310868759025, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
@@ -12829,7 +12831,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
-  enlargedScale: 2
+  enlargedScale: 1.2
   minimumScale: 1
   maximumScale: 3
   zoomStep: 0.15
@@ -13749,7 +13751,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6838\u9A8C\u7AE0"
+  m_text: ""
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
   m_sharedMaterial: {fileID: 4524768310868759025, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
@@ -16016,6 +16018,76 @@ MonoBehaviour:
   photoFrame: {fileID: 687101084}
   photo: {fileID: 1631717017}
   crops:
+  - portrait: {fileID: 21300000, guid: a6a2d59869aba2849bf2500f2f4afd28, type: 3}
+    headCenter: 0.46
+    headTop: 0.098
+    headWidth: 0.125
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    headCenter: 0.46
+    headTop: 0.098
+    headWidth: 0.125
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    headCenter: 0.46
+    headTop: 0.098
+    headWidth: 0.125
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 77f543c6114faf84f9b294ea4e4f566a, type: 3}
+    headCenter: 0.46
+    headTop: 0.098
+    headWidth: 0.125
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 32c273fc0fabf404ca75a7df97fd8e2a, type: 3}
+    headCenter: 0.4
+    headTop: 0.098
+    headWidth: 0.125
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    headCenter: 0.47
+    headTop: 0.23
+    headWidth: 0.265
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: ceb6fe563fd41f44f99d22ef7839ae65, type: 3}
+    headCenter: 0.47
+    headTop: 0.23
+    headWidth: 0.265
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 0a1842318d7b7c54188fe2b5a47078fd, type: 3}
+    headCenter: 0.47
+    headTop: 0.23
+    headWidth: 0.265
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: bbbe031ff1ab7a840b747e5df2babe81, type: 3}
+    headCenter: 0.47
+    headTop: 0.23
+    headWidth: 0.265
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 436a0213419483e4cafc8316c46139a1, type: 3}
+    headCenter: 0.47
+    headTop: 0.23
+    headWidth: 0.265
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 4894b30bc101509299824ffce304c590, type: 3}
+    headCenter: 0.47
+    headTop: 0.20
+    headWidth: 0.267
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 14fc781730c3547fb8c3fc0e35411407, type: 3}
+    headCenter: 0.47
+    headTop: 0.20
+    headWidth: 0.267
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 278cbd38907b5079861ffcad7ea3e921, type: 3}
+    headCenter: 0.47
+    headTop: 0.20
+    headWidth: 0.267
+    windowFaceWidth: 179
+  - portrait: {fileID: 21300000, guid: 5d035c4f0fac5657935d2ccdb61ce37e, type: 3}
+    headCenter: 0.47
+    headTop: 0.20
+    headWidth: 0.267
+    windowFaceWidth: 179
   - portrait: {fileID: 21300000, guid: 65d8a11a1daa49f09ab8b37fc99a540b, type: 3}
     headCenter: 0.46
     headTop: 0.035
@@ -16286,6 +16358,31 @@ MonoBehaviour:
     headTop: 0.001
     headWidth: 0.506
     windowFaceWidth: 232
+  - portrait: {fileID: 21300000, guid: fdf3e2f71d8bdc848a2ed2c0611ad6ad, type: 3}
+    headCenter: 0.486
+    headTop: 0.298
+    headWidth: 0.236
+    windowFaceWidth: 184
+  - portrait: {fileID: 21300000, guid: 4c89f41337b37734f8faca76c28baa04, type: 3}
+    headCenter: 0.486
+    headTop: 0.298
+    headWidth: 0.236
+    windowFaceWidth: 184
+  - portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    headCenter: 0.486
+    headTop: 0.297
+    headWidth: 0.236
+    windowFaceWidth: 184
+  - portrait: {fileID: 21300000, guid: 2fda79dce346fb34a98fc136eb9ed7f5, type: 3}
+    headCenter: 0.486
+    headTop: 0.298
+    headWidth: 0.236
+    windowFaceWidth: 184
+  - portrait: {fileID: 21300000, guid: b02790d56ed850b7af15631c428b9821, type: 3}
+    headCenter: 0.486
+    headTop: 0.282
+    headWidth: 0.236
+    windowFaceWidth: 172
   nameStamp: {fileID: 423857353}
   continueArrow: {fileID: 1047994107}
   photoSpace: 120
@@ -16726,7 +16823,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6838\u9A8C\u7AE0"
+  m_text: ""
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
   m_sharedMaterial: {fileID: 4524768310868759025, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
@@ -18604,6 +18701,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1232774482}
   - component: {fileID: 1232774481}
+  - component: {fileID: 2700000061}
   - component: {fileID: 1232774490}
   - component: {fileID: 1232774489}
   - component: {fileID: 1232774488}
@@ -18637,6 +18735,7 @@ MonoBehaviour:
   rejectButton: {fileID: 1370563124}
   transitionSeconds: 0.4
   reportButton: {fileID: 629809238}
+  milkFrogBadge: {fileID: 2700000061}
 --- !u!4 &1232774482
 Transform:
   m_ObjectHideFlags: 0
@@ -18789,6 +18888,55 @@ MonoBehaviour:
   dialogue: {fileID: 1232774487}
   fadeSeconds: 0.12
   expressions:
+  - group: Pa
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 14fc781730c3547fb8c3fc0e35411407, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: Pa
+    sequence: 9
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 4894b30bc101509299824ffce304c590, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: Pa
+    sequence: 16
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 5d035c4f0fac5657935d2ccdb61ce37e, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: Pa
+    sequence: 19
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 278cbd38907b5079861ffcad7ea3e921, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: PaJT
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 14fc781730c3547fb8c3fc0e35411407, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: PaJF
+    sequence: 8
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 278cbd38907b5079861ffcad7ea3e921, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: PaJE
+    sequence: 9
+    defaultPortrait: {fileID: 0}
+    occasion: 9
+    portrait: {fileID: 21300000, guid: 5d035c4f0fac5657935d2ccdb61ce37e, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
   - group: WM
     sequence: 2
     defaultPortrait: {fileID: 0}
@@ -19643,6 +19791,755 @@ MonoBehaviour:
     portrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
     restingPortrait: {fileID: 0}
     holdSeconds: 0.8
+  - group: GG
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: d07d799855644bfb879d92cd0201ee8c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    holdSeconds: 0.8
+  - group: GG
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: d07d799855644bfb879d92cd0201ee8c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    holdSeconds: 0.8
+  - group: GG
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: d07d799855644bfb879d92cd0201ee8c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    holdSeconds: 0.8
+  - group: GG
+    sequence: 8
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1ebb1f5ce954497f85ca542170904bb5, type: 3}
+    restingPortrait: {fileID: 21300000, guid: b4aa4235bd0f45ff9b268c1b0fb33b4d, type: 3}
+    holdSeconds: 0.8
+  - group: GG
+    sequence: 10
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1ebb1f5ce954497f85ca542170904bb5, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 8033e9a42204457397cd0cd5d612fa6f, type: 3}
+    holdSeconds: 0.8
+  - group: GG
+    sequence: 12
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: d07d799855644bfb879d92cd0201ee8c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    holdSeconds: 0.8
+  - group: GGJT
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8033e9a42204457397cd0cd5d612fa6f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GGJT
+    sequence: 3
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1ebb1f5ce954497f85ca542170904bb5, type: 3}
+    restingPortrait: {fileID: 21300000, guid: b4aa4235bd0f45ff9b268c1b0fb33b4d, type: 3}
+    holdSeconds: 0.8
+  - group: GGJT
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8033e9a42204457397cd0cd5d612fa6f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GGJT
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1ebb1f5ce954497f85ca542170904bb5, type: 3}
+    restingPortrait: {fileID: 21300000, guid: b4aa4235bd0f45ff9b268c1b0fb33b4d, type: 3}
+    holdSeconds: 0.8
+  - group: GGJF
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GGJF
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: d07d799855644bfb879d92cd0201ee8c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    holdSeconds: 0.8
+  - group: GGJF
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: d07d799855644bfb879d92cd0201ee8c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    holdSeconds: 0.8
+  - group: GGJF
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: d07d799855644bfb879d92cd0201ee8c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    holdSeconds: 0.8
+  - group: GGJF
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 84cc9f4f09e44abe8c6e159fd249de03, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgm
+    sequence: 3
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 4c89f41337b37734f8faca76c28baa04, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgm
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 4c89f41337b37734f8faca76c28baa04, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgm
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 4c89f41337b37734f8faca76c28baa04, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgm
+    sequence: 9
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 4c89f41337b37734f8faca76c28baa04, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgm
+    sequence: 10
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 4c89f41337b37734f8faca76c28baa04, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgm
+    sequence: 12
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 4c89f41337b37734f8faca76c28baa04, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgm
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: fdf3e2f71d8bdc848a2ed2c0611ad6ad, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgm
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: fdf3e2f71d8bdc848a2ed2c0611ad6ad, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgm
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: fdf3e2f71d8bdc848a2ed2c0611ad6ad, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgm
+    sequence: 8
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: fdf3e2f71d8bdc848a2ed2c0611ad6ad, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgm
+    sequence: 11
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: fdf3e2f71d8bdc848a2ed2c0611ad6ad, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgm
+    sequence: 13
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: fdf3e2f71d8bdc848a2ed2c0611ad6ad, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgm
+    sequence: 14
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: fdf3e2f71d8bdc848a2ed2c0611ad6ad, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgmJT
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 4c89f41337b37734f8faca76c28baa04, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgmJT
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 4c89f41337b37734f8faca76c28baa04, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgmJT
+    sequence: 3
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 4c89f41337b37734f8faca76c28baa04, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgmJT
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: 4c89f41337b37734f8faca76c28baa04, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgmJF
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: fdf3e2f71d8bdc848a2ed2c0611ad6ad, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgmJF
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: fdf3e2f71d8bdc848a2ed2c0611ad6ad, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgmJF
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a72ef5af2480165489fb0391cb0fb73c, type: 3}
+    restingPortrait: {fileID: 21300000, guid: fdf3e2f71d8bdc848a2ed2c0611ad6ad, type: 3}
+    holdSeconds: 0.8
+  - group: GMprgmJF
+    sequence: 8
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 2fda79dce346fb34a98fc136eb9ed7f5, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgmJF
+    sequence: 9
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: b02790d56ed850b7af15631c428b9821, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgmJF
+    sequence: 10
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: b02790d56ed850b7af15631c428b9821, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMprgmEID
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: b02790d56ed850b7af15631c428b9821, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: ceb6fe563fd41f44f99d22ef7839ae65, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 0a1842318d7b7c54188fe2b5a47078fd, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: ceb6fe563fd41f44f99d22ef7839ae65, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 8
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 10
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: ceb6fe563fd41f44f99d22ef7839ae65, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 12
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 14
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 0a1842318d7b7c54188fe2b5a47078fd, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 16
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 18
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 20
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 22
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: ceb6fe563fd41f44f99d22ef7839ae65, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwt
+    sequence: 24
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJT
+    sequence: 3
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: bbbe031ff1ab7a840b747e5df2babe81, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJT
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 436a0213419483e4cafc8316c46139a1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJT
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJF
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: bbbe031ff1ab7a840b747e5df2babe81, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJF
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 436a0213419483e4cafc8316c46139a1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJF
+    sequence: 11
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtEID
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: bbbe031ff1ab7a840b747e5df2babe81, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtEID
+    sequence: 5
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 436a0213419483e4cafc8316c46139a1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtEID
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJE
+    sequence: 3
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: bbbe031ff1ab7a840b747e5df2babe81, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJE
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 436a0213419483e4cafc8316c46139a1, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJE
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJT
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJF
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtEID
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 72ae51951aa2b71439a9f618ea66561f, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: GMcpwtJE
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 0a1842318d7b7c54188fe2b5a47078fd, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V1
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V1
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a6a2d59869aba2849bf2500f2f4afd28, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V1
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V1
+    sequence: 10
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V1
+    sequence: 12
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a6a2d59869aba2849bf2500f2f4afd28, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V1
+    sequence: 15
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V1
+    sequence: 17
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V2
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V2
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a6a2d59869aba2849bf2500f2f4afd28, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V2
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V2
+    sequence: 11
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V3
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a6a2d59869aba2849bf2500f2f4afd28, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V3
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V3
+    sequence: 9
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V3
+    sequence: 11
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V3
+    sequence: 13
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a6a2d59869aba2849bf2500f2f4afd28, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V3
+    sequence: 15
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V3
+    sequence: 18
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V4
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V4
+    sequence: 4
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V4
+    sequence: 7
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V4
+    sequence: 9
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a6a2d59869aba2849bf2500f2f4afd28, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V5
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a6a2d59869aba2849bf2500f2f4afd28, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V5
+    sequence: 3
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a6a2d59869aba2849bf2500f2f4afd28, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V5
+    sequence: 6
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V5
+    sequence: 8
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V5
+    sequence: 12
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: a6a2d59869aba2849bf2500f2f4afd28, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V5
+    sequence: 13
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V5
+    sequence: 15
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V1JT
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V1JF
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V3JT
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V3JF
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V4JT
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V4JF
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V5JT
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V5JF
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V2JT
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 77f543c6114faf84f9b294ea4e4f566a, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V2JT
+    sequence: 2
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 32c273fc0fabf404ca75a7df97fd8e2a, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
+  - group: V2JE
+    sequence: 1
+    defaultPortrait: {fileID: 0}
+    occasion: 0
+    portrait: {fileID: 21300000, guid: 77f543c6114faf84f9b294ea4e4f566a, type: 3}
+    restingPortrait: {fileID: 0}
+    holdSeconds: 0
 --- !u!1 &1243841349
 GameObject:
   m_ObjectHideFlags: 0
@@ -21105,7 +22002,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: dd7172849891b7141823daf0891bf67b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8faadd43241d51caa3a6a595d08583e0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -24403,7 +25300,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6838\u9A8C\u7AE0"
+  m_text: ""
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
   m_sharedMaterial: {fileID: 4524768310868759025, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
@@ -24976,7 +25873,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
-  enlargedScale: 2
+  enlargedScale: 1.2
   minimumScale: 1
   maximumScale: 3
   zoomStep: 0.15
@@ -25038,7 +25935,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6838\u9A8C\u7AE0"
+  m_text: ""
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
   m_sharedMaterial: {fileID: 4524768310868759025, guid: d009c32cd78e44e4985b6ef51fac29f6, type: 2}
@@ -31387,6 +32284,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 733107266}
+  - {fileID: 2700000052}
+  - {fileID: 2700000032}
   - {fileID: 1328054889}
   - {fileID: 1700468588}
   - {fileID: 539902106}
@@ -31893,7 +32792,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
-  enlargedScale: 2
+  enlargedScale: 1.2
   minimumScale: 1
   maximumScale: 3
   zoomStep: 0.15
@@ -33594,3 +34493,324 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!1 &2700000021
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2700000022}
+  - component: {fileID: 2700000024}
+  - component: {fileID: 2700000023}
+  m_Layer: 5
+  m_Name: DeskMetalTray
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2700000022
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000021}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 456196640}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 328, y: -50}
+  m_SizeDelta: {x: 410, y: 162.6821}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2700000024
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000021}
+  m_CullTransparentMesh: 1
+--- !u!114 &2700000023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: d0bd59afc6275f4193d4868ba19debb7, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2700000031
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2700000032}
+  - component: {fileID: 2700000034}
+  - component: {fileID: 2700000033}
+  m_Layer: 5
+  m_Name: DeskUmbrella
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2700000032
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000031}
+  m_LocalRotation: {x: 0, y: 0, z: -0.0053306, w: 0.9999858}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2032739538}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -0.611}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -920, y: -330}
+  m_SizeDelta: {x: 242, y: 363}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2700000034
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000031}
+  m_CullTransparentMesh: 1
+--- !u!114 &2700000033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 9c010efe952b51d5997ee251daa3a2de, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2700000041
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2700000042}
+  - component: {fileID: 2700000044}
+  - component: {fileID: 2700000043}
+  m_Layer: 5
+  m_Name: DeskThermos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2700000042
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000041}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 456196640}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -825.384, y: 80.064}
+  m_SizeDelta: {x: 48.355, y: 133.281}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2700000044
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000041}
+  m_CullTransparentMesh: 1
+--- !u!114 &2700000043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 04147330b68b5b09bdc92d30638d5b38, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2700000051
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2700000052}
+  - component: {fileID: 2700000054}
+  - component: {fileID: 2700000053}
+  m_Layer: 5
+  m_Name: WallHangingPouch
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2700000052
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000051}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2032739538}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -915, y: 400}
+  m_SizeDelta: {x: 132, y: 105.47}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2700000053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: bc1fd8f361c34293b7fe5dd9f6ef3937, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2700000054
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700000051}
+  m_CullTransparentMesh: 1
+--- !u!114 &2700000061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1232774480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c867eb440b64bb99ae6f2af0611bcec, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  layout: {fileID: 2032739538}
+  tray: {fileID: 2700000022}
+  windowFrame: {fileID: 2400000101}
+  badgeArtwork: {fileID: 21300000, guid: faef6a11daae03543af2c2380330a3f1, type: 3}
+  penguinCyan: {fileID: 21300000, guid: 86e71d622bdeb90478eb197eae354afa, type: 3}
+  penguinYellow: {fileID: 21300000, guid: 92f0b2d2821981a4390577ecbfe53468, type: 3}
+  penguinPink: {fileID: 21300000, guid: 3f402b0602da0f4409a59b97cf4cfa20, type: 3}
+  lornTeaGift: {fileID: 21300000, guid: 13cee969afb34b8fb047edd9faade351, type: 3}
+  fontSource: {fileID: 1350276431}

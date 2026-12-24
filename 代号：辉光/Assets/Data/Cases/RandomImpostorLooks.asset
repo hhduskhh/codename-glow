@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efd80cac27c35a2798839afeb7a2f14c, type: 3}
+  m_Name: RandomImpostorLooks
+  m_EditorClassIdentifier:
+  looks:
+  - appearance: {fileID: 11400000, guid: 659fdfb21d9a5b9180162c498e60e7d9, type: 2}
+    isImpostor: 1
+    attacksOnMistake: 0
+    offeringPortrait: {fileID: 21300000, guid: 8385ef6b6af3bc845829eae05e572464, type: 3}
+    responsePortrait: {fileID: 21300000, guid: 1b2c9288ffbb26d408f8d76ca99190a8, type: 3}
+  - appearance: {fileID: 11400000, guid: 248779cec6f95bf795972efa53d8a85a, type: 2}
+    isImpostor: 1
+    attacksOnMistake: 0
+    offeringPortrait: {fileID: 21300000, guid: ceb6fe563fd41f44f99d22ef7839ae65, type: 3}
+    responsePortrait: {fileID: 21300000, guid: 0a1842318d7b7c54188fe2b5a47078fd, type: 3}

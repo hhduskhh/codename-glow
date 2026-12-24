@@ -64,7 +64,7 @@ public static class StageNinePlayCheck
             if (returned && scene == "CheckPoint" && day == 1)
             {
                 Require(WorkdayProgress.ConfirmedScore == 0 && WorkdayProgress.Balance == 0 &&
-                    WorkdayProgress.Supplies == 0 && WorkdayProgress.IsHealthy && !WorkdayProgress.HasLostHealth &&
+                    WorkdayProgress.FoodStock == 0 && WorkdayProgress.WaterStock == 0 && WorkdayProgress.MedicineStock == 0 && WorkdayProgress.IsHealthy && !WorkdayProgress.HasLostHealth &&
                     !WorkdayProgress.MotherEntered && !WorkdayProgress.DaughterEntered && WorkdayProgress.RecordsFor(3).Count == 0, "开新局未清空");
                 Debug.Log("NINE PASS lines=" + lines);
                 EditorApplication.Exit(0);
@@ -78,12 +78,21 @@ public static class StageNinePlayCheck
                 {
                     CheckHome(day);
                     int target = 0;
-                    if (day == 1) target = 1;
-                    if (day == 3) target = 2;
+                    if (day == 1) target = 2;
+                    if (day == 3) target = 4;
                     if (purchases < target)
                     {
-                        Click("BuySupplyButton");
-                        purchases++;
+                        if (!GameObject.Find("FamilyShopModal")) Click("BuySupplyButton");
+                        else
+                        {
+                            Click(purchases % 2 == 0 ? "BuyFoodButton" : "BuyWaterButton");
+                            purchases++;
+                        }
+                        return;
+                    }
+                    if (GameObject.Find("FamilyShopModal"))
+                    {
+                        Click("CloseShopButton");
                         return;
                     }
                     int[] balances = { 0, 0, 7, 8 };
@@ -141,7 +150,7 @@ public static class StageNinePlayCheck
                     var preview = WorkdayProgress.Preview(records);
                     Require(WorkdayProgress.ConfirmedScore + preview.TotalScore == 21 && preview.Balance == 12, "末日累计分数或余额错误");
                     Require(sawFather && WorkdayProgress.ConfirmedScore == 17 && WorkdayProgress.Balance == 8 &&
-                        WorkdayProgress.Supplies == 1 && WorkdayProgress.IsHealthy && WorkdayProgress.HasLostHealth, "末日状态错误");
+                        WorkdayProgress.FoodStock == 1 && WorkdayProgress.WaterStock == 1 && WorkdayProgress.Hunger == 0 && WorkdayProgress.Thirst == 0 && WorkdayProgress.HasLostHealth, "末日状态错误");
                     if (!replayedFourth)
                     {
                         replayedFourth = true;
@@ -220,31 +229,27 @@ public static class StageNinePlayCheck
         Rect canvas = ((RectTransform)background.transform.parent).rect;
         Require(Mathf.Abs(shown.width / shown.height - source.width / source.height) < 0.002f &&
             shown.width >= canvas.width - 1 && shown.height >= canvas.height - 1, "家中背景拉伸或未铺满");
-        var summary = GameObject.Find("HomeSummary").GetComponent<TMPro.TMP_Text>();
         var balance = GameObject.Find("Balance").GetComponent<TMPro.TMP_Text>();
         int money = WorkdayProgress.Balance;
-        int stock = WorkdayProgress.Supplies;
         Require(balance.text.Contains(">" + money + "</size>"), "余额没有跟随购买刷新");
-        Require(ButtonNamed("BuySupplyButton").IsInteractable() == (money >= WorkdaySummary.SupplyPrice), "购买按钮状态错误");
-        Require(!summary.text.Contains("得分") && !summary.text.Contains("家人"), "家庭详情未收起");
-        if (purchases == 0) StageFiveEvidence.Capture("before" + day, "Logs/Nine", "NextDayButton");
-        Click("FamilyButton");
-        string health = WorkdayProgress.IsHealthy ? "家人健康" : "家人欠佳";
-        string need = stock == 0 ? "缺 1 份" : "库存 " + stock + " 份";
-        Require(summary.text.Contains(health) && summary.text.Contains(need), "家庭详情错误");
+        if (GameObject.Find("FamilyShopModal"))
+        {
+            Require(!ButtonNamed("NextDayButton").IsInteractable(), "商店打开时底层换日仍可选");
+            Require(ButtonNamed("BuyFoodButton").IsInteractable() == (money >= WorkdaySummary.FoodPrice), "食物购买按钮状态");
+            Require(ButtonNamed("BuyWaterButton").IsInteractable() == (money >= WorkdaySummary.WaterPrice), "水购买按钮状态");
+            Require(ButtonNamed("BuyMedicineButton").IsInteractable() == (money >= WorkdaySummary.MedicinePrice), "药品购买按钮状态");
+        }
+        else
+        {
+            Require(GameObject.Find("FoodStock").GetComponent<TMPro.TMP_Text>().text.Contains(WorkdayProgress.FoodStock + "份"), "食物库存显示");
+            Require(GameObject.Find("WaterStock").GetComponent<TMPro.TMP_Text>().text.Contains(WorkdayProgress.WaterStock + "份"), "水库存显示");
+            Require(GameObject.Find("MedicineStock").GetComponent<TMPro.TMP_Text>().text.Contains(WorkdayProgress.MedicineStock + "盒"), "药品库存显示");
+            if (purchases == 0) StageFiveEvidence.Capture("before" + day, "Logs/Nine", "NextDayButton");
+        }
         foreach (var label in UnityEngine.Object.FindObjectsOfType<TMPro.TMP_Text>())
         {
             label.ForceMeshUpdate();
             Require(!label.isTextOverflowing && !label.isTextTruncated, "家中文字溢出 " + label.text);
         }
-        var buyLabel = ButtonNamed("BuySupplyButton").GetComponentInChildren<TMPro.TMP_Text>();
-        Require(buyLabel.textInfo.lineCount == 1 && balance.textInfo.lineCount == 1, "价格、差额或余额换行");
-        if (money < WorkdaySummary.SupplyPrice)
-            Require(buyLabel.text.Contains($"还差{WorkdaySummary.SupplyPrice - money}元"), "购买差额错误");
-        Require(summary.textInfo.lineCount == 2, "家庭详情换行错误");
-        StageFiveEvidence.Capture($"family{day}-{purchases}", "Logs/Nine", "NextDayButton");
-        Click("FamilyButton");
-        Require(!summary.text.Contains("家人") && money == WorkdayProgress.Balance &&
-            stock == WorkdayProgress.Supplies, "查看家庭影响账目或库存");
     }
 }

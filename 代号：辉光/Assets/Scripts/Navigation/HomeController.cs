@@ -1,76 +1,87 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class HomeController : MonoBehaviour
 {
-    [SerializeField] private TMP_Text dateLabel;
-    [SerializeField] private TMP_Text summary;
-    [SerializeField] private TMP_Text balance;
-    [SerializeField] private Button family;
-    [SerializeField] private Button buy;
-    [SerializeField] private Button nextDay;
-
+    [SerializeField] private TMP_Text dateLabel; // 取得原场景的黑体字体，同时隐藏旧账本。
+    [SerializeField] private Texture paperTexture;
+    [SerializeField] private Texture pinTexture;
+    [SerializeField] private Texture portraitBoardTexture;
+    [SerializeField] private Texture landscapeBoardTexture;
+    [SerializeField, Range(0f, 1f)] private float illnessChance = .25f;
     [SerializeField, Range(1f, 2f)] private float homeSecondsBeforeAttack = 1.5f;
-    private bool isFamilyOpen;
+
+    private HomeLedgerView view;
+    private string displayDate;
+    private bool attackNight;
+    private int attackBalance;
+    private bool advancing;
+    private int lastPurchaseFrame = -1;
+
+    public bool IsShopOpen => view != null && view.IsShopOpen;
 
     private void Start()
     {
-        if (WorkdayProgress.AttackNightDate != null)
+        attackNight = WorkdayProgress.AttackNightDate != null;
+        string date = attackNight ? WorkdayProgress.AttackNightDate : WorkdayProgress.CompletedDate;
+        displayDate = date.Replace("-", ".") + " 夜";
+        attackBalance = WorkdayProgress.AttackNightBalance;
+
+        view = new HomeLedgerView((RectTransform)transform, dateLabel.font, paperTexture, pinTexture, portraitBoardTexture, landscapeBoardTexture);
+        dateLabel.transform.parent.gameObject.SetActive(false);
+
+        if (attackNight)
         {
-            dateLabel.text = WorkdayProgress.AttackNightDate.Replace("-", ".") + "  夜";
             Refresh();
             WorkdayProgress.ClearAttackNight();
-            // 保持按钮原来的外观，但不注册购买或换日操作。
+            // 原有夜间袭击仍正常演出，不发放本班工资、不采购、不换日。
             StartCoroutine(PlayAttackAfterArrival());
             return;
         }
-        dateLabel.text = WorkdayProgress.CompletedDate.Replace("-", ".") + "  夜";
-        family.onClick.AddListener(ToggleFamily);
-        buy.onClick.AddListener(Buy);
-        nextDay.onClick.AddListener(Continue);
+
+        WorkdayProgress.PrepareNight(illnessChance);
+        view.OpenShop.onClick.AddListener(OpenShop);
+        view.CloseShop.onClick.AddListener(CloseShop);
+        view.BuyButton(FamilySupply.Food).onClick.AddListener(() => Buy(FamilySupply.Food));
+        view.BuyButton(FamilySupply.Water).onClick.AddListener(() => Buy(FamilySupply.Water));
+        view.BuyButton(FamilySupply.Medicine).onClick.AddListener(() => Buy(FamilySupply.Medicine));
+        view.UseMedicine.onClick.AddListener(UseMedicine);
+        view.NextDay.onClick.AddListener(Continue);
         Refresh();
     }
 
-    // 查看和收起详情都只切换显示，换日时才会消耗物资。
-    private void ToggleFamily()
+    private void OpenShop()
     {
-        isFamilyOpen = !isFamilyOpen;
+        if (advancing || attackNight || IsShopOpen) return;
+        view.SetShopOpen(true);
         Refresh();
     }
 
-    private void Buy()
+    private void CloseShop()
     {
-        if (!nextDay.interactable) return;
-        WorkdayProgress.BuySupply();
+        if (!IsShopOpen || advancing || attackNight) return;
+        view.SetShopOpen(false);
+        Refresh();
+    }
+
+    private void Buy(FamilySupply supply)
+    {
+        if (!IsShopOpen || advancing || attackNight || lastPurchaseFrame == Time.frameCount) return;
+        // 一次有效点击只记一笔；余额不足时底层交易同样会拒绝。
+        if (WorkdayProgress.BuySupply(supply)) lastPurchaseFrame = Time.frameCount;
+        Refresh();
+    }
+
+    private void UseMedicine()
+    {
+        if (IsShopOpen || advancing || attackNight) return;
+        WorkdayProgress.UseMedicine();
         Refresh();
     }
 
     private void Refresh()
     {
-        int money = WorkdayProgress.Balance;
-        if (WorkdayProgress.AttackNightDate != null) money = WorkdayProgress.AttackNightBalance;
-        int price = WorkdaySummary.SupplyPrice;
-        balance.text = $"余额 <size=140%>{money}</size> 元";
-        buy.interactable = money >= price;
-        string label = $"购买物资  {price} 元/份";
-        if (!buy.interactable) label = $"{price}元/份  还差{price - money}元";
-        buy.GetComponentInChildren<TMP_Text>().text = label;
-
-        // 平时只提示今晚够不够。展开后可以结合昨晚的健康状态决定是否补货。
-        int stock = WorkdayProgress.Supplies;
-        string need = $"库存 {stock} 份    今晚够用";
-        if (stock == 0) need = "<color=#FFB38C>今晚还缺 1 份物资</color>";
-        TMP_Text familyLabel = family.GetComponentInChildren<TMP_Text>();
-        familyLabel.text = "查看家庭情况";
-        summary.text = need;
-        if (isFamilyOpen)
-        {
-            familyLabel.text = "收起家庭情况";
-            string health = "健康";
-            if (!WorkdayProgress.IsHealthy) health = "欠佳";
-            summary.text = $"家人{health}    每晚消耗 1 份\n{need}";
-        }
+        view.Refresh(displayDate, attackNight ? attackBalance : WorkdayProgress.Balance, !advancing && !attackNight);
     }
 
     private System.Collections.IEnumerator PlayAttackAfterArrival()
@@ -78,21 +89,21 @@ public class HomeController : MonoBehaviour
         // 过场黑幕完全退去之后才开始计时，快进不会缩短家中画面。
         while (StoryTransition.Current != null) yield return null;
         if (!FastMode.Enabled) yield return new WaitForSecondsRealtime(homeSecondsBeforeAttack);
-        AttackSequence.PlayAtHome(nextDay);
+        AttackSequence.PlayAtHome(view.NextDay);
     }
 
     private void Continue()
     {
-        if (!nextDay.interactable) return;
-        nextDay.interactable = false;
-        WorkdayProgress.StartNextDay();
+        // 商店打开时只能通过右上角×关闭，不允许底层换日穿透。
+        if (IsShopOpen || advancing || attackNight) return;
+        advancing = true;
+        Refresh();
+        if (!WorkdayProgress.StartNextDay())
+        {
+            advancing = false;
+            Refresh();
+            return;
+        }
         StoryTransition.Play(true, "CheckPoint");
-    }
-
-    private void OnDestroy()
-    {
-        family.onClick.RemoveListener(ToggleFamily);
-        buy.onClick.RemoveListener(Buy);
-        nextDay.onClick.RemoveListener(Continue);
     }
 }

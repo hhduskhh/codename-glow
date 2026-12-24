@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class WorkdayController : MonoBehaviour
 {
-    private enum WorkdayState { Tutorial, Story, Working, Closing, Auditing, Settled }
+    private enum WorkdayState { Tutorial, Paused, Working, Closing, Auditing, Settled }
 
     [SerializeField] private WorkdayData workday;
     [SerializeField] private VisitorSpawner spawner;
@@ -31,7 +31,7 @@ public class WorkdayController : MonoBehaviour
 
     private WorkdayState state;
     private float endTime;
-    // 暂停时保存剩余秒数，剧情结束后按原进度继续。
+    // 暂停时保存剩余秒数，下次进入正式核验时按原进度继续。
     private float pausedSecondsLeft;
     private int lastMinute;
 
@@ -97,28 +97,48 @@ public class WorkdayController : MonoBehaviour
         spawner.StartDay(workday);
         visitorCounter.ShowRemaining(spawner.Count);
         pausedSecondsLeft = Mathf.Max(1f, workday.durationSeconds);
-        state = WorkdayState.Story;
+        state = WorkdayState.Paused;
         CallNextVisitor();
     }
 
-    private void SetStoryPaused(bool isStory)
+    private void SetClockPaused(bool paused)
     {
         // 只暂停工作日计时，不冻结对话、拖证件和离场协程。
-        if (isStory && state == WorkdayState.Working)
+        if (paused && state == WorkdayState.Working)
         {
             pausedSecondsLeft = endTime - Time.unscaledTime;
-            state = WorkdayState.Story;
+            state = WorkdayState.Paused;
         }
-        else if (!isStory && state == WorkdayState.Story)
+        else if (!paused && state == WorkdayState.Paused)
         {
             endTime = Time.unscaledTime + pausedSecondsLeft;
             state = WorkdayState.Working;
         }
     }
 
+    // 玩家主动检视时立即暂停当前剩余秒数；若已到收班时间不再打开检视。
+    public bool TryPauseForBadgeInspection()
+    {
+        if (changingScene || !inspection.CanInspectBadge ||
+            (state != WorkdayState.Working && state != WorkdayState.Paused)) return false;
+        if (state == WorkdayState.Working && Time.unscaledTime >= endTime) return false;
+        SetClockPaused(true);
+        return true;
+    }
+
     private void Update()
     {
-        if (inspection.IsDead || state != WorkdayState.Working) return;
+        if (inspection.IsDead || (state != WorkdayState.Working && state != WorkdayState.Paused)) return;
+        // 先处理到点收班，不能因为正好提交处置而延后已达到的截止时间。
+        if (state == WorkdayState.Working && Time.unscaledTime >= endTime)
+        {
+            BeginClosing();
+            return;
+        }
+
+        // 普通与剧情访客同一规则：只有正式处置按钮开放的核验阶段走时。
+        SetClockPaused(!inspection.IsDecisionReady);
+        if (state != WorkdayState.Working) return;
         float remaining = endTime - Time.unscaledTime;
         if (remaining <= 0f)
         {
@@ -155,11 +175,10 @@ public class WorkdayController : MonoBehaviour
         }
 
         if (inspection.HasVisitor) return;
-        if (state != WorkdayState.Story && state != WorkdayState.Working) return;
+        if (state != WorkdayState.Paused && state != WorkdayState.Working) return;
+        // 窗口空闲和下一位的开场对白都不计时。
+        SetClockPaused(true);
         bool hasNext = spawner.TryGetNextVisitor(out VisitorData visitor);
-        // 同一位剧情访客从入场到离开都停表。名单用完后仍可正常等到下班。
-        bool isStory = hasNext && !string.IsNullOrEmpty(visitor.storyGroup);
-        SetStoryPaused(isStory);
         if (!hasNext)
         {
             if (settleWhenQueueEmptyForTesting) SettleWorkday();
@@ -233,7 +252,9 @@ public class WorkdayController : MonoBehaviour
 
     private void WaitForClosing()
     {
-        if (state == WorkdayState.Working && !inspection.HasVisitor && waitForClosing.gameObject.activeSelf)
+        // 名单用完时没有可处置的访客，钟表暂停，但仍可以主动结束本班。
+        if ((state == WorkdayState.Working || state == WorkdayState.Paused) &&
+            !inspection.HasVisitor && !inspection.IsBadgePreviewBusy && waitForClosing.gameObject.activeSelf)
             BeginClosing();
     }
 
@@ -254,7 +275,14 @@ public class WorkdayController : MonoBehaviour
     private void ReturnToMenu()
     {
         if (!CanLeave()) return;
+        int finishedDay = WorkdayProgress.DayNumber;
         WorkdayProgress.NewGame();
+        if (isLastDay)
+        {
+            // 最后一班没有回家按钮。从结算返回时先读当晚后记，读完再进菜单。
+            StoryTransition.Play(false, "MainMenu", finishedDay);
+            return;
+        }
         SceneManager.LoadScene("MainMenu");
     }
 

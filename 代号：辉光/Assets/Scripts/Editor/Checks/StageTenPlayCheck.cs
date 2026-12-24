@@ -16,7 +16,7 @@ public static class StageTenPlayCheck
 {
     private const string ModeKey = "Glow.StageTenCheck";
     private const string Evidence = "Logs/Ten";
-    private static readonly int[] Counts = { 0, 3, 8, 7, 8, 7, 8 };
+    private static readonly int[] Counts = { 0, 3, 11, 9, 10, 9, 13 };
     private static readonly string[] Samples = { "身份证格式示意", "入境许可证格式示意", "运货许可证", "检疫认证", "持械许可证" };
     private static readonly int[] rounds = new int[7];
     private static readonly HashSet<VisitorData> inspected = new HashSet<VisitorData>();
@@ -413,10 +413,8 @@ public static class StageTenPlayCheck
             Require(ReadClock() == "18:00", "到点后没有停在 18:00");
             // 提前收班只保留到最后一名固定剧情访客，第四天第 6 至 8 位不用补办。
             int count = 1;
-            if (day == 2) count = 5;
-            if (day == 4) count = 5;
-            if (day == 5) count = 2;
-            if (day == 3) count = Counts[day];
+            if (day == 2) count = 7;
+            if (day >= 3) count = 8;
             Require(result.Count == count, "到点后漏办固定剧情或多叫了普通访客");
             Require(ZeroOnCounter(), "到点收班后仍显示有人待办");
         }
@@ -431,16 +429,16 @@ public static class StageTenPlayCheck
         if (mode == 1)
         {
             if (day == 3 && rounds[day] == 0)
-                Require(result.TotalScore == 6 && !WorkdayProgress.MotherEntered && WorkdayProgress.DaughterEntered,
+                Require(result.TotalScore == 8 && !WorkdayProgress.MotherEntered && WorkdayProgress.DaughterEntered,
                     "第一轮拒绝母亲时已有剧情被污染");
             if (day == 4) Require(WorkdayProgress.MotherEntered && fatherLines > 0, "未听到母女进城的对白");
             if (day == 5 && rounds[day] == 0)
-                Require(result.TotalScore == 1 && result.Incorrect == 3, "漏扫的三笔没有各扣一分");
+                Require(result.TotalScore == 3 && result.Incorrect == 3, "漏扫的三笔没有各扣一分");
             if (day == 6)
             {
                 int round = rounds[day];
                 Require((audits > 0) == (round > 0), "抽查出场与抽签不符");
-                Require(result.TotalScore == (round == 2 ? 6 : 8) &&
+                Require(result.TotalScore == (round == 2 ? 10 : 12) &&
                     result.AuditPenalty == (round == 2 ? 1 : 0), "终章问责算错分");
                 if (round > 0) Require(records[auditedIndex].isCorrect == (round == 1), "抽查的不是预期记录");
             }
@@ -483,7 +481,7 @@ public static class StageTenPlayCheck
         }
         if (scene != "CheckPoint" || day != 1) return;
         Require(WorkdayProgress.ConfirmedScore == 0 && WorkdayProgress.Balance == 0 &&
-            WorkdayProgress.Supplies == 0 && !WorkdayProgress.DaughterEntered && !WorkdayProgress.MotherEntered,
+            WorkdayProgress.FoodStock == 0 && WorkdayProgress.WaterStock == 0 && WorkdayProgress.MedicineStock == 0 && !WorkdayProgress.DaughterEntered && !WorkdayProgress.MotherEntered,
             "新局残留前一局的钱、物资、分数或剧情");
         Debug.Log($"TEN PLAY PASS mode={SessionState.GetInt(ModeKey, 0)} visitors={visitors} dialogue={lines}");
         EditorApplication.Exit(0);

@@ -17,6 +17,7 @@ public class DocumentView : MonoBehaviour
     [SerializeField] private RawImage paper;
     [SerializeField] private RawImage strip;
     [SerializeField] private TMP_Text sealCaption;
+    private RawImage[] inkMarks;
 
     // 按实际证件类型换色，槽位可以复用，不能靠上一次的标题判断。
     private void SetPrintStyle(bool isPermit)
@@ -33,12 +34,13 @@ public class DocumentView : MonoBehaviour
         {
             paper.color = new Color32(245, 255, 249, 255);
             strip.color = new Color32(35, 72, 65, 255);
-            sealCaption.text = "核验章";
+            sealCaption.text = "";
         }
     }
 
     public void ShowDocument(DocumentData data)
     {
+        HideInkMarks();
         if (data == null)
         {
             ClearDisplay();
@@ -63,6 +65,55 @@ public class DocumentView : MonoBehaviour
         SetText(stampIdText, data.stampId);
         SetImage(photoImage, data.photo);
         SetImage(stampImage, data.stamp);
+        if (data.inkObscured) ShowInkMarks();
+    }
+
+    private void ShowInkMarks()
+    {
+        // 被覆盖的印刷值保持在数据里，但玩家只能看到真实墨迹，不会透过墨迹读出原值。
+        SetText(nameText, "姓名：");
+        SetText(numberText, "编号：");
+        SetText(validUntilText, "有效期至：");
+        if (inkMarks == null)
+        {
+            Texture2D ink = Resources.Load<Texture2D>("DocumentInkSmear");
+            if (ink == null)
+            {
+                SetText(numberText, "编号：墨迹覆盖");
+                return;
+            }
+            inkMarks = new[]
+            {
+                CreateInkMark(nameText, ink, -4f, false, .27f),
+                CreateInkMark(numberText, ink, 3f, true, .27f),
+                CreateInkMark(validUntilText, ink, -2f, false, .37f)
+            };
+        }
+        foreach (RawImage mark in inkMarks) if (mark != null) mark.gameObject.SetActive(true);
+    }
+
+    private static RawImage CreateInkMark(TMP_Text field, Texture2D ink, float angle, bool mirror, float left)
+    {
+        if (field == null) return null;
+        RawImage mark = new GameObject("DocumentInkMark", typeof(RawImage)).GetComponent<RawImage>();
+        mark.texture = ink;
+        mark.raycastTarget = false;
+        RectTransform rect = mark.rectTransform;
+        rect.SetParent(field.rectTransform, false);
+        rect.anchorMin = new Vector2(left, -.05f);
+        rect.anchorMax = new Vector2(.97f, 1.05f);
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        rect.localEulerAngles = new Vector3(0f, 0f, angle);
+        // 保留墨迹透明晕染，去掉原素材外围较大的透明空白。
+        float x = 155f / 1774f, y = 135f / 887f, w = 1436f / 1774f, h = 542f / 887f;
+        mark.uvRect = mirror ? new Rect(x + w, y, -w, h) : new Rect(x, y, w, h);
+        return mark;
+    }
+
+    private void HideInkMarks()
+    {
+        if (inkMarks == null) return;
+        foreach (RawImage mark in inkMarks) if (mark != null) mark.gameObject.SetActive(false);
     }
 
     private void ShowSpecialPermit(DocumentData data)
@@ -192,6 +243,7 @@ public class DocumentView : MonoBehaviour
     // 清除旧内容，避免缺证件时残留上一位访客的信息。
     public void ClearDisplay()
     {
+        HideInkMarks();
         SetText(typeText, "");
         SetText(nameText, "");
         SetText(numberText, "");

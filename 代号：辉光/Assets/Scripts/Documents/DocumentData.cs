@@ -12,6 +12,8 @@ public class DocumentData : ScriptableObject
     public string settlement;
     public string permittedDistrict;
     public bool isAltered;
+    // 仅默?墨?的身份证使用，真实文字被墨水遮挡，不伪造其他字段。
+    public bool inkObscured;
     public Sprite photo;
     [Tooltip("游戏日期，使用 yyyy-MM-dd，例如 2745-12-31。")]
     public string validUntil;

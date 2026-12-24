@@ -27,7 +27,8 @@ public static class StageTenProperties
     private static void CheckCouple()
     {
         var fourth = AssetDatabase.LoadAssetAtPath<WorkdayData>(Days + "DayFour.asset");
-        var male = AssetDatabase.LoadAssetAtPath<WorkdayData>(ProjectPaths.DayTwo).caseLibrary.storyVisits[3];
+        var male = Array.Find(AssetDatabase.LoadAssetAtPath<WorkdayData>(ProjectPaths.DayTwo).caseLibrary.storyVisits,
+            visit => visit.group == "Couple_Male");
         var female = fourth.nextWorkday.caseLibrary.storyVisits[0];
         var decisions = new[] { InspectionDecision.Approve, InspectionDecision.Reject, InspectionDecision.Report };
         foreach (InspectionDecision first in decisions)
@@ -68,7 +69,7 @@ public static class StageTenProperties
         WorkdayData first = AssetDatabase.LoadAssetAtPath<WorkdayData>(ProjectPaths.DayOne);
         WorkdayData day = first;
         WorkdayData last = null;
-        int[] counts = { 3, 8, 7, 8, 7, 8 };
+        int[] counts = { 3, 11, 9, 10, 9, 13 };
         var allIssues = new HashSet<InspectionReason>();
         int visitors = 0;
         for (int number = 1; number <= counts.Length; number++)
@@ -96,14 +97,17 @@ public static class StageTenProperties
                         Require(visitor.identityCard.settlement == visitor.settlement, "身份证居住地与本人不一致");
                     if (local) Require(visitor.entryPermit == null, "本地居民多发了入境许可证");
                     else if (visitor.entryPermit == null)
-                        Require(visitor.identityCard == null || (!string.IsNullOrEmpty(visitor.testDescription) && visitor.testDescription.Contains("MissingPermit")),
+                        Require(visitor.identityCard == null || visitor.storyGroup == "V4" || (!string.IsNullOrEmpty(visitor.testDescription) && visitor.testDescription.Contains("MissingPermit")),
                             "普通外地证件漏发许可证");
 
                     if (!string.IsNullOrEmpty(visitor.storyGroup))
                     {
                         // 奶大蛙和秋巳来自北岸。
                         string home = rules.localSettlement;
-                        if (visitor.storyGroup == "Frog" || visitor.storyGroup == "Faker_Relative" || visitor.storyGroup == "WM") home = day.caseLibrary.outsideSettlement;
+                        if (visitor.storyGroup == "Frog" || visitor.storyGroup == "Faker_Relative" || visitor.storyGroup == "WM" ||
+                            visitor.storyGroup == "V1" || visitor.storyGroup == "V2" || visitor.storyGroup == "V3" ||
+                            visitor.storyGroup == "V4" || visitor.storyGroup == "V5" ||
+                            (visitor.storyGroup.Length == 3 && visitor.storyGroup.StartsWith("Lo"))) home = day.caseLibrary.outsideSettlement;
                         Require(visitor.settlement == home, "已有剧情角色居住地变化 " + visitor.storyGroup);
                     }
                     else if (!local)
@@ -116,6 +120,7 @@ public static class StageTenProperties
                     InspectionResult answer = InspectionEvaluator.Evaluate(visitor, rules);
                     if (visitor.storyGroup == "Couple_Male")
                         Require(answer.ExpectedDecision == InspectionDecision.Approve, "云溪氓是证件合规的正常人，应当放行");
+                    CheckNewStoryVisitor(visitor, answer, number);
                     Require(answer.shouldReport == visitor.isImpostor, "伪人处置受证件状态影响");
                     Require(answer.needsInfraredScan == (number >= 5 && visitor.itemVisibility == ItemVisibility.Hidden),
                         "夹层检查规则应用在错误的访客或日期");
@@ -135,19 +140,28 @@ public static class StageTenProperties
                     allIssues.Add(answer.firstReason);
                 }
                 if (number == 4 || number == 5)
-                    Require(validFreight == (number == 4 ? 2 : 1) && quarantineErrors == 1, "缺少合规货运或独立检疫异常");
+                    Require(validFreight == 2 && quarantineErrors == 1, "缺少合规货运或独立检疫异常");
+                if (number == 2)
+                    Require(roster[0].storyGroup == "Girl" && roster[1].storyGroup == "Ta" &&
+                        roster[2].storyGroup == "LoliFaker" && roster[3].storyGroup == "V1" &&
+                        roster[4].storyGroup == "Couple_Male" && roster[5].storyGroup == "GG" && roster[6].storyGroup == "Lo1", "第二天新排班错误");
                 if (number == 3)
                     Require(roster[1].storyGroup == "Tb" && roster[2].storyGroup == "Family_Mother" &&
-                        roster[5].storyGroup == "Faker_Father" && roster[6].storyGroup == "Frog", "第三天剧情顺序改变");
+                        roster[3].storyGroup == "V2" && roster[5].storyGroup == "Faker_Father" && roster[6].storyGroup == "Frog" &&
+                        roster[7].storyGroup == "Lo2", "第三天剧情顺序改变");
+                if (number == 6)
+                    Require(roster[1].storyGroup == "Pa" && roster[1].visitorName == "帕西安" && !roster[1].isImpostor
+                        && InspectionEvaluator.Evaluate(roster[1], rules).documentsValid && roster[3].storyGroup == "GMprgm" &&
+                        roster[4].storyGroup == "V5" && roster[6].storyGroup == "Lo5" && roster[7].storyGroup == "GMcpwt", "第六天排班或帕西安身份有误");
                 if (number == 5)
-                    Require(roster[1].storyGroup == "Couple_Female" && roster[1].isImpostor, "江浣娟排班错误");
+                    Require(roster[1].storyGroup == "Couple_Female" && roster[1].isImpostor && roster[2].storyGroup == "V4" && roster[7].storyGroup == "Lo4", "第五天排班错误");
                 if (number == 4)
                     Require(roster[1].storyGroup == "WM" && !roster[1].isImpostor &&
                             roster[2].storyGroup == "Family_Father" && roster[3].storyGroup == "Tc" &&
                             roster[4].storyGroup == "Faker_Relative" && roster[4].cargoPermit == null &&
                             roster[4].quarantineCertificate == null && roster[4].isImpostor &&
-                            string.IsNullOrEmpty(roster[5].storyGroup) && string.IsNullOrEmpty(roster[6].storyGroup) &&
-                            string.IsNullOrEmpty(roster[7].storyGroup), "第四天剧情顺序改变");
+                            roster[5].storyGroup == "V3" && string.IsNullOrEmpty(roster[6].storyGroup) && roster[7].storyGroup == "Lo3" &&
+                            string.IsNullOrEmpty(roster[8].storyGroup) && string.IsNullOrEmpty(roster[9].storyGroup), "第四天剧情顺序改变");
             }
             if (number >= 2) Require(north > 0 && west > 0, "普通外地访客未覆盖两个聚居地");
             Debug.Log("RESIDENCE day=" + number + " north=" + north + " west=" + west);
@@ -163,6 +177,43 @@ public static class StageTenProperties
             Require(allIssues.Contains(issue), "随机名单没有覆盖 " + issue);
         Debug.Log("TEN PROPERTY roster=768 visitors=" + visitors + " days=6");
         return last;
+    }
+
+    // 具名角色只出现在NPC表固定名次，不污染普通外貌和判断。
+    private static void CheckNewStoryVisitor(VisitorData visitor, InspectionResult answer, int day)
+    {
+        string role = visitor.storyGroup;
+        if (string.IsNullOrEmpty(role))
+        {
+            Require(!visitor.frontPortrait.name.StartsWith("LavenderHairGirl") && !visitor.frontPortrait.name.StartsWith("RedHairMan") &&
+                !visitor.frontPortrait.name.StartsWith("BrownHairWoman") && (day == 1 || visitor.frontPortrait.name != "WhiteSuitMan"), "具名角色进入了随机外貌池");
+            return;
+        }
+        bool art = role == "V1" || role == "V2" || role == "V3" || role == "V4" || role == "V5";
+        bool lorn = role.Length == 3 && role.StartsWith("Lo");
+        if (!art && !lorn && role != "GG" && role != "GMprgm" && role != "GMcpwt") return;
+        string stem = lorn ? "WhiteSuitMan" : art ? "BrownHairWoman" : role == "GG" ? "LavenderHairGirl" : role == "GMprgm" ? "PinkRibbonGirl" : "RedHairMan";
+        Require(visitor.frontPortrait.name.StartsWith(stem) && visitor.appearance.name.StartsWith(stem) &&
+            visitor.appearance.name.EndsWith("IdentityPhoto") && visitor.backPlaceholder.name == stem + "Back" &&
+            visitor.identityCard.photo == visitor.appearance && (visitor.entryPermit == null || visitor.entryPermit.photo == visitor.appearance), "新剧情立绘/证件照/背面引用有误 " + role);
+        string name = lorn ? "洛恩" : art ? "柯皖沁" : role == "GG" ? "高松灯" : role == "GMprgm" ? "木更" : "默?墨?";
+        Require(visitor.visitorName == name && visitor.isImpostor == (role == "V2"), "新角色姓名或真实身份错误 " + role);
+        var expected = role == "V2" ? InspectionDecision.Report : role == "V4" || role == "GMcpwt" || role == "Lo3" ? InspectionDecision.Reject : InspectionDecision.Approve;
+        Require(answer.ExpectedDecision == expected, "新角色判定错误 " + role);
+        if (role == "V4") Require(visitor.entryPermit == null && answer.firstReason == InspectionReason.MissingPermit, "柯第五天缺许可未体现");
+        if (role == "GMcpwt") Require(visitor.identityCard.inkObscured && answer.firstReason == InspectionReason.InkObscured && answer.reasons.Count == 1, "默的墨迹证件错误");
+        if (lorn)
+        {
+            Require(visitor.entryPermit != null && visitor.infraredPlaceholder != null, "洛恩外地证件或红外剪影缺失");
+            Require((visitor.cargoPermit != null) == (day >= 3 && role != "Lo3"), "洛恩货运证在错误的日期出现");
+            Require((visitor.quarantineCertificate != null) == (day >= 4), "洛恩检疫证在错误的日期出现");
+            if (role == "Lo3") Require(answer.firstReason == InspectionReason.MissingCargo && answer.reasons.Count == 1, "洛恩第三次只应缺货运许可证");
+        }
+        foreach (InspectionDecision choice in Enum.GetValues(typeof(InspectionDecision)))
+        {
+            bool attack = role == "V2" && choice != InspectionDecision.Report || role == "GMprgm" && choice == InspectionDecision.Reject;
+            Require(visitor.storyVisit.AttacksImmediately(choice) == attack && !visitor.storyVisit.AttacksAtHome(choice), "新剧情袭击条件错误 " + role + " " + choice);
+        }
     }
 
     // 只在临时副本上切换居住地，不修改正式剧情资源。

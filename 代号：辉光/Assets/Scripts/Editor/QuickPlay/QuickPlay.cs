@@ -144,17 +144,19 @@ internal static class QuickPlay
         if (scene == "Home")
         {
             Status = "在家中，点击「开始下一天」。";
-            if (automatic && WorkdayProgress.Supplies == 0 && PlayCheckTools.ButtonNamed("BuySupplyButton").IsInteractable())
-            {
-                Click("BuySupplyButton", "买今晚的物资");
-                return;
-            }
-            if (automatic) Click("NextDayButton", "开始第 " + (WorkdayProgress.DayNumber + 1) + " 天");
+            if (automatic) AdvanceHome();
             return;
         }
         if (scene != "CheckPoint")
         {
             Stop("当前场景不支持快速试玩。");
+            return;
+        }
+        MilkFrogBadgeView badge = UnityEngine.Object.FindObjectOfType<MilkFrogBadgeView>();
+        if (badge != null && badge.IsBusy)
+        {
+            Status = badge.IsPreviewOpen ? "点击徽章周围空白处收起" : "等待奶蛙徽章动画";
+            if (automatic && badge.IsPreviewOpen) DismissMilkFrogBadge();
             return;
         }
         if (GameObject.Find("SettlementPanel"))
@@ -219,6 +221,54 @@ internal static class QuickPlay
                 Stop("遇到新的教学操作，请手动完成。");
                 break;
         }
+    }
+
+    // 自动试玩仍走实际按钮：打开商店逐件补货，合适时用药，关闭商店后换日。
+    internal static void AdvanceHome()
+    {
+        if (GameObject.Find("FamilyShopModal"))
+        {
+            if (WorkdayProgress.WaterStock == 0 && PlayCheckTools.ButtonNamed("BuyWaterButton").IsInteractable())
+                Click("BuyWaterButton", "买今晚的水");
+            else if (WorkdayProgress.FoodStock == 0 && PlayCheckTools.ButtonNamed("BuyFoodButton").IsInteractable())
+                Click("BuyFoodButton", "买今晚的食物");
+            else if (WorkdayProgress.IsSick && WorkdayProgress.MedicineStock == 0 && PlayCheckTools.ButtonNamed("BuyMedicineButton").IsInteractable())
+                Click("BuyMedicineButton", "购买药品");
+            else Click("CloseShopButton", "关闭商店");
+            return;
+        }
+        if (!PlayCheckTools.ButtonNamed("NextDayButton").IsInteractable()) return;
+        if (WorkdayProgress.IsSick && WorkdayProgress.MedicineStock > 0)
+        {
+            Click("UseMedicineButton", "给家人用药");
+            return;
+        }
+        int money = WorkdayProgress.Balance;
+        bool need = (WorkdayProgress.WaterStock == 0 && money >= WorkdaySummary.WaterPrice) ||
+                    (WorkdayProgress.FoodStock == 0 && money >= WorkdaySummary.FoodPrice) ||
+                    (WorkdayProgress.IsSick && WorkdayProgress.MedicineStock == 0 && money >= WorkdaySummary.MedicinePrice);
+        if (need) Click("BuySupplyButton", "打开物资商店");
+        else Click("NextDayButton", "开始第 " + (WorkdayProgress.DayNumber + 1) + " 天");
+    }
+
+    // 检视遮罩中心是物品本身。自动测试玩家真正点击左侧空白，不直接调用业务逻辑。
+    internal static void DismissMilkFrogBadge()
+    {
+        var overlay = GameObject.Find("MilkFrogBadgePreview");
+        var button = overlay.GetComponent<UnityEngine.UI.Button>();
+        PlayCheckTools.Require(button.IsInteractable(), "徽章检视尚未完成");
+        Canvas.ForceUpdateCanvases();
+        var rect = (RectTransform)overlay.transform;
+        var local = new Vector2(rect.rect.xMin + rect.rect.width * 0.12f, rect.rect.center.y);
+        var pointer = new PointerEventData(EventSystem.current)
+        {
+            position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(local)),
+            button = PointerEventData.InputButton.Left
+        };
+        var hits = new System.Collections.Generic.List<RaycastResult>();
+        EventSystem.current.RaycastAll(pointer, hits);
+        PlayCheckTools.Require(hits.Count > 0 && hits[0].gameObject == overlay, "徽章遮罩空白处被遮挡");
+        ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
     }
 
     private static void Click(string button, string status)

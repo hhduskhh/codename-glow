@@ -22,12 +22,13 @@ public static class StageFiveEvidence
         RenderTexture previous = RenderTexture.active;
         Texture2D pixels = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
         float scale = canvas.scaleFactor;
+        bool scalerWasEnabled = scaler != null && scaler.enabled;
         try
         {
             camera.targetTexture = target;
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
             canvas.worldCamera = camera;
-            scaler.enabled = false;
+            if (scaler != null) scaler.enabled = false;
             canvas.scaleFactor = 1;
             Canvas.ForceUpdateCanvases();
             camera.Render();
@@ -43,7 +44,7 @@ public static class StageFiveEvidence
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.worldCamera = null;
             canvas.scaleFactor = scale;
-            scaler.enabled = true;
+            if (scaler != null) scaler.enabled = scalerWasEnabled;
             camera.targetTexture = null;
             RenderTexture.ReleaseTemporary(target);
             Object.Destroy(pixels);

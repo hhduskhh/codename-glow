@@ -117,6 +117,9 @@ public static class VisitorDocuments
             case InspectionReason.MissingQuarantine:
             case InspectionReason.MissingArms:
                 break;
+            case InspectionReason.InkObscured:
+                card.inkObscured = true;
+                break;
             case InspectionReason.Expired:
                 card.validUntil = expired;
                 break;

@@ -12,7 +12,8 @@ public enum InspectionReason
     PermitStamp = 18, CardType = 19, CardDate = 20, PermitType = 21,
     MissingCargo = 22, CargoHolder, CargoContents, CargoQuantity, CargoDate, CargoStamp,
     MissingQuarantine, QuarantineHolder, QuarantineNumber, QuarantineStatus, QuarantineDate, QuarantineStamp,
-    MissingArms, ArmsHolder, ArmsItem, ArmsRestriction, ArmsStamp, SpecialPermitType, ForgedFreightSet
+    MissingArms, ArmsHolder, ArmsItem, ArmsRestriction, ArmsStamp, SpecialPermitType, ForgedFreightSet,
+    InkObscured
 }
 
 // 只保存本次标准答案，不操作场景和按钮。
@@ -83,6 +84,7 @@ public static class InspectionEvaluator
         DateTime currentDate, InspectionResult result)
     {
         if (card.documentType != DocumentType.IdentityCard) result.AddReason(InspectionReason.CardType, "未提交正确类型的身份证。");
+        if (card.inkObscured) result.AddReason(InspectionReason.InkObscured, "身份证文字被墨迹覆盖，无法核验。");
         if (string.IsNullOrWhiteSpace(card.personName))
             result.AddReason(InspectionReason.MissingName, "身份证缺少姓名。");
         else if (card.personName != visitor.visitorName)

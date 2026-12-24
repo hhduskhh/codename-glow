@@ -20,6 +20,7 @@ public class DialogueTrigger : MonoBehaviour
     private InspectionReason reason;
     private Action presentDocuments;
     private Action readyToDecide;
+    private Action suspendForToolDialogue;
     private Action finished;
 
     private void OnEnable()
@@ -64,13 +65,22 @@ public class DialogueTrigger : MonoBehaviour
     {
         if (toolGroup == null || dialogue.CurrentLine == null || !dialogue.CurrentLine.isPause) return;
 
-        // 已在等待处置，只替换当前提示，不能再次触发递证或开启处置按钮。
+        // 新剧情的红外反应有专属表情/多句对白，暂时锁定处置，最后一句再恢复核验。
+        if (storyGroup == "GMprgm" || storyGroup == "GMcpwt")
+        {
+            string group = toolGroup;
+            toolGroup = null; // 先消耗触发标记，反复按红外不能重播。
+            suspendForToolDialogue?.Invoke();
+            dialogue.Play(database.FindLines(group), visitorName, GroupEnded, group, allowDocumentOffer: false);
+            return;
+        }
+        // 旧剧情仍然只替换原有核验提示，不改变其逻辑。
         dialogue.ShowInspectionHint(database.FindLines(toolGroup)[0]);
         toolGroup = null;
     }
 
     public void PlayOpening(VisitorData visitor, string group, bool hasDocuments,
-        Action showDocuments, Action ready, Action completed)
+        Action showDocuments, Action ready, Action completed, Action suspendToolDialogue = null)
     {
         visitorName = visitor.visitorName;
         toolGroup = null;
@@ -79,6 +89,7 @@ public class DialogueTrigger : MonoBehaviour
         submittedDocuments = hasDocuments;
         presentDocuments = showDocuments;
         readyToDecide = ready;
+        suspendForToolDialogue = suspendToolDialogue;
         finished = completed;
         reason = InspectionReason.None;
         string fallbackGroup = null;
@@ -103,6 +114,12 @@ public class DialogueTrigger : MonoBehaviour
             case "LoliFaker":
                 toolGroup = "LFEID";
                 return "LF";
+            case "GMprgm":
+                toolGroup = "GMprgmEID";
+                return role;
+            case "GMcpwt":
+                toolGroup = "GMcpwtEID";
+                return role;
             case "Family_Mother":
                 if (WorkdayProgress.DaughterEntered) return "FmDA";
                 return "FmDN";
@@ -178,6 +195,7 @@ public class DialogueTrigger : MonoBehaviour
             lines.Add(SupervisorLine(reasonText + "。", lines.Count + 1, DialogueOccasion.Audit));
         }
         string verdict = "这笔处理正确，分数照常。";
+        if (record.IsPolicyChoice) verdict = "这笔是通缉令处置，不按异常误判扣分。";
         if (!record.isCorrect) verdict = "这笔处理有误，抽查额外扣 " + record.AuditPenalty + " 分。";
         DialogueLine last = SupervisorLine(verdict, lines.Count + 1, DialogueOccasion.Audit);
         last.nextGroup = "END";
@@ -201,7 +219,8 @@ public class DialogueTrigger : MonoBehaviour
         {
             readyToDecide();
             // 玩家可能在认亲过程中提前打开红外，等对话暂停再补上包裹线索。
-            if (storyGroup == "FR" && monitor.HasScannedVisitor) ShowToolHint();
+            if ((storyGroup == "FR" || storyGroup == "GMprgm" || storyGroup == "GMcpwt") &&
+                monitor.HasScannedVisitor) ShowToolHint();
             return;
         }
         if (line.nextGroup == "END")
@@ -238,7 +257,9 @@ public class DialogueTrigger : MonoBehaviour
 
         if (decision == InspectionDecision.Report)
         {
-            if (storyGroup == "LF") PlayGroup("LFFEID");
+            if (storyGroup == "Pa") PlayGroup("PaJE");
+            else if (storyGroup == "GMcpwt" || storyGroup == "V2") PlayGroup(storyGroup + "JE");
+            else if (storyGroup == "LF") PlayGroup("LFFEID");
             else if (storyGroup == "FfFMADA" || storyGroup == "FfFN") PlayGroup("FfFEID");
             else if (storyGroup == "MF") PlayGroup("FrogReport", "Report");
             else if (storyGroup == "Fd") PlayGroup("GirlReport", "Report");

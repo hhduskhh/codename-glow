@@ -23,8 +23,16 @@ public static class FastModePlayCheck
     private static VisitorData seenVisitor;
     private static bool forcedFailure, sawRestart, sawMerchant, clickedDecision, permitPage;
     private static int ledgerBefore;
-    private static readonly int[] Counts = {0, 3, 8, 7, 8, 7, 8};
+    private static readonly int[] Counts = {0, 3, 11, 9, 10, 9, 13};
     static FastModePlayCheck() { EditorApplication.update += Tick; }
+
+    private static bool SuppressStillEvidence => SessionState.GetBool("Glow.FastModeSuppressStillEvidence",false);
+
+    public static void RunWithoutScreenshots()
+    {
+        SessionState.SetBool("Glow.FastModeSuppressStillEvidence",true);
+        Run();
+    }
 
     public static void Run()
     {
@@ -57,10 +65,10 @@ public static class FastModePlayCheck
             label.ForceMeshUpdate();
             Require(!label.isTextOverflowing && label.rectTransform.rect.width > 0, "label layout "+name);
         }
-        StageFiveEvidence.Capture("options-off", Evidence, "FastModeToggle");
+        if (!SuppressStillEvidence) StageFiveEvidence.Capture("options-off", Evidence, "FastModeToggle");
         ToggleByClick(toggle);
         Require(toggle.isOn && FastMode.Enabled && GameObject.Find("FastModeState").GetComponent<TMP_Text>().text == "开", "enable");
-        StageFiveEvidence.Capture("options-on", Evidence, "FastModeToggle");
+        if (!SuppressStillEvidence) StageFiveEvidence.Capture("options-on", Evidence, "FastModeToggle");
         if (!enterFast)
         {
             ToggleByClick(toggle);
@@ -139,15 +147,20 @@ public static class FastModePlayCheck
                 if (day == 4)
                 {
                     Require(sawMerchant && WorkdayProgress.HasMerchantBlackCard, "merchant cross-day flag");
-                    StageFiveEvidence.Capture("day4-home", Evidence, "NextDayButton");
+                    if (!SuppressStillEvidence) StageFiveEvidence.Capture("day4-home", Evidence, "NextDayButton");
                 }
-                if (WorkdayProgress.Supplies == 0 && ButtonNamed("BuySupplyButton").IsInteractable())
-                    Click("BuySupplyButton");
-                else Click("NextDayButton");
+                QuickPlay.AdvanceHome();
                 Delay();
                 return;
             }
             if (scene != "CheckPoint") return;
+            // 快速模式仍由测试玩家操作徽章检视，不由游戏自动收起。
+            MilkFrogBadgeView badge = Object.FindObjectOfType<MilkFrogBadgeView>();
+            if (badge != null && badge.IsBusy)
+            {
+                if (badge.IsPreviewOpen) QuickPlay.DismissMilkFrogBadge();
+                return;
+            }
             if (GameObject.Find("RestartGame") != null)
             {
                 Require(forcedFailure && !sawRestart && day == 2, "unexpected failure");
@@ -172,7 +185,7 @@ public static class FastModePlayCheck
                 if(day==6)
                 {
                     Require(sawRestart && sawMerchant, "missing coverage");
-                    StageFiveEvidence.Capture("day6-settlement", Evidence, "MenuButton");
+                    if (!SuppressStillEvidence) StageFiveEvidence.Capture("day6-settlement", Evidence, "MenuButton");
                     Click("MenuButton");
                     phase=4;
                     Delay();
@@ -245,7 +258,7 @@ public static class FastModePlayCheck
                         {
                             Click("InfraredButton");
                             CheckHeatSources(false);
-                            StageFiveEvidence.Capture("merchant-infrared",Evidence,"ApproveButton");
+                            if (!SuppressStillEvidence) StageFiveEvidence.Capture("merchant-infrared",Evidence,"ApproveButton");
                             return;
                         }
                         sawMerchant=true;

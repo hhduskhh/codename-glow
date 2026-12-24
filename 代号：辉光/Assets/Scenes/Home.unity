@@ -289,11 +289,11 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   dateLabel: {fileID: 935490647}
-  summary: {fileID: 42091114}
-  balance: {fileID: 1230573889}
-  family: {fileID: 1792904645}
-  buy: {fileID: 1299701311}
-  nextDay: {fileID: 1775442623}
+  paperTexture: {fileID: 2800000, guid: 9cf5656c95d905847922af81dbeb6df4, type: 3}
+  pinTexture: {fileID: 2800000, guid: 2f5a12b982b20a34a926eb2d5294d352, type: 3}
+  portraitBoardTexture: {fileID: 2800000, guid: 7d99125469d44be1ab7ae999b22ff7e9, type: 3}
+  landscapeBoardTexture: {fileID: 2800000, guid: abc61e394c154e85acf814c623ffa4d5, type: 3}
+  illnessChance: 0.25
 --- !u!114 &158966082
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -45,10 +45,14 @@ public class StoryVisit
     public AttackTiming rejectionAttack;
     [Tooltip("隐藏典型热源，实际身份和上报判定不变。")]
     public bool hidesHeatSignature;
+    [Min(0), Tooltip("通缉令的政策上报悬赏，仅帕西安使用。")]
+    public int reportBounty;
     public string cargoDescription;
 
     public bool AttacksImmediately(InspectionDecision decision)
     {
+        // 木更不是感染者，合法放行；仅拒绝时因剧情动机袭击，上报不会死亡。
+        if (group == "GMprgm") return decision == InspectionDecision.Reject;
         if (!isImpostor || decision == InspectionDecision.Report) return false;
 
         // 江浣娟只有在云溪氓已进城、自己被拒绝时才会失控。其余情况正常记账。
@@ -87,6 +91,7 @@ public class StoryVisit
 public class VisitorCaseLibrary : ScriptableObject
 {
     public VisitorCase[] slots;
+    public RandomImpostorLooks randomImpostorLooks;
     public StoryVisit[] storyVisits = new StoryVisit[0];
     [Tooltip("每班随机选一位有证件问题的普通访客，从这里再选一项不冲突的身份证错误。留空则不追加。")]
     public InspectionReason[] additionalCardIssues;

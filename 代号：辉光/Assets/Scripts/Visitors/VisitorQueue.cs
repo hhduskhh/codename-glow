@@ -8,6 +8,7 @@ public sealed class VisitorQueue : IDisposable
     private readonly List<VisitorData> created = new List<VisitorData>();
     private readonly System.Random random;
     private readonly System.Random residenceRandom;
+    private readonly System.Random portraitRandom;
     private readonly VisitorCaseLibrary library;
     private readonly DocumentRules rules;
     private readonly int firstNumber;
@@ -20,6 +21,7 @@ public sealed class VisitorQueue : IDisposable
         random = new System.Random(seed);
         // 单独抽居住地，避免改变同一随机种子下的货物、证件错误和日期。
         residenceRandom = new System.Random(seed ^ 0x51A7B3);
+        portraitRandom = new System.Random(seed ^ 0x6415F);
         int maxNumber = (int)Math.Pow(10, rules.numberDigitCount);
         int total = library.slots.Length + library.storyVisits.Length;
         if (library.tripletAppearance != null) total += Stories.Length;
@@ -87,11 +89,29 @@ public sealed class VisitorQueue : IDisposable
         // 每班先打乱人物顺序，用完所有不同面孔才从头再取，拉开重复出场的间隔。
         VisitorData[] regularLooks = GetRegularAppearances().ToArray();
         Shuffle(regularLooks);
+        var alternatives = new List<StoryVisit>();
+        if (library.randomImpostorLooks != null && library.randomImpostorLooks.looks != null)
+            alternatives.AddRange(library.randomImpostorLooks.looks);
         for (int i = 0; i < slots.Length; i++)
         {
             VisitorCase slot = slots[i];
             AddStoryVisits(i);
-            VisitorData visitor = NewVisitor(regularLooks[i % regularLooks.Length], names[i]);
+            // 先决定核验案例，再选外貌。单独的随机数不改变原有错误、货物、姓名和出场顺序。
+            VisitorData look = regularLooks[i % regularLooks.Length];
+            StoryVisit performance = null;
+            if (impostors[i] && alternatives.Count > 0)
+            {
+                int draw = portraitRandom.Next(regularLooks.Length + alternatives.Count) - regularLooks.Length;
+                if (draw >= 0)
+                {
+                    performance = alternatives[draw];
+                    look = performance.appearance;
+                    alternatives.RemoveAt(draw);
+                }
+            }
+            VisitorData visitor = NewVisitor(look, names[i]);
+            // 新随机外貌只负责动作和表情，普通来客误判仍走原台账，不触发剧情死亡。
+            visitor.storyVisit = performance;
             visitor.isImpostor = impostors[i];
             if (slot.fromOutside) visitor.settlement = PickOutsideResidence(OutsideResidence.Random);
             SetBelongings(visitor, slot.luggageType, slot.itemVisibility);

@@ -203,13 +203,14 @@ public static class StageSixPlayCheck
         }
     }
 
-    // 停在教学、三姐妹和第一位普通访客的台词上，直接从指针读数检查暂停和走时。
+    // 校验教学与开场对白的停表，以及第一位普通访客正式核验时的走时。
     private static bool WaitingForClock(DialogueLine line)
     {
         int phase = 0;
         if (line.occasion == DialogueOccasion.Story && pendingReply == null) phase = count + 1;
         int firstRegular = Second ? 2 : 3;
         if (line.occasion == DialogueOccasion.Opening && count == firstRegular) phase = 4;
+        if (count == firstRegular && UnityEngine.Object.FindObjectOfType<InspectionController>().IsDecisionReady) phase = 5;
         if (phase <= checkedPhase) return false;
 
         float minutes = ReadClockMinutes();
@@ -223,9 +224,9 @@ public static class StageSixPlayCheck
         }
 
         float elapsed = Time.unscaledTime - sampleStart;
-        if (phase < 4)
+        if (phase < 5)
         {
-            Require(Mathf.Abs(minutes - 480f) < 0.001f, "教学或剧情期间指针移动");
+            Require(Mathf.Abs(minutes - sampleMinutes) < 0.001f, "对白期间指针移动");
         }
         else
         {
@@ -233,10 +234,10 @@ public static class StageSixPlayCheck
             if (Mathf.Abs(minutes - Mathf.Round(minutes)) > 0.1f) sawFractionalMinute = true;
             float minutesPerSecond = Second ? 5f : 10f;
             float expected = sampleMinutes + elapsed * minutesPerSecond;
-            Require(Mathf.Abs(minutes - expected) < 0.1f, "普通访客期间挂钟速度错误");
+            Require(Mathf.Abs(minutes - expected) < 0.1f, "正式核验期间挂钟速度错误");
         }
         if (elapsed < 2.2f) return true;
-        if (phase == 4) Require(sawFractionalMinute, "指针仍按整分钟跳动");
+        if (phase == 5) Require(sawFractionalMinute, "指针仍按整分钟跳动");
         Debug.Log($"GLOW CLOCK run={round + 1} phase={phase} wait={elapsed:F1}s {sampleMinutes:F2} -> {minutes:F2}");
         if (round == 0 && phase == 0) Capture("clock-waited");
         sampleMinutes = -1f;

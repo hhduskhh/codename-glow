@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum CollectibleKind { None, MilkFrogBadge, PenguinSticker, LornTeaGift }
+public enum PenguinStickerVariant { None = -1, Cyan, Yellow, Pink }
+
 // 场景切换时只保存这一局已经办完的记录，不保留游戏物体或临时证件。
 public static class WorkdayProgress
 {
@@ -9,10 +12,19 @@ public static class WorkdayProgress
     private static readonly Dictionary<int, WorkdaySummary> bills = new Dictionary<int, WorkdaySummary>();
     public static int ConfirmedScore { get; private set; }
     public static int Balance { get; private set; }
-    public static int Supplies { get; private set; }
-    public static bool IsHealthy { get; private set; }
+    public static int FoodStock { get; private set; }
+    public static int WaterStock { get; private set; }
+    public static int MedicineStock { get; private set; }
+    // 0 正常、1 饥饿/口渴、2 饥荒/脱水，食物与饮水各自独立。
+    public static int Hunger { get; private set; }
+    public static int Thirst { get; private set; }
+    public static bool IsSick { get; private set; }
+    public static bool IsHealthy => Hunger == 0 && Thirst == 0 && !IsSick;
     public static bool HasLostHealth { get; private set; }
+    public static string NightEventText { get; private set; }
     private static int lastCompleted;
+    private static int preparedNight;
+    private static System.Random nightRandom;
 
     // 出事当晚只显示临时结算，不写入历史、余额或下一天进度。
     public static string AttackNightDate { get; private set; }
@@ -64,20 +76,79 @@ public static class WorkdayProgress
     // 黑卡只有行商放行并成功结束当天后才写入存档进度。
     public static bool HasMerchantBlackCard { get; private set; }
 
+    // 周边按首次获得顺序保存，同种周边一局只出现一次；领取与再次检视是分开的状态。
+    private static readonly List<CollectibleKind> collectibleOrder = new List<CollectibleKind>();
+    private static readonly HashSet<CollectibleKind> collectedItems = new HashSet<CollectibleKind>();
+    private static readonly System.Random collectibleRandom = new System.Random();
+    public static IReadOnlyList<CollectibleKind> CollectibleOrder => collectibleOrder;
+    public static PenguinStickerVariant PenguinStickerStyle { get; private set; } = PenguinStickerVariant.None;
+
+    public static bool IsCollectibleAvailable(CollectibleKind kind) =>
+        collectibleOrder.Contains(kind) && !collectedItems.Contains(kind);
+    public static bool IsCollectibleCollected(CollectibleKind kind) => collectedItems.Contains(kind);
+    // 茶盒使用独立的铁盘，不占据奶蛙和企鹅的桌面取得顺序。
+    public static int CollectibleDeskIndex(CollectibleKind kind)
+    {
+        if (kind == CollectibleKind.LornTeaGift) return -1;
+        int index = 0;
+        foreach (CollectibleKind item in collectibleOrder)
+        {
+            if (item == CollectibleKind.LornTeaGift) continue;
+            if (item == kind) return index;
+            index++;
+        }
+        return -1;
+    }
+
+    public static bool TryDropCollectible(CollectibleKind kind)
+    {
+        if ((kind != CollectibleKind.MilkFrogBadge && kind != CollectibleKind.PenguinSticker &&
+            kind != CollectibleKind.LornTeaGift) || collectibleOrder.Contains(kind)) return false;
+        // 仅首次掉落时从三款中抽一款，之后换日与重新查看只使用已经记录的款式。
+        if (kind == CollectibleKind.PenguinSticker)
+            PenguinStickerStyle = (PenguinStickerVariant)collectibleRandom.Next(3);
+        collectibleOrder.Add(kind);
+        return true;
+    }
+
+    public static bool TryCollectCollectible(CollectibleKind kind)
+    {
+        if (!IsCollectibleAvailable(kind)) return false;
+        return collectedItems.Add(kind);
+    }
+
+    // 保留原奶蛙进度接口，既有验收和剧情不需要跟着调整。
+    public static bool MilkFrogBadgeAvailable => IsCollectibleAvailable(CollectibleKind.MilkFrogBadge);
+    public static bool MilkFrogBadgeCollected => IsCollectibleCollected(CollectibleKind.MilkFrogBadge);
+    public static bool TryDropMilkFrogBadge() => TryDropCollectible(CollectibleKind.MilkFrogBadge);
+    public static bool TryCollectMilkFrogBadge() => TryCollectCollectible(CollectibleKind.MilkFrogBadge);
+
+    public static bool PenguinStickerAvailable => IsCollectibleAvailable(CollectibleKind.PenguinSticker);
+    public static bool PenguinStickerCollected => IsCollectibleCollected(CollectibleKind.PenguinSticker);
+    public static bool LornTeaGiftAvailable => IsCollectibleAvailable(CollectibleKind.LornTeaGift);
+    public static bool LornTeaGiftCollected => IsCollectibleCollected(CollectibleKind.LornTeaGift);
+
     public static void NewGame()
     {
         ClearAttackNight();
         history.Clear();
         bills.Clear();
-        lastCompleted = ConfirmedScore = Balance = Supplies = 0;
-        IsHealthy = true;
-        HasLostHealth = false;
+        lastCompleted = ConfirmedScore = Balance = 0;
+        FoodStock = WaterStock = MedicineStock = 0;
+        Hunger = Thirst = 0;
+        IsSick = HasLostHealth = false;
+        NightEventText = "";
+        preparedNight = 0;
+        nightRandom = new System.Random();
         CompletedDate = "";
         DayNumber = 1;
         DaughterEntered = false;
         MotherEntered = false;
         HasMaleLoverEntered = false;
         HasMerchantBlackCard = false;
+        collectibleOrder.Clear();
+        collectedItems.Clear();
+        PenguinStickerStyle = PenguinStickerVariant.None;
     }
 
     public static void GoHome(string date, IReadOnlyList<InspectionRecord> records)
@@ -115,23 +186,74 @@ public static class WorkdayProgress
         return new WorkdaySummary(records, Balance);
     }
 
-    public static bool BuySupply()
+    public static int StockFor(FamilySupply supply)
     {
+        switch (supply)
+        {
+            case FamilySupply.Food: return FoodStock;
+            case FamilySupply.Water: return WaterStock;
+            case FamilySupply.Medicine: return MedicineStock;
+            default: throw new System.ArgumentOutOfRangeException(nameof(supply));
+        }
+    }
+
+    // 到家时仅掷一次独立的夜间事件；打开商店、重绘界面或再次加载家中都不会重掷。
+    public static void PrepareNight(float illnessChance)
+    {
+        if (lastCompleted != DayNumber || DayNumber >= 6 || preparedNight == DayNumber) return;
+        preparedNight = DayNumber;
+        NightEventText = IsSick ? "家人仍不适，可用药。" : "";
+        if (DayNumber >= 2 && !IsSick && nightRandom.NextDouble() < Mathf.Clamp01(illnessChance))
+        {
+            IsSick = true;
+            HasLostHealth = true;
+            NightEventText = "家人突然发烧，可用药。";
+        }
+    }
+
+    public static bool BuySupply(FamilySupply supply)
+    {
+        if (lastCompleted != DayNumber || DayNumber >= 6) return false;
         WorkdaySummary bill = BillFor(DayNumber);
-        if (bill == null || !bill.TryBuySupply()) return false;
+        if (bill == null || !bill.TryBuySupply(supply)) return false;
         Balance = bill.Balance;
-        Supplies++;
+        switch (supply)
+        {
+            case FamilySupply.Food: FoodStock++; break;
+            case FamilySupply.Water: WaterStock++; break;
+            case FamilySupply.Medicine: MedicineStock++; break;
+        }
         return true;
     }
 
-    public static void StartNextDay()
+    public static bool UseMedicine()
     {
-        // 换日是唯一消耗时机，次日重开或连点不会重复扣除。
-        if (lastCompleted != DayNumber) return;
-        IsHealthy = Supplies > 0;
-        if (IsHealthy) Supplies--;
-        else HasLostHealth = true;
+        if (lastCompleted != DayNumber || DayNumber >= 6 || !IsSick || MedicineStock == 0) return false;
+        MedicineStock--;
+        IsSick = false;
+        NightEventText = "家人服药后好转。";
+        return true;
+    }
+
+    public static bool StartNextDay()
+    {
+        // 换日是唯一自动消耗食物和水的时机；重复调用、末日均不会多消耗。
+        if (lastCompleted != DayNumber || DayNumber >= 6) return false;
+        if (FoodStock > 0)
+        {
+            FoodStock--;
+            Hunger = Mathf.Max(0, Hunger - 1);
+        }
+        else Hunger = Mathf.Min(2, Hunger + 1);
+        if (WaterStock > 0)
+        {
+            WaterStock--;
+            Thirst = Mathf.Max(0, Thirst - 1);
+        }
+        else Thirst = Mathf.Min(2, Thirst + 1);
+        if (!IsHealthy) HasLostHealth = true;
         DayNumber++;
+        return true;
     }
 
     public static void SkipToSecondDayForTesting()

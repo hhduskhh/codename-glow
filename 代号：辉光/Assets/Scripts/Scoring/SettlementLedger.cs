@@ -41,8 +41,9 @@ public class SettlementLedger : MonoBehaviour
         totals.rectTransform.anchoredPosition = new Vector2(368, -478);
         // 这里只说明当天得分换来的工资，余额和采购留到家中再看。
         totals.fontSize = 24;
-        totals.text = $"<size=35>今日工资  {summary.Income} 元</size>\n"
+        totals.text = $"<size=35>今日工资  {summary.Wages} 元</size>\n"
             + $"正确 {summary.Correct}    错误 {summary.Incorrect}    累计 {cumulative} 分";
+        if (summary.Bounty > 0) totals.text += $"\n政策悬赏  {summary.Bounty} 元";
         if (summary.AuditPenalty > 0) totals.text += $"\n其中抽查扣 {summary.AuditPenalty} 分";
         emptyMessage.SetActive(records.Count == 0);
         while (rows.Count < records.Count)

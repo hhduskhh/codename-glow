@@ -50,7 +50,20 @@ MonoBehaviour:
     isImpostor: 0
     offeringPortrait: {fileID: 0}
     responsePortrait: {fileID: 0}
-  - afterRegular: 3
+  - afterRegular: 1
+    keepRankAtClosing: 1
+    group: V2
+    displayName: 柯皖沁
+    appearance: {fileID: 11400000, guid: 73205514fcf051b4a6139639ab07d0b9, type: 2}
+    issue: 0
+    isImpostor: 1
+    fromOutside: 1
+    luggageType: 0
+    attacksOnMistake: 1
+    attackPortrait: {fileID: 21300000, guid: 32c273fc0fabf404ca75a7df97fd8e2a, type: 3}
+    attackFaceCenter: {x: 0.4, y: 0.83}
+    attackFaceHeight: 0.11
+  - afterRegular: 2
     keepRankAtClosing: 1
     group: Faker_Father
     pullScreenBeforeAttack: 1
@@ -64,7 +77,7 @@ MonoBehaviour:
     isImpostor: 1
     offeringPortrait: {fileID: 0}
     responsePortrait: {fileID: 0}
-  - afterRegular: 3
+  - afterRegular: 2
     keepRankAtClosing: 1
     group: Frog
     useLaughInsteadOfScream: 1
@@ -81,6 +94,15 @@ MonoBehaviour:
     isImpostor: 1
     offeringPortrait: {fileID: 58949993, guid: 19d4e728c4b045b893a89c655ceac563, type: 3}
     responsePortrait: {fileID: 0}
+  - afterRegular: 2
+    keepRankAtClosing: 1
+    group: Lo2
+    displayName: 洛恩
+    appearance: {fileID: 11400000, guid: f47803e2f6d44caaa8b75a80af42e1ba, type: 2}
+    issue: 0
+    isImpostor: 0
+    fromOutside: 1
+    luggageType: 2
   additionalCardIssues: 020000000a0000000400000009000000
   temporaryNames:
   - "\u6797\u6668"
@@ -93,7 +115,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a50fe5acb5d042b98cedca5fe864cf3d, type: 2}
   - {fileID: 11400000, guid: f47803e2f6d44caaa8b75a80af42e1ba, type: 2}
   - {fileID: 11400000, guid: addc278836f64dc8a3321bddf0fffe62, type: 2}
-  - {fileID: 11400000, guid: 2b896e23abf54a328286fb4488f25ec5, type: 2}
   outsideSettlement: "\u5317\u5CB8\u805A\u5C45\u5730"
   wrongPhoto: {fileID: 21300000, guid: 9554ec146a404147b76c59328d0b0795, type: 3}
   wrongStamp: {fileID: 21300000, guid: 6f16ffdb9af28ba4a90f92ea56824339, type: 3}

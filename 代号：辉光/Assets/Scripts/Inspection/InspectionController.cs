@@ -17,6 +17,8 @@ public class InspectionController : MonoBehaviour
     [SerializeField, Min(0.1f)] private float transitionSeconds = 0.4f;
 
     [SerializeField] private Button reportButton;
+    [SerializeField] private MilkFrogBadgeView milkFrogBadge;
+    private CollectibleKind pendingCollectible;
     private bool reportingEnabled;
 
     private DialogueTrigger conversations;
@@ -44,13 +46,19 @@ public class InspectionController : MonoBehaviour
     {
         get
         {
-            if (state != InspectionState.Inspecting || supervisorFinished != null) return null;
+            if (!IsDecisionReady) return null;
             return standardResult;
         }
     }
 #endif
 
     public bool HasVisitor => state != InspectionState.Idle;
+    // 只有正式访客的处置阶段计时；督察练习即使能点按钮也不算执勤。
+    public bool IsBadgePreviewBusy => milkFrogBadge != null && milkFrogBadge.IsBusy;
+    public bool IsDecisionReady => state == InspectionState.Inspecting && supervisorFinished == null && !IsBadgePreviewBusy;
+    // 不在开场、回应、离场、督察或攻击期间叠加玩家主动检视。
+    public bool CanInspectBadge => supervisorFinished == null && !IsBadgePreviewBusy &&
+        (state == InspectionState.Idle || state == InspectionState.Inspecting);
     public event Action<VisitorData, InspectionDecision, InspectionResult, bool> DecisionSubmitted;
     public event Action VisitorLeft;
 
@@ -118,6 +126,7 @@ public class InspectionController : MonoBehaviour
         if (state != InspectionState.Idle) return false;
         standardResult = InspectionEvaluator.Evaluate(visitor, rules);
         currentVisitor = visitor;
+        pendingCollectible = CollectibleKind.None;
         state = InspectionState.OpeningDialogue;
         visitorView.ShowVisitor(visitor);
         bool hasDocuments = false;
@@ -129,7 +138,7 @@ public class InspectionController : MonoBehaviour
         }
         string opening = visitor.storyGroup;
         if (string.IsNullOrEmpty(opening)) opening = "P";
-        conversations.PlayOpening(visitor, opening, hasDocuments, PresentDocuments, EnableDecision, Leave);
+        conversations.PlayOpening(visitor, opening, hasDocuments, PresentDocuments, EnableDecision, Leave, SuspendForToolDialogue);
         return true;
     }
 
@@ -138,12 +147,21 @@ public class InspectionController : MonoBehaviour
         if (currentVisitor.storyVisit != null)
             visitorView.ChangePose(currentVisitor.storyVisit.offeringPortrait);
         documentDesk.ShowDocuments(currentVisitor.GetPresentedDocuments(dayRules));
+        // 洛恩第3天主对白第1句主动留下茶盒，与之后放行/拒绝/上报无关。
+        if (supervisorFinished == null && currentVisitor.storyGroup == "Lo2" && milkFrogBadge != null)
+            milkFrogBadge.Drop(CollectibleKind.LornTeaGift);
     }
 
     private void EnableDecision()
     {
         state = InspectionState.Inspecting;
         SetButtons(true);
+    }
+
+    private void SuspendForToolDialogue()
+    {
+        state = InspectionState.OpeningDialogue;
+        SetButtons(false);
     }
 
     public void Approve() { SubmitDecision(InspectionDecision.Approve); }
@@ -156,7 +174,7 @@ public class InspectionController : MonoBehaviour
 
     private void SubmitDecision(InspectionDecision decision)
     {
-        if (state != InspectionState.Inspecting) return;
+        if (state != InspectionState.Inspecting || IsBadgePreviewBusy) return;
         GameAudio.PlayDecision(decision);
 
         // 先锁定，再写记录。同一位访客离场前，任何额外点击都会被忽略。
@@ -165,7 +183,7 @@ public class InspectionController : MonoBehaviour
         bool isPractice = supervisorFinished != null;
         // 误判仍要听完处置对白。等待期间沿用对话状态，不记账、不离场。
         StoryVisit visit = currentVisitor.storyVisit;
-        if (!isPractice && visit != null && standardResult.shouldReport && visit.AttacksImmediately(decision))
+        if (!isPractice && visit != null && visit.AttacksImmediately(decision))
         {
             conversations.PlayAttackResponse(decision, BeginAttack);
             return;
@@ -178,6 +196,15 @@ public class InspectionController : MonoBehaviour
             reason = standardResult.firstReason;
             if (reason >= InspectionReason.MissingCargo) explanation = standardResult.reasons[0];
             DecisionSubmitted?.Invoke(currentVisitor, decision, standardResult, visitorView.HasScannedVisitor);
+        }
+        // 只有正确处置对应剧情人物，才在回应结束后赠送周边；误判或重复处置不会获得。
+        pendingCollectible = CollectibleKind.None;
+        if (!isPractice && decision == standardResult.ExpectedDecision)
+        {
+            if (currentVisitor.storyGroup == "Frog" && decision == InspectionDecision.Report)
+                pendingCollectible = CollectibleKind.MilkFrogBadge;
+            else if (currentVisitor.storyGroup == "GG" && decision == InspectionDecision.Approve)
+                pendingCollectible = CollectibleKind.PenguinSticker;
         }
         if (currentVisitor.storyVisit != null)
             visitorView.ChangePose(currentVisitor.storyVisit.responsePortrait);
@@ -195,6 +222,12 @@ public class InspectionController : MonoBehaviour
     private void Leave()
     {
         state = InspectionState.Leaving;
+        if (pendingCollectible != CollectibleKind.None)
+        {
+            CollectibleKind kind = pendingCollectible;
+            pendingCollectible = CollectibleKind.None;
+            if (milkFrogBadge != null) milkFrogBadge.Drop(kind);
+        }
         visitorView.HideVisitor();
         documentDesk.ShowDocument(null);
         StartCoroutine(FinishLeaving());
@@ -204,6 +237,8 @@ public class InspectionController : MonoBehaviour
     {
         // 窗口短暂留空，让快速连点落在按钮锁定期间。
         yield return new WaitForSecondsRealtime(transitionSeconds);
+        // 奶蛙徽章检视是离场的一部分：收起前不推进下一位或结算，执勤计时也不会消耗。
+        while (milkFrogBadge != null && milkFrogBadge.IsBusy) yield return null;
         currentVisitor = null;
         standardResult = null;
         state = InspectionState.Idle;

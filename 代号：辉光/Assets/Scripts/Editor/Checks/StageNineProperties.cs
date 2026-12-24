@@ -79,14 +79,20 @@ public static class StageNineProperties
             WorkdayProgress.GoHome("one", rows);
             for (int i = 0; i < clicks; i++)
             {
-                WorkdayProgress.BuySupply();
+                if (WorkdayProgress.Balance >= WorkdaySummary.FoodPrice + WorkdaySummary.WaterPrice)
+                {
+                    Require(WorkdayProgress.BuySupply(FamilySupply.Food), "食物购买");
+                    Require(WorkdayProgress.BuySupply(FamilySupply.Water), "饮水购买");
+                }
                 WorkdayProgress.GoHome("one", rows);
             }
             int bought = Math.Min(correct / 3, clicks);
-            Require(WorkdayProgress.Supplies == bought && WorkdayProgress.Balance == correct - bought * 3 &&
+            Require(WorkdayProgress.FoodStock == bought && WorkdayProgress.WaterStock == bought &&
+                WorkdayProgress.MedicineStock == 0 && WorkdayProgress.Balance == correct - bought * 3 &&
                 WorkdayProgress.BillFor(1).Spending == bought * 3 && WorkdayProgress.ConfirmedScore == correct, "账目不符");
             for (int i = 0; i <= clicks; i++) WorkdayProgress.StartNextDay();
-            Require(WorkdayProgress.DayNumber == 2 && WorkdayProgress.Supplies == Math.Max(0, bought - 1)
+            Require(WorkdayProgress.DayNumber == 2 && WorkdayProgress.FoodStock == Math.Max(0, bought - 1)
+                && WorkdayProgress.WaterStock == Math.Max(0, bought - 1)
                 && WorkdayProgress.IsHealthy == (bought > 0), "连点重复过夜");
         }
     }
